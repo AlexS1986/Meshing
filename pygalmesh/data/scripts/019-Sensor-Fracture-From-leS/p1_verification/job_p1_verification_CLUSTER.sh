@@ -18,7 +18,8 @@
 
 # P1 (Schritt A des Vortragsplans): Leitungsproblem in 3D und mit MPI im Cluster-Container.
 #
-#   0. Vorpruefung: Kopien, Paketpfade und die Startart von MPI (Startprobe mit 4 Prozessen).
+#   0. Vorpruefung: Kopien, Paketpfade, Uebersetzungs-Cache und die Startart von MPI
+#      (Startprobe mit 4 Prozessen).
 #   1. Fall 08 von 078 (3D-Stab mit vorgegebenem Riss) mit 32 und 96 Prozessen auf dem
 #      Netz der lokalen Laeufe (177 600 Tetraeder). Vergleich der beiden Laeufe (1e-8) und
 #      mit den lokalen Laeufen mit 1, 4 und 8 Prozessen aus 078/local_results_20261229 (1e-6).
@@ -37,6 +38,14 @@
 #     sonst "srun --mpi=pmi2". Liefert keine einen solchen Lauf, endet der Job mit Exit 3.
 #   * Fall 08 laeuft mit --expect_processes und bricht ab, wenn MPI eine andere Zahl meldet.
 #
+# Uebersetzungs-Cache. DOLFINx legt uebersetzte Formulare unter ~/.cache/fenics ab. Im Container
+# ist das $HOME/dolfinx_alex/shared/as12vapa/.cache/fenics auf dem Host; dort lagen am 29.12.2026
+# 502 719 Dateien (16 GB). Jeder Aufruf von fem.form liest dieses Verzeichnis und kostet dann
+# 0,44 s statt 0,001 s (Messung auf dem Login-Knoten). In Job 60025498 brauchte Fall 05 deshalb
+# fuer 254 Zeitschritte ueber 8 Minuten; mit leerem Cache rechnet er in 22 s durch. Der Job legt
+# deshalb einen eigenen, leeren Cache auf der lokalen Platte des Knotens an (XDG_CACHE_HOME) und
+# prueft in Schritt 0, dass der Container ihn benutzt. Der alte Cache wird nicht angefasst.
+#
 # $HOME/dolfinx_alex wird nicht veraendert. alex ist ein Namespace-Paket (kein
 # __init__.py); in_container.sh legt die Ordner alex_overlay_* vor den PYTHONPATH des Images:
 #   alex_overlay_multiphysics  multiphysics.py                 (alle Schritte)
@@ -44,8 +53,8 @@
 #                              Split braucht NEWTON_TYPE=snes aus dem Mac-Stand)
 #
 # Exit 0: alle Pruefungen bestanden. 1: eine Pruefung nicht bestanden. 2: Arbeitsordner fehlt.
-# 3: keine Startart von MPI verbindet die Prozesse. Bei jedem Code ausser 0: Log sichern,
-# nichts neu einreichen.
+# 3: keine Startart von MPI verbindet die Prozesse. 4: der Container benutzt den Cache des Jobs
+# nicht. Bei jedem Code ausser 0: Log sichern, nichts neu einreichen.
 
 set -uo pipefail      # bewusst ohne -e: jeder Schritt wird protokolliert, der Code gesammelt
 
@@ -58,7 +67,8 @@ export APPTAINERENV_OPENBLAS_CORETYPE="${APPTAINERENV_OPENBLAS_CORETYPE:-$OPENBL
 export SINGULARITYENV_OPENBLAS_CORETYPE="${SINGULARITYENV_OPENBLAS_CORETYPE:-$OPENBLAS_CORETYPE}"
 
 SIM_CONTAINER="$HOME/dolfinx_alex/alex-dolfinx.sif"
-SIM_BIND="$HOME/dolfinx_alex/shared:/home,$working_directory:$working_directory"
+SIM_BIND_BASE="$HOME/dolfinx_alex/shared:/home,$working_directory:$working_directory"
+SIM_BIND="$SIM_BIND_BASE"
 CASE_DIR="$working_directory/078"
 IN_CONTAINER="$working_directory/in_container.sh"
 PY_MF="$working_directory/alex_overlay_multiphysics"
@@ -69,6 +79,27 @@ ntasks_job="${SLURM_NTASKS:-96}"
 status=0
 TMO=0                 # Zeitgrenze je Aufruf in Sekunden (0 = keine); je Schritt gesetzt
 MPI_LAUNCH=""         # mpirun oder pmi2, in Schritt 0 gewaehlt
+
+# Leerer Uebersetzungs-Cache fuer diesen Job (Begruendung im Kopf). Zuerst auf der lokalen Platte
+# des Knotens (/tmp); ist er dort nicht benutzbar (Schritt 0 prueft Anlegen, Uebersetzen und Laden),
+# im Arbeitsordner auf dem Scratch.
+JIT_CACHE=""
+use_cache() { # Ordner
+  JIT_CACHE="$1"
+  export APPTAINERENV_XDG_CACHE_HOME="$JIT_CACHE"
+  export SINGULARITYENV_XDG_CACHE_HOME="$JIT_CACHE"
+  SIM_BIND="$SIM_BIND_BASE,$JIT_CACHE:$JIT_CACHE"
+}
+JIT_CACHE_TMP="$(mktemp -d "/tmp/fenics_jit_${job_id}_XXXXXX" 2>/dev/null)" || JIT_CACHE_TMP=""
+JIT_CACHE_SCRATCH="$working_directory/jit_cache_${job_id}"
+if [[ -n "$JIT_CACHE_TMP" ]]; then
+  use_cache "$JIT_CACHE_TMP"
+else
+  mkdir -p "$JIT_CACHE_SCRATCH" || exit 2
+  use_cache "$JIT_CACHE_SCRATCH"
+fi
+cleanup() { case "$JIT_CACHE_TMP" in /tmp/fenics_jit_*) rm -rf -- "$JIT_CACHE_TMP" ;; esac; }
+trap cleanup EXIT
 
 # Befehl im Container, gestartet in der Shell von bash -lc (PATH wie in den Jobs von 016).
 IN_SHELL='
@@ -122,6 +153,31 @@ probe() { # Startart -> "<Anzahl gleicher Zeilen> MPISIZE <Groesse> CPUs <Kerne>
   esac 2>&1 | grep "^MPISIZE" | sort | uniq -c | sed 's/^ *//' | tr '\n' ';'
 }
 
+# Prueft im Container: DOLFINx benutzt den Cache des Jobs, und ein Formular laesst sich dort
+# uebersetzen und laden (scheitert z. B., wenn /tmp ohne Ausfuehrungsrecht eingehaengt ist).
+CHECK_CACHE='import os, pathlib, sys, time
+from mpi4py import MPI
+import ufl, dolfinx.jit
+from dolfinx import fem, mesh
+want = pathlib.Path(sys.argv[1]) / "fenics"
+have = pathlib.Path(dolfinx.jit.get_options()["cache_dir"])
+assert have == want, f"DOLFINx benutzt {have}, erwartet {want}"
+before = len(os.listdir(have)) if have.exists() else 0
+t0 = time.time()
+msh = mesh.create_unit_interval(MPI.COMM_SELF, 4)
+V = fem.FunctionSpace(msh, ("Lagrange", 1))
+u, v = ufl.TrialFunction(V), ufl.TestFunction(V)
+fem.form(ufl.inner(ufl.grad(u), ufl.grad(v)) * ufl.dx)
+t1 = time.time()
+fem.form(ufl.inner(ufl.grad(u), ufl.grad(v)) * ufl.dx)
+print(f"JIT-Cache ({sys.argv[2]}): {have}, Eintraege vorher {before}, nachher {len(os.listdir(have))}, "
+      f"erstes Formular {t1 - t0:.2f} s, Wiederholung {time.time() - t1:.3f} s")'
+
+check_cache() { # prueft beide Wege in den Container: ueber srun und aus der Batch-Shell
+  run_container 1 "$PY_MF" "$CASE_DIR" python3 -c "$CHECK_CACHE" "$JIT_CACHE" "ueber srun" \
+    && batch_container "$PY_MF" "$CASE_DIR" python3 -c "$CHECK_CACHE" "$JIT_CACHE" "aus der Batch-Shell"
+}
+
 run_case08() { # np tag weitere Argumente von Fall 08...
   local np="$1" tag="$2"
   shift 2
@@ -143,7 +199,7 @@ run_case08() { # np tag weitere Argumente von Fall 08...
 
 step() { echo; echo "=== $(date '+%F %T')  $*"; }
 
-step "0. Vorpruefung: Kopien, Paketpfade, Startart von MPI"
+step "0. Vorpruefung: Kopien, Paketpfade, Uebersetzungs-Cache, Startart von MPI"
 echo "Job $job_id auf $(hostname), Konto ${SLURM_JOB_ACCOUNT:-?}, Knoten ${SLURM_JOB_NODELIST:-?}, Tasks $ntasks_job"
 echo "CPU: $(lscpu | sed -n 's/^Model name: *//p' | head -n 1), OPENBLAS_CORETYPE=$OPENBLAS_CORETYPE, Kerne der Batch-Shell: $(sed -n 's/^Cpus_allowed_list:[[:space:]]*//p' /proc/self/status)"
 sha256sum -c SHA256SUMS --quiet || { echo "FEHLER: SHA256SUMS stimmt nicht"; status=1; }
@@ -157,6 +213,21 @@ print("linearelastic:", le.__file__)
 assert "tolerance" in inspect.signature(mf.evaluate_at_points).parameters
 assert sol.__file__.startswith("/home/utils/"), "Fall 08 soll mit solution.py des Cluster-Baums laufen"
 ' || { echo "FEHLER: Paketpfade"; status=1; }
+
+if ! check_cache && [[ "$JIT_CACHE" != "$JIT_CACHE_SCRATCH" ]]; then
+  echo "Der Cache unter /tmp ist nicht benutzbar; Ausweichen auf $JIT_CACHE_SCRATCH"
+  mkdir -p "$JIT_CACHE_SCRATCH" && use_cache "$JIT_CACHE_SCRATCH"
+  check_cache || JIT_CACHE=""
+elif [[ "$JIT_CACHE" == "$JIT_CACHE_SCRATCH" ]]; then
+  check_cache || JIT_CACHE=""
+fi
+if [[ -z "$JIT_CACHE" ]]; then
+  echo "FEHLER: der Container benutzt keinen eigenen Uebersetzungs-Cache. Mit dem alten Cache"
+  echo "        (502 719 Dateien) reichen die Zeitgrenzen nicht. Der Job endet, ohne zu rechnen."
+  step "Ende, Exit-Code 4"
+  exit 4
+fi
+echo "Uebersetzungs-Cache des Jobs: $JIT_CACHE"
 
 TMO=180
 res_mpirun="$(probe mpirun)"
@@ -238,5 +309,6 @@ run_container 1 "$PY_MF" "$CASE_DIR" python3 "$CASE.py" --compare --tag _eps0012
   | tee "$CASE_DIR/results/${CASE}_eps00125_compare.log"
 [[ ${PIPESTATUS[0]} -eq 0 ]] || status=1
 
+echo "Uebersetzungs-Cache am Ende: $(find "$JIT_CACHE" -type f | wc -l) Dateien, $(du -sh "$JIT_CACHE" | cut -f1)"
 step "Ende, Exit-Code $status"
 exit $status

@@ -1,0 +1,5 @@
+MPI-STATUS: Process: 0 of 1 processes.
+DOLFINx version: 0.7.3 based on GIT commit: 25db9a743ef95a78f686f05e38607aa18281b0d6 of https://github.com/FEniCS/dolfinx/
+NO SOLVER PROVIDED. Default solver created each time step
+Newton settings: max_it=8 rtol=1e-09 atol=1e-10 criterion=residual relaxation=1  (Defaults)
+KSP options (prefix 'nls_solve_'): defaults applied = {'mat_mumps_icntl_14': 100, 'mat_mumps_icntl_4': 1}, already set by script = ['pc_factor_mat_solver_type']

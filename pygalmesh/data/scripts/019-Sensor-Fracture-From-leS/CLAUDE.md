@@ -21,7 +21,7 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 | Paket | Inhalt | Stand 29.12.2026 |
 |---|---|---|
 | P0 | Bestandsaufnahme | fertig, siehe Protokoll |
-| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig; Cluster-Job vorbereitet (`p1_verification/`), nicht eingereicht. Netzjob für `medium` läuft unter 60023993 (siehe `JOBS.md`) |
+| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job vorbereitet, nicht freigegeben. Netzjob für `medium`: 60023993 (siehe `JOBS.md`) |
 | P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | offen |
 | P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
 | P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |
@@ -79,6 +79,12 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
   serielle Läufe (Job 60025498, 29.12.2026). Jedes Jobskript dieser Studie prüft deshalb zuerst mit
   einer Startprobe, ob MPI die verlangte Prozesszahl meldet, und jedes Laufskript bricht ab, wenn
   nicht (`--expect_processes` in Fall 08). Gestartet wird mit `mpirun` im Container auf einem Knoten.
+* **Übersetzungs-Cache.** DOLFINx legt übersetzte Formulare in `~/.cache/fenics` ab; im Container ist
+  das `$HOME/dolfinx_alex/shared/as12vapa/.cache/fenics` auf dem Host. Dort lagen am 29.12.2026
+  502 719 Dateien (16 GB), und jeder Aufruf von `fem.form` kostet damit 0,44 s statt 0,001 s. Jedes
+  Jobskript dieser Studie setzt deshalb `APPTAINERENV_XDG_CACHE_HOME` auf einen leeren Ordner je Job
+  (unter `/tmp` des Knotens, sonst auf dem Scratch) und prüft am Anfang, dass der Container ihn
+  benutzt. In P2 messen, ob der Bruchlauf in jedem Zeitschritt neu übersetzt.
 * **Kein Neustart im 016-Skript.** Vor dem Produktionslauf Vorschlag an Alex: Checkpoint oder so
   auslegen, dass ein Job reicht. Zur Schrittzeit auf `medium` gibt es noch keine Messung.
 * Grenzen nennen: Spiegelebene bei x ≈ 23,7 mm ist künstlich; ε ≈ 1,03 mm ist größer als die Stegdicke.
@@ -90,6 +96,8 @@ CLAUDE.md, CLAUDE_PROJECT_NOTES.md, JOBS.md
 status_CLUSTER.sh   Status auf dem Cluster (Queue, sacct, Logs), liest nur
 monitor_MAC.sh      Überwachung eines Jobs vom Mac aus, schreibt monitor_logs/monitor_<JobID>.txt
 p1_verification/    P1 auf dem Cluster: Kopie der 078-Skripte, Zusatzordner für alex, Jobskript
+p1_verification/cluster_results_<JobID>/   Textausgaben eines Jobs (vom Scratch gesichert)
+monitor_logs/       Protokolle von monitor_MAC.sh
 ```
 
 Die Kopie der 016-Vorlage mit der Auslesung (P2) kommt hinzu, sobald P1 geprüft ist.

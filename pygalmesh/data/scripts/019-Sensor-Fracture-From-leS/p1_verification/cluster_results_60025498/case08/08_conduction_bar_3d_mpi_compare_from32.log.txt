@@ -1,0 +1,1 @@
+--compare needs at least two result files /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/078/results/08_conduction_bar_3d_mpi_np*.json, found 0

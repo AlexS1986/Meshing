@@ -1,0 +1,691 @@
+
+=== 2026-12-29 19:53:35  0. Vorpruefung: Kopien und Paketpfade
+Job 60025498 auf mpsd0004, Konto p0023647, Knoten mpsd0004, Tasks 96
+CPU: Intel(R) Xeon(R) Platinum 8470Q, OPENBLAS_CORETYPE=SkylakeX
+dolfinx 0.7.3
+multiphysics: /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/alex_overlay_multiphysics/alex/multiphysics.py
+solution    : /home/utils/alex/solution.py
+linearelastic: /home/utils/alex/linearelastic.py
+
+=== 2026-12-29 19:53:39  1. Fall 08, Netz der lokalen Laeufe, 32 und 96 Prozesse
+PASS  08_conduction_bar_3d_mpi, 32 Prozesse
+33:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+34:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+35:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+36:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+37:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+38:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+39:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+40:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+41:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+42:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+43:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+44:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+45:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+46:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+47:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+48:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+49:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+50:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+51:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+52:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+53:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+54:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+55:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+56:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+57:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+58:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+59:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+60:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+61:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+62:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+63:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+64:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+141:times: 2D reference 25.7 s, mesh 0.6 s, crack profile 2.37 s each, conduction solve 1.38 s each (max 4.01 s, 21 solves), total 125 s
+208:ALL PASSED
+221:times: 2D reference 27.2 s, mesh 0.6 s, crack profile 2.37 s each, conduction solve 1.45 s each (max 4.07 s, 21 solves), total 125 s
+288:ALL PASSED
+301:times: 2D reference 25.5 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.45 s each (max 4.05 s, 21 solves), total 124 s
+368:ALL PASSED
+381:times: 2D reference 24.9 s, mesh 0.6 s, crack profile 2.36 s each, conduction solve 1.40 s each (max 4.03 s, 21 solves), total 124 s
+448:ALL PASSED
+461:times: 2D reference 26.8 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.45 s each (max 4.05 s, 21 solves), total 125 s
+528:ALL PASSED
+541:times: 2D reference 26.6 s, mesh 0.6 s, crack profile 2.39 s each, conduction solve 1.37 s each (max 4.07 s, 21 solves), total 125 s
+608:ALL PASSED
+622:times: 2D reference 25.1 s, mesh 0.6 s, crack profile 2.41 s each, conduction solve 1.37 s each (max 4.05 s, 21 solves), total 125 s
+689:ALL PASSED
+701:times: 2D reference 26.5 s, mesh 0.6 s, crack profile 2.39 s each, conduction solve 1.45 s each (max 4.04 s, 21 solves), total 125 s
+768:ALL PASSED
+781:times: 2D reference 25.0 s, mesh 0.6 s, crack profile 2.39 s each, conduction solve 1.37 s each (max 4.05 s, 21 solves), total 125 s
+848:ALL PASSED
+861:times: 2D reference 24.9 s, mesh 0.6 s, crack profile 2.37 s each, conduction solve 1.45 s each (max 4.02 s, 21 solves), total 125 s
+928:ALL PASSED
+941:times: 2D reference 27.2 s, mesh 0.6 s, crack profile 2.36 s each, conduction solve 1.46 s each (max 4.06 s, 21 solves), total 126 s
+1008:ALL PASSED
+1021:times: 2D reference 25.0 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.34 s each (max 4.04 s, 21 solves), total 125 s
+1088:ALL PASSED
+1101:times: 2D reference 25.5 s, mesh 0.6 s, crack profile 2.40 s each, conduction solve 1.46 s each (max 4.06 s, 21 solves), total 125 s
+1168:ALL PASSED
+1181:times: 2D reference 25.5 s, mesh 0.6 s, crack profile 2.40 s each, conduction solve 1.46 s each (max 4.04 s, 21 solves), total 125 s
+1248:ALL PASSED
+1261:times: 2D reference 25.6 s, mesh 0.6 s, crack profile 2.37 s each, conduction solve 1.46 s each (max 4.07 s, 21 solves), total 125 s
+1328:ALL PASSED
+1341:times: 2D reference 25.8 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.35 s each (max 4.05 s, 21 solves), total 125 s
+1409:ALL PASSED
+1421:times: 2D reference 25.6 s, mesh 0.6 s, crack profile 2.39 s each, conduction solve 1.46 s each (max 4.06 s, 21 solves), total 125 s
+1488:ALL PASSED
+1501:times: 2D reference 27.4 s, mesh 0.6 s, crack profile 2.43 s each, conduction solve 1.38 s each (max 4.07 s, 21 solves), total 126 s
+1568:ALL PASSED
+1581:times: 2D reference 25.3 s, mesh 0.6 s, crack profile 2.71 s each, conduction solve 1.34 s each (max 4.03 s, 21 solves), total 125 s
+1648:ALL PASSED
+1661:times: 2D reference 25.1 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.35 s each (max 4.04 s, 21 solves), total 125 s
+1728:ALL PASSED
+1741:times: 2D reference 25.5 s, mesh 0.6 s, crack profile 2.40 s each, conduction solve 1.41 s each (max 4.06 s, 21 solves), total 125 s
+1808:ALL PASSED
+1821:times: 2D reference 25.4 s, mesh 0.6 s, crack profile 2.42 s each, conduction solve 1.45 s each (max 4.05 s, 21 solves), total 125 s
+1888:ALL PASSED
+1901:times: 2D reference 26.6 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.34 s each (max 4.03 s, 21 solves), total 125 s
+1968:ALL PASSED
+1981:times: 2D reference 25.8 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.35 s each (max 4.05 s, 21 solves), total 125 s
+2048:ALL PASSED
+2061:times: 2D reference 25.8 s, mesh 0.6 s, crack profile 2.39 s each, conduction solve 1.36 s each (max 4.05 s, 21 solves), total 125 s
+2128:ALL PASSED
+2141:times: 2D reference 27.1 s, mesh 0.6 s, crack profile 2.40 s each, conduction solve 1.42 s each (max 4.07 s, 21 solves), total 126 s
+2208:ALL PASSED
+2221:times: 2D reference 25.8 s, mesh 0.6 s, crack profile 2.41 s each, conduction solve 1.36 s each (max 4.05 s, 21 solves), total 125 s
+2288:ALL PASSED
+2301:times: 2D reference 26.8 s, mesh 0.6 s, crack profile 2.36 s each, conduction solve 1.36 s each (max 4.04 s, 21 solves), total 126 s
+2368:ALL PASSED
+2381:times: 2D reference 25.0 s, mesh 0.6 s, crack profile 2.38 s each, conduction solve 1.36 s each (max 4.08 s, 21 solves), total 126 s
+2448:ALL PASSED
+2461:times: 2D reference 25.6 s, mesh 0.6 s, crack profile 2.42 s each, conduction solve 1.37 s each (max 4.09 s, 21 solves), total 126 s
+2528:ALL PASSED
+2541:times: 2D reference 25.8 s, mesh 0.6 s, crack profile 2.41 s each, conduction solve 1.38 s each (max 4.05 s, 21 solves), total 126 s
+2608:ALL PASSED
+2621:times: 2D reference 26.5 s, mesh 0.6 s, crack profile 2.40 s each, conduction solve 1.42 s each (max 4.06 s, 21 solves), total 126 s
+2688:ALL PASSED
+PASS  08_conduction_bar_3d_mpi, 96 Prozesse
+97:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+98:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+99:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+100:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+101:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+102:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+103:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+104:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+105:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+106:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+107:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+108:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+109:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+110:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+111:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+112:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+113:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+114:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+115:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+116:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+117:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+118:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+119:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+120:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+121:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+122:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+123:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+124:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+125:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+126:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+127:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+128:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+129:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+130:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+131:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+132:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+133:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+134:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+135:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+136:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+137:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+138:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+139:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+140:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+141:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+142:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+143:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+144:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+145:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+146:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+147:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+148:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+149:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+150:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+151:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+152:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+153:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+154:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+155:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+156:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+157:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+158:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+159:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+160:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+161:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+162:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+163:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+164:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+165:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+166:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+167:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+168:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+169:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+170:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+171:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+172:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+173:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+174:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+175:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+176:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+177:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+178:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+179:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+180:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+181:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+182:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+183:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+184:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+185:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+186:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+187:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+188:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+189:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+190:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+191:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+192:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 177600 to 177600
+397:times: 2D reference 38.0 s, mesh 1.1 s, crack profile 2.73 s each, conduction solve 2.36 s each (max 2.69 s, 21 solves), total 156 s
+464:ALL PASSED
+477:times: 2D reference 40.0 s, mesh 1.1 s, crack profile 3.29 s each, conduction solve 2.24 s each (max 2.65 s, 21 solves), total 158 s
+544:ALL PASSED
+557:times: 2D reference 39.2 s, mesh 1.1 s, crack profile 3.25 s each, conduction solve 2.26 s each (max 2.79 s, 21 solves), total 158 s
+624:ALL PASSED
+637:times: 2D reference 38.8 s, mesh 1.1 s, crack profile 3.28 s each, conduction solve 2.29 s each (max 2.81 s, 21 solves), total 158 s
+704:ALL PASSED
+717:times: 2D reference 38.4 s, mesh 1.1 s, crack profile 3.16 s each, conduction solve 2.30 s each (max 2.65 s, 21 solves), total 159 s
+784:ALL PASSED
+797:times: 2D reference 39.4 s, mesh 1.1 s, crack profile 3.37 s each, conduction solve 2.29 s each (max 2.82 s, 21 solves), total 160 s
+864:ALL PASSED
+877:times: 2D reference 40.2 s, mesh 1.3 s, crack profile 2.98 s each, conduction solve 2.29 s each (max 2.64 s, 21 solves), total 159 s
+944:ALL PASSED
+957:times: 2D reference 40.8 s, mesh 1.3 s, crack profile 3.11 s each, conduction solve 2.30 s each (max 2.59 s, 21 solves), total 159 s
+1024:ALL PASSED
+1037:times: 2D reference 40.4 s, mesh 1.1 s, crack profile 3.45 s each, conduction solve 2.33 s each (max 2.74 s, 21 solves), total 160 s
+1104:ALL PASSED
+1117:times: 2D reference 39.6 s, mesh 1.1 s, crack profile 3.13 s each, conduction solve 2.33 s each (max 2.80 s, 21 solves), total 160 s
+1184:ALL PASSED
+1197:times: 2D reference 40.3 s, mesh 1.2 s, crack profile 3.17 s each, conduction solve 2.28 s each (max 2.68 s, 21 solves), total 160 s
+1264:ALL PASSED
+1277:times: 2D reference 39.5 s, mesh 1.1 s, crack profile 3.40 s each, conduction solve 2.38 s each (max 2.70 s, 21 solves), total 160 s
+1344:ALL PASSED
+1357:times: 2D reference 39.9 s, mesh 1.1 s, crack profile 3.15 s each, conduction solve 2.36 s each (max 2.80 s, 21 solves), total 161 s
+1424:ALL PASSED
+1437:times: 2D reference 40.5 s, mesh 1.2 s, crack profile 2.95 s each, conduction solve 2.33 s each (max 2.70 s, 21 solves), total 160 s
+1504:ALL PASSED
+1517:times: 2D reference 40.7 s, mesh 1.2 s, crack profile 2.94 s each, conduction solve 2.32 s each (max 2.74 s, 21 solves), total 161 s
+1584:ALL PASSED
+1597:times: 2D reference 41.6 s, mesh 1.2 s, crack profile 3.03 s each, conduction solve 2.30 s each (max 2.64 s, 21 solves), total 161 s
+1664:ALL PASSED
+1677:times: 2D reference 42.4 s, mesh 1.2 s, crack profile 3.16 s each, conduction solve 2.25 s each (max 2.73 s, 21 solves), total 161 s
+1744:ALL PASSED
+1757:times: 2D reference 42.1 s, mesh 1.2 s, crack profile 3.06 s each, conduction solve 2.27 s each (max 2.76 s, 21 solves), total 161 s
+1824:ALL PASSED
+1837:times: 2D reference 40.1 s, mesh 1.1 s, crack profile 3.58 s each, conduction solve 2.40 s each (max 2.75 s, 21 solves), total 162 s
+1904:ALL PASSED
+1917:times: 2D reference 39.6 s, mesh 1.1 s, crack profile 3.57 s each, conduction solve 2.39 s each (max 2.80 s, 21 solves), total 162 s
+1984:ALL PASSED
+1997:times: 2D reference 43.2 s, mesh 1.1 s, crack profile 3.13 s each, conduction solve 2.30 s each (max 2.64 s, 21 solves), total 160 s
+2064:ALL PASSED
+2077:times: 2D reference 40.4 s, mesh 1.2 s, crack profile 3.29 s each, conduction solve 2.35 s each (max 2.78 s, 21 solves), total 162 s
+2144:ALL PASSED
+2157:times: 2D reference 39.8 s, mesh 1.1 s, crack profile 3.57 s each, conduction solve 2.41 s each (max 2.78 s, 21 solves), total 162 s
+2224:ALL PASSED
+2237:times: 2D reference 44.0 s, mesh 1.1 s, crack profile 3.04 s each, conduction solve 2.35 s each (max 2.60 s, 21 solves), total 161 s
+2304:ALL PASSED
+2317:times: 2D reference 41.0 s, mesh 1.2 s, crack profile 3.18 s each, conduction solve 2.43 s each (max 2.81 s, 21 solves), total 163 s
+2384:ALL PASSED
+2397:times: 2D reference 43.9 s, mesh 1.3 s, crack profile 2.99 s each, conduction solve 2.31 s each (max 2.69 s, 21 solves), total 161 s
+2464:ALL PASSED
+2477:times: 2D reference 41.6 s, mesh 1.3 s, crack profile 2.90 s each, conduction solve 2.35 s each (max 2.81 s, 21 solves), total 163 s
+2544:ALL PASSED
+2557:times: 2D reference 41.8 s, mesh 1.2 s, crack profile 2.94 s each, conduction solve 2.36 s each (max 2.76 s, 21 solves), total 162 s
+2624:ALL PASSED
+2637:times: 2D reference 42.3 s, mesh 1.4 s, crack profile 3.12 s each, conduction solve 2.37 s each (max 2.65 s, 21 solves), total 162 s
+2704:ALL PASSED
+2717:times: 2D reference 41.3 s, mesh 1.2 s, crack profile 3.18 s each, conduction solve 2.36 s each (max 2.73 s, 21 solves), total 163 s
+2784:ALL PASSED
+2797:times: 2D reference 43.5 s, mesh 1.1 s, crack profile 3.07 s each, conduction solve 2.33 s each (max 2.80 s, 21 solves), total 162 s
+2864:ALL PASSED
+2877:times: 2D reference 40.1 s, mesh 1.1 s, crack profile 3.56 s each, conduction solve 2.48 s each (max 2.84 s, 21 solves), total 164 s
+2944:ALL PASSED
+2957:times: 2D reference 42.9 s, mesh 1.2 s, crack profile 3.15 s each, conduction solve 2.33 s each (max 2.84 s, 21 solves), total 162 s
+3024:ALL PASSED
+3037:times: 2D reference 42.1 s, mesh 1.1 s, crack profile 3.09 s each, conduction solve 2.31 s each (max 2.81 s, 21 solves), total 162 s
+3104:ALL PASSED
+3117:times: 2D reference 43.5 s, mesh 1.1 s, crack profile 3.10 s each, conduction solve 2.35 s each (max 2.71 s, 21 solves), total 161 s
+3184:ALL PASSED
+3197:times: 2D reference 44.6 s, mesh 1.1 s, crack profile 3.22 s each, conduction solve 2.28 s each (max 2.72 s, 21 solves), total 162 s
+3264:ALL PASSED
+3277:times: 2D reference 42.0 s, mesh 1.2 s, crack profile 2.97 s each, conduction solve 2.28 s each (max 2.74 s, 21 solves), total 163 s
+3344:ALL PASSED
+3357:times: 2D reference 40.0 s, mesh 1.1 s, crack profile 3.37 s each, conduction solve 2.45 s each (max 2.80 s, 21 solves), total 164 s
+3424:ALL PASSED
+3437:times: 2D reference 44.5 s, mesh 1.1 s, crack profile 3.15 s each, conduction solve 2.32 s each (max 2.68 s, 21 solves), total 161 s
+3504:ALL PASSED
+3517:times: 2D reference 44.1 s, mesh 1.3 s, crack profile 3.23 s each, conduction solve 2.38 s each (max 2.71 s, 21 solves), total 163 s
+3584:ALL PASSED
+3597:times: 2D reference 44.7 s, mesh 1.0 s, crack profile 3.37 s each, conduction solve 2.24 s each (max 2.55 s, 21 solves), total 162 s
+3664:ALL PASSED
+3677:times: 2D reference 42.1 s, mesh 1.2 s, crack profile 2.99 s each, conduction solve 2.31 s each (max 2.88 s, 21 solves), total 164 s
+3744:ALL PASSED
+3757:times: 2D reference 44.6 s, mesh 1.2 s, crack profile 3.26 s each, conduction solve 2.22 s each (max 2.81 s, 21 solves), total 162 s
+3824:ALL PASSED
+3837:times: 2D reference 43.6 s, mesh 1.1 s, crack profile 3.23 s each, conduction solve 2.33 s each (max 2.74 s, 21 solves), total 162 s
+3904:ALL PASSED
+3917:times: 2D reference 43.7 s, mesh 1.1 s, crack profile 3.20 s each, conduction solve 2.37 s each (max 2.78 s, 21 solves), total 163 s
+3984:ALL PASSED
+3997:times: 2D reference 44.9 s, mesh 1.1 s, crack profile 3.28 s each, conduction solve 2.31 s each (max 2.84 s, 21 solves), total 163 s
+4064:ALL PASSED
+4077:times: 2D reference 43.7 s, mesh 1.1 s, crack profile 3.32 s each, conduction solve 2.25 s each (max 2.63 s, 21 solves), total 163 s
+4144:ALL PASSED
+4157:times: 2D reference 44.3 s, mesh 1.3 s, crack profile 3.05 s each, conduction solve 2.45 s each (max 2.81 s, 21 solves), total 163 s
+4224:ALL PASSED
+4237:times: 2D reference 40.5 s, mesh 1.2 s, crack profile 3.47 s each, conduction solve 2.40 s each (max 2.85 s, 21 solves), total 165 s
+4304:ALL PASSED
+4317:times: 2D reference 43.2 s, mesh 1.1 s, crack profile 3.22 s each, conduction solve 2.39 s each (max 2.70 s, 21 solves), total 163 s
+4384:ALL PASSED
+4397:times: 2D reference 43.0 s, mesh 1.1 s, crack profile 3.04 s each, conduction solve 2.37 s each (max 2.75 s, 21 solves), total 163 s
+4464:ALL PASSED
+4477:times: 2D reference 44.0 s, mesh 1.1 s, crack profile 3.07 s each, conduction solve 2.37 s each (max 2.75 s, 21 solves), total 162 s
+4544:ALL PASSED
+4558:times: 2D reference 41.3 s, mesh 1.3 s, crack profile 3.11 s each, conduction solve 2.37 s each (max 2.82 s, 21 solves), total 164 s
+4632:times: 2D reference 44.2 s, mesh 1.1 s, crack profile 3.16 s each, conduction solve 2.33 s each (max 2.82 s, 21 solves), total 163 s
+4664:ALL PASSED
+4704:ALL PASSED
+4717:times: 2D reference 44.6 s, mesh 1.1 s, crack profile 2.97 s each, conduction solve 2.26 s each (max 2.74 s, 21 solves), total 162 s
+4784:ALL PASSED
+4797:times: 2D reference 44.0 s, mesh 1.1 s, crack profile 3.19 s each, conduction solve 2.36 s each (max 2.68 s, 21 solves), total 163 s
+4864:ALL PASSED
+4877:times: 2D reference 41.5 s, mesh 1.3 s, crack profile 3.24 s each, conduction solve 2.32 s each (max 2.80 s, 21 solves), total 165 s
+4944:ALL PASSED
+4957:times: 2D reference 42.8 s, mesh 1.3 s, crack profile 3.05 s each, conduction solve 2.32 s each (max 2.85 s, 21 solves), total 163 s
+5024:ALL PASSED
+5037:times: 2D reference 43.6 s, mesh 1.1 s, crack profile 2.99 s each, conduction solve 2.41 s each (max 2.79 s, 21 solves), total 163 s
+5104:ALL PASSED
+5117:times: 2D reference 45.4 s, mesh 1.2 s, crack profile 3.09 s each, conduction solve 2.22 s each (max 2.80 s, 21 solves), total 162 s
+5184:ALL PASSED
+5197:times: 2D reference 43.6 s, mesh 1.1 s, crack profile 3.28 s each, conduction solve 2.30 s each (max 2.79 s, 21 solves), total 163 s
+5264:ALL PASSED
+5277:times: 2D reference 44.7 s, mesh 1.1 s, crack profile 3.26 s each, conduction solve 2.26 s each (max 2.76 s, 21 solves), total 163 s
+5344:ALL PASSED
+5357:times: 2D reference 44.5 s, mesh 1.1 s, crack profile 3.29 s each, conduction solve 2.27 s each (max 2.75 s, 21 solves), total 163 s
+5424:ALL PASSED
+5437:times: 2D reference 44.1 s, mesh 1.1 s, crack profile 3.12 s each, conduction solve 2.43 s each (max 2.77 s, 21 solves), total 163 s
+5504:ALL PASSED
+5517:times: 2D reference 44.7 s, mesh 1.1 s, crack profile 3.28 s each, conduction solve 2.33 s each (max 2.77 s, 21 solves), total 163 s
+5584:ALL PASSED
+5597:times: 2D reference 44.7 s, mesh 1.2 s, crack profile 3.22 s each, conduction solve 2.30 s each (max 2.78 s, 21 solves), total 163 s
+5664:ALL PASSED
+5677:times: 2D reference 44.8 s, mesh 1.2 s, crack profile 3.04 s each, conduction solve 2.32 s each (max 2.65 s, 21 solves), total 164 s
+5744:ALL PASSED
+5757:times: 2D reference 43.7 s, mesh 1.1 s, crack profile 3.27 s each, conduction solve 2.37 s each (max 2.81 s, 21 solves), total 163 s
+5825:ALL PASSED
+5837:times: 2D reference 44.0 s, mesh 1.1 s, crack profile 3.12 s each, conduction solve 2.42 s each (max 2.83 s, 21 solves), total 163 s
+5904:ALL PASSED
+5917:times: 2D reference 45.0 s, mesh 1.2 s, crack profile 3.28 s each, conduction solve 2.30 s each (max 2.77 s, 21 solves), total 163 s
+5984:ALL PASSED
+5997:times: 2D reference 44.5 s, mesh 1.1 s, crack profile 3.23 s each, conduction solve 2.33 s each (max 2.78 s, 21 solves), total 163 s
+6064:ALL PASSED
+6077:times: 2D reference 45.5 s, mesh 1.1 s, crack profile 3.21 s each, conduction solve 2.26 s each (max 2.68 s, 21 solves), total 163 s
+6144:ALL PASSED
+6157:times: 2D reference 44.1 s, mesh 1.1 s, crack profile 3.10 s each, conduction solve 2.32 s each (max 2.73 s, 21 solves), total 164 s
+6224:ALL PASSED
+6237:times: 2D reference 45.4 s, mesh 1.1 s, crack profile 3.14 s each, conduction solve 2.23 s each (max 2.79 s, 21 solves), total 164 s
+6304:ALL PASSED
+6317:times: 2D reference 44.5 s, mesh 1.0 s, crack profile 3.26 s each, conduction solve 2.27 s each (max 2.80 s, 21 solves), total 163 s
+6384:ALL PASSED
+6397:times: 2D reference 45.1 s, mesh 1.3 s, crack profile 3.12 s each, conduction solve 2.32 s each (max 2.72 s, 21 solves), total 164 s
+6464:ALL PASSED
+6477:times: 2D reference 45.5 s, mesh 1.1 s, crack profile 3.24 s each, conduction solve 2.19 s each (max 2.75 s, 21 solves), total 164 s
+6544:ALL PASSED
+6557:times: 2D reference 46.4 s, mesh 1.2 s, crack profile 2.79 s each, conduction solve 2.25 s each (max 2.72 s, 21 solves), total 164 s
+6624:ALL PASSED
+6637:times: 2D reference 45.8 s, mesh 1.2 s, crack profile 3.00 s each, conduction solve 2.25 s each (max 2.76 s, 21 solves), total 164 s
+6704:ALL PASSED
+6717:times: 2D reference 45.4 s, mesh 1.1 s, crack profile 3.26 s each, conduction solve 2.27 s each (max 2.81 s, 21 solves), total 164 s
+6784:ALL PASSED
+6797:times: 2D reference 45.5 s, mesh 1.1 s, crack profile 3.34 s each, conduction solve 2.27 s each (max 2.75 s, 21 solves), total 164 s
+6864:ALL PASSED
+6877:times: 2D reference 44.0 s, mesh 1.2 s, crack profile 3.04 s each, conduction solve 2.44 s each (max 2.85 s, 21 solves), total 164 s
+6944:ALL PASSED
+6957:times: 2D reference 46.0 s, mesh 1.1 s, crack profile 3.07 s each, conduction solve 2.25 s each (max 2.67 s, 21 solves), total 164 s
+7024:ALL PASSED
+7037:times: 2D reference 45.6 s, mesh 1.0 s, crack profile 3.26 s each, conduction solve 2.25 s each (max 2.72 s, 21 solves), total 164 s
+7105:ALL PASSED
+7117:times: 2D reference 44.5 s, mesh 1.1 s, crack profile 3.22 s each, conduction solve 2.31 s each (max 2.72 s, 21 solves), total 164 s
+7184:ALL PASSED
+7197:times: 2D reference 45.0 s, mesh 1.0 s, crack profile 3.13 s each, conduction solve 2.30 s each (max 2.70 s, 21 solves), total 164 s
+7264:ALL PASSED
+7277:times: 2D reference 44.7 s, mesh 1.0 s, crack profile 3.24 s each, conduction solve 2.30 s each (max 2.76 s, 21 solves), total 164 s
+7344:ALL PASSED
+7357:times: 2D reference 43.5 s, mesh 1.2 s, crack profile 3.31 s each, conduction solve 2.33 s each (max 2.78 s, 21 solves), total 164 s
+7424:ALL PASSED
+7437:times: 2D reference 45.4 s, mesh 1.2 s, crack profile 3.37 s each, conduction solve 2.27 s each (max 2.77 s, 21 solves), total 164 s
+7504:ALL PASSED
+7517:times: 2D reference 45.1 s, mesh 1.1 s, crack profile 3.21 s each, conduction solve 2.29 s each (max 2.70 s, 21 solves), total 165 s
+7584:ALL PASSED
+7597:times: 2D reference 45.4 s, mesh 1.1 s, crack profile 3.05 s each, conduction solve 2.26 s each (max 2.71 s, 21 solves), total 164 s
+7664:ALL PASSED
+7677:times: 2D reference 44.4 s, mesh 1.1 s, crack profile 3.00 s each, conduction solve 2.35 s each (max 2.80 s, 21 solves), total 164 s
+7744:ALL PASSED
+7757:times: 2D reference 44.6 s, mesh 1.0 s, crack profile 3.26 s each, conduction solve 2.28 s each (max 2.74 s, 21 solves), total 164 s
+7824:ALL PASSED
+7837:times: 2D reference 45.5 s, mesh 1.1 s, crack profile 3.17 s each, conduction solve 2.28 s each (max 2.78 s, 21 solves), total 165 s
+7904:ALL PASSED
+7917:times: 2D reference 45.6 s, mesh 1.2 s, crack profile 3.18 s each, conduction solve 2.24 s each (max 2.65 s, 21 solves), total 165 s
+7984:ALL PASSED
+7997:times: 2D reference 46.4 s, mesh 1.2 s, crack profile 3.16 s each, conduction solve 2.27 s each (max 2.72 s, 21 solves), total 164 s
+8064:ALL PASSED
+--compare needs at least two result files /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/078/results/08_conduction_bar_3d_mpi_np*.json, found 0
+
+reference: 1 process(es), 08_conduction_bar_3d_mpi_np1.json
+ processes       host         max dR/R       max |dphi|  t_total/s  t_solve/s  result
+         1     x86_64        0.000e+00        0.000e+00      164.5       2.27  PASS
+         4    aarch64        1.443e-12        5.368e-14       15.9       0.40  PASS
+         8    aarch64        1.579e-12        5.676e-14       17.7       0.42  PASS
+ALL PASSED
+
+=== 2026-12-29 19:58:41  2. Fall 08, Netz in Produktionsgroesse (--eps 0.0125), 32 und 96 Prozesse
+PASS  08_conduction_bar_3d_mpi --eps 0.0125, 32 Prozesse
+33:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+34:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+35:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+36:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+37:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+38:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+39:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+40:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+41:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+42:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+43:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+44:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+45:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+46:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+47:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+48:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+49:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+50:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+51:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+52:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+53:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+54:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+55:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+56:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+57:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+58:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+59:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+60:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+61:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+62:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+63:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+64:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+141:times: 2D reference 15.2 s, mesh 8.5 s, crack profile 57.20 s each, conduction solve 57.35 s each (max 58.14 s, 21 solves), total 1459 s
+208:ALL PASSED
+221:times: 2D reference 15.3 s, mesh 8.4 s, crack profile 57.36 s each, conduction solve 57.58 s each (max 58.45 s, 21 solves), total 1465 s
+288:ALL PASSED
+301:times: 2D reference 15.5 s, mesh 8.5 s, crack profile 57.50 s each, conduction solve 57.66 s each (max 58.39 s, 21 solves), total 1464 s
+368:ALL PASSED
+381:times: 2D reference 15.6 s, mesh 8.6 s, crack profile 57.61 s each, conduction solve 57.69 s each (max 58.46 s, 21 solves), total 1465 s
+448:ALL PASSED
+461:times: 2D reference 15.6 s, mesh 8.7 s, crack profile 57.46 s each, conduction solve 57.68 s each (max 58.16 s, 21 solves), total 1465 s
+528:ALL PASSED
+541:times: 2D reference 15.4 s, mesh 8.5 s, crack profile 57.49 s each, conduction solve 57.69 s each (max 58.53 s, 21 solves), total 1467 s
+608:ALL PASSED
+621:times: 2D reference 15.5 s, mesh 8.6 s, crack profile 57.37 s each, conduction solve 57.67 s each (max 58.59 s, 21 solves), total 1467 s
+688:ALL PASSED
+701:times: 2D reference 15.7 s, mesh 8.6 s, crack profile 57.48 s each, conduction solve 57.67 s each (max 58.37 s, 21 solves), total 1466 s
+768:ALL PASSED
+781:times: 2D reference 15.6 s, mesh 8.7 s, crack profile 57.55 s each, conduction solve 57.74 s each (max 58.34 s, 21 solves), total 1466 s
+848:ALL PASSED
+861:times: 2D reference 15.5 s, mesh 8.5 s, crack profile 57.57 s each, conduction solve 57.67 s each (max 58.44 s, 21 solves), total 1467 s
+928:ALL PASSED
+941:times: 2D reference 15.6 s, mesh 8.8 s, crack profile 57.71 s each, conduction solve 57.79 s each (max 58.39 s, 21 solves), total 1469 s
+1008:ALL PASSED
+1021:times: 2D reference 15.5 s, mesh 8.6 s, crack profile 58.00 s each, conduction solve 57.87 s each (max 58.58 s, 21 solves), total 1470 s
+1088:ALL PASSED
+1101:times: 2D reference 15.6 s, mesh 8.6 s, crack profile 57.75 s each, conduction solve 57.89 s each (max 58.65 s, 21 solves), total 1470 s
+1168:ALL PASSED
+1181:times: 2D reference 15.3 s, mesh 8.6 s, crack profile 57.66 s each, conduction solve 57.89 s each (max 58.34 s, 21 solves), total 1471 s
+1248:ALL PASSED
+1261:times: 2D reference 15.5 s, mesh 8.5 s, crack profile 57.63 s each, conduction solve 57.78 s each (max 58.31 s, 21 solves), total 1472 s
+1328:ALL PASSED
+1341:times: 2D reference 15.5 s, mesh 8.8 s, crack profile 57.54 s each, conduction solve 57.85 s each (max 58.64 s, 21 solves), total 1472 s
+1408:ALL PASSED
+1421:times: 2D reference 15.7 s, mesh 8.6 s, crack profile 57.99 s each, conduction solve 57.95 s each (max 58.89 s, 21 solves), total 1472 s
+1488:ALL PASSED
+1501:times: 2D reference 15.3 s, mesh 8.5 s, crack profile 57.70 s each, conduction solve 57.97 s each (max 59.07 s, 21 solves), total 1473 s
+1568:ALL PASSED
+1581:times: 2D reference 15.2 s, mesh 8.6 s, crack profile 57.84 s each, conduction solve 57.93 s each (max 58.68 s, 21 solves), total 1473 s
+1648:ALL PASSED
+1661:times: 2D reference 15.6 s, mesh 8.6 s, crack profile 57.90 s each, conduction solve 58.03 s each (max 58.85 s, 21 solves), total 1473 s
+1728:ALL PASSED
+1741:times: 2D reference 15.6 s, mesh 8.5 s, crack profile 57.92 s each, conduction solve 57.93 s each (max 58.43 s, 21 solves), total 1474 s
+1808:ALL PASSED
+1821:times: 2D reference 15.2 s, mesh 8.5 s, crack profile 57.85 s each, conduction solve 57.96 s each (max 58.35 s, 21 solves), total 1474 s
+1888:ALL PASSED
+1901:times: 2D reference 15.5 s, mesh 8.7 s, crack profile 57.86 s each, conduction solve 58.05 s each (max 58.48 s, 21 solves), total 1475 s
+1968:ALL PASSED
+1981:times: 2D reference 15.6 s, mesh 8.8 s, crack profile 57.95 s each, conduction solve 58.10 s each (max 58.46 s, 21 solves), total 1475 s
+2048:ALL PASSED
+2061:times: 2D reference 15.4 s, mesh 8.6 s, crack profile 58.06 s each, conduction solve 58.12 s each (max 59.06 s, 21 solves), total 1475 s
+2128:ALL PASSED
+2141:times: 2D reference 15.6 s, mesh 8.7 s, crack profile 58.20 s each, conduction solve 58.11 s each (max 58.91 s, 21 solves), total 1477 s
+2208:ALL PASSED
+2221:times: 2D reference 15.6 s, mesh 8.8 s, crack profile 57.91 s each, conduction solve 58.16 s each (max 58.52 s, 21 solves), total 1476 s
+2288:ALL PASSED
+2301:times: 2D reference 15.5 s, mesh 8.6 s, crack profile 58.14 s each, conduction solve 58.18 s each (max 58.96 s, 21 solves), total 1477 s
+2368:ALL PASSED
+2381:times: 2D reference 15.6 s, mesh 8.7 s, crack profile 58.32 s each, conduction solve 58.20 s each (max 58.91 s, 21 solves), total 1478 s
+2448:ALL PASSED
+2461:times: 2D reference 15.5 s, mesh 8.4 s, crack profile 58.22 s each, conduction solve 58.33 s each (max 58.80 s, 21 solves), total 1481 s
+2528:ALL PASSED
+2541:times: 2D reference 15.4 s, mesh 8.7 s, crack profile 58.36 s each, conduction solve 58.39 s each (max 58.98 s, 21 solves), total 1482 s
+2608:ALL PASSED
+2621:times: 2D reference 15.6 s, mesh 8.7 s, crack profile 58.18 s each, conduction solve 58.40 s each (max 58.80 s, 21 solves), total 1482 s
+2688:ALL PASSED
+FAIL  08_conduction_bar_3d_mpi --eps 0.0125, 96 Prozesse (siehe /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/078/results/08_conduction_bar_3d_mpi_eps00125_np96.log)
+97:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+98:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+99:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+100:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+101:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+102:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+103:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+104:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+105:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+106:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+107:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+108:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+109:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+110:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+111:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+112:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+113:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+114:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+115:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+116:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+117:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+118:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+119:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+120:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+121:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+122:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+123:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+124:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+125:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+126:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+127:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+128:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+129:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+130:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+131:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+132:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+133:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+134:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+135:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+136:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+137:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+138:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+139:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+140:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+141:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+142:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+143:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+144:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+145:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+146:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+147:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+148:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+149:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+150:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+151:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+152:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+153:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+154:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+155:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+156:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+157:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+158:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+159:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+160:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+161:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+162:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+163:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+164:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+165:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+166:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+167:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+168:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+169:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+170:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+171:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+172:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+173:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+174:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+175:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+176:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+177:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+178:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+179:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+180:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+181:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+182:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+183:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+184:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+185:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+186:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+187:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+188:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+189:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+190:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+191:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+192:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 3686400 to 3686400
+344:times: 2D reference 44.8 s, mesh 12.1 s, crack profile 61.48 s each, conduction solve 114.03 s each (max 1157.81 s, 21 solves), total 2707 s
+411:ALL PASSED
+424:times: 2D reference 44.8 s, mesh 12.4 s, crack profile 61.65 s each, conduction solve 114.48 s each (max 1157.30 s, 21 solves), total 2715 s
+491:ALL PASSED
+504:times: 2D reference 44.8 s, mesh 12.6 s, crack profile 61.62 s each, conduction solve 114.92 s each (max 1165.76 s, 21 solves), total 2719 s
+571:ALL PASSED
+584:times: 2D reference 45.0 s, mesh 12.8 s, crack profile 61.19 s each, conduction solve 114.59 s each (max 1157.07 s, 21 solves), total 2720 s
+651:ALL PASSED
+664:times: 2D reference 44.3 s, mesh 12.8 s, crack profile 61.93 s each, conduction solve 114.79 s each (max 1160.56 s, 21 solves), total 2719 s
+731:ALL PASSED
+744:times: 2D reference 44.1 s, mesh 12.0 s, crack profile 62.26 s each, conduction solve 114.96 s each (max 1157.43 s, 21 solves), total 2721 s
+811:ALL PASSED
+824:times: 2D reference 45.1 s, mesh 12.1 s, crack profile 62.30 s each, conduction solve 114.88 s each (max 1158.43 s, 21 solves), total 2721 s
+891:ALL PASSED
+904:times: 2D reference 44.2 s, mesh 12.6 s, crack profile 61.90 s each, conduction solve 114.84 s each (max 1157.13 s, 21 solves), total 2722 s
+971:ALL PASSED
+984:times: 2D reference 45.0 s, mesh 13.3 s, crack profile 61.69 s each, conduction solve 114.98 s each (max 1158.38 s, 21 solves), total 2723 s
+1051:ALL PASSED
+1064:times: 2D reference 43.7 s, mesh 12.5 s, crack profile 61.30 s each, conduction solve 114.97 s each (max 1159.03 s, 21 solves), total 2722 s
+1131:ALL PASSED
+1144:times: 2D reference 45.2 s, mesh 11.8 s, crack profile 61.50 s each, conduction solve 114.96 s each (max 1157.98 s, 21 solves), total 2723 s
+1211:ALL PASSED
+1224:times: 2D reference 44.1 s, mesh 12.1 s, crack profile 62.31 s each, conduction solve 115.17 s each (max 1164.02 s, 21 solves), total 2723 s
+1291:ALL PASSED
+1304:times: 2D reference 44.1 s, mesh 11.9 s, crack profile 61.99 s each, conduction solve 115.02 s each (max 1157.35 s, 21 solves), total 2724 s
+1371:ALL PASSED
+1384:times: 2D reference 45.3 s, mesh 12.6 s, crack profile 62.52 s each, conduction solve 115.10 s each (max 1156.88 s, 21 solves), total 2725 s
+1451:ALL PASSED
+1464:times: 2D reference 43.6 s, mesh 12.7 s, crack profile 62.42 s each, conduction solve 115.21 s each (max 1159.69 s, 21 solves), total 2725 s
+1531:ALL PASSED
+1544:times: 2D reference 44.3 s, mesh 12.7 s, crack profile 61.77 s each, conduction solve 115.34 s each (max 1165.36 s, 21 solves), total 2725 s
+1611:ALL PASSED
+1624:times: 2D reference 44.2 s, mesh 12.7 s, crack profile 62.00 s each, conduction solve 115.35 s each (max 1159.99 s, 21 solves), total 2727 s
+1691:ALL PASSED
+1704:times: 2D reference 44.6 s, mesh 12.3 s, crack profile 63.06 s each, conduction solve 115.13 s each (max 1164.52 s, 21 solves), total 2727 s
+1771:ALL PASSED
+1784:times: 2D reference 43.7 s, mesh 13.0 s, crack profile 62.63 s each, conduction solve 115.47 s each (max 1162.93 s, 21 solves), total 2730 s
+1851:ALL PASSED
+1864:times: 2D reference 44.0 s, mesh 12.7 s, crack profile 62.58 s each, conduction solve 115.26 s each (max 1165.44 s, 21 solves), total 2733 s
+1931:ALL PASSED
+1944:times: 2D reference 45.2 s, mesh 12.6 s, crack profile 63.15 s each, conduction solve 115.13 s each (max 1156.46 s, 21 solves), total 2734 s
+2011:ALL PASSED
+2024:times: 2D reference 44.3 s, mesh 13.3 s, crack profile 62.96 s each, conduction solve 115.35 s each (max 1165.21 s, 21 solves), total 2735 s
+2091:ALL PASSED
+2104:times: 2D reference 43.6 s, mesh 12.7 s, crack profile 62.79 s each, conduction solve 115.51 s each (max 1165.33 s, 21 solves), total 2738 s
+2171:ALL PASSED
+2184:times: 2D reference 43.9 s, mesh 12.9 s, crack profile 62.90 s each, conduction solve 115.56 s each (max 1165.46 s, 21 solves), total 2738 s
+2251:ALL PASSED
+2264:times: 2D reference 44.5 s, mesh 12.3 s, crack profile 62.84 s each, conduction solve 115.75 s each (max 1165.70 s, 21 solves), total 2739 s
+2331:ALL PASSED
+2344:times: 2D reference 42.7 s, mesh 11.9 s, crack profile 63.60 s each, conduction solve 115.79 s each (max 1165.85 s, 21 solves), total 2743 s
+2411:ALL PASSED
+2424:times: 2D reference 43.3 s, mesh 13.1 s, crack profile 62.96 s each, conduction solve 115.89 s each (max 1164.80 s, 21 solves), total 2746 s
+2491:ALL PASSED
+2504:times: 2D reference 43.2 s, mesh 12.2 s, crack profile 63.98 s each, conduction solve 115.93 s each (max 1164.60 s, 21 solves), total 2746 s
+2571:ALL PASSED
+2584:times: 2D reference 44.5 s, mesh 12.0 s, crack profile 63.91 s each, conduction solve 115.84 s each (max 1163.28 s, 21 solves), total 2746 s
+2651:ALL PASSED
+2664:times: 2D reference 44.8 s, mesh 12.0 s, crack profile 63.86 s each, conduction solve 115.89 s each (max 1164.76 s, 21 solves), total 2749 s
+2731:ALL PASSED
+2744:times: 2D reference 44.4 s, mesh 12.1 s, crack profile 62.67 s each, conduction solve 116.11 s each (max 1165.86 s, 21 solves), total 2751 s
+2811:ALL PASSED
+2824:times: 2D reference 44.1 s, mesh 12.2 s, crack profile 63.55 s each, conduction solve 116.31 s each (max 1165.29 s, 21 solves), total 2754 s
+2891:ALL PASSED
+2904:times: 2D reference 44.0 s, mesh 12.0 s, crack profile 63.43 s each, conduction solve 116.26 s each (max 1166.09 s, 21 solves), total 2754 s
+2971:ALL PASSED
+2984:times: 2D reference 43.5 s, mesh 12.0 s, crack profile 63.81 s each, conduction solve 116.19 s each (max 1164.69 s, 21 solves), total 2755 s
+3051:ALL PASSED
+3064:times: 2D reference 45.0 s, mesh 12.7 s, crack profile 63.29 s each, conduction solve 116.31 s each (max 1165.54 s, 21 solves), total 2757 s
+3131:ALL PASSED
+3144:times: 2D reference 44.2 s, mesh 13.1 s, crack profile 64.67 s each, conduction solve 115.95 s each (max 1161.73 s, 21 solves), total 2758 s
+3211:ALL PASSED
+3224:times: 2D reference 44.5 s, mesh 12.0 s, crack profile 63.79 s each, conduction solve 116.52 s each (max 1165.61 s, 21 solves), total 2760 s
+3291:ALL PASSED
+3304:times: 2D reference 44.1 s, mesh 12.0 s, crack profile 64.23 s each, conduction solve 116.54 s each (max 1165.46 s, 21 solves), total 2760 s
+3371:ALL PASSED
+3384:times: 2D reference 44.8 s, mesh 12.8 s, crack profile 64.06 s each, conduction solve 116.53 s each (max 1164.56 s, 21 solves), total 2761 s
+3451:ALL PASSED
+3464:times: 2D reference 44.7 s, mesh 12.8 s, crack profile 64.19 s each, conduction solve 116.54 s each (max 1162.97 s, 21 solves), total 2762 s
+3531:ALL PASSED
+3544:times: 2D reference 43.6 s, mesh 12.0 s, crack profile 64.69 s each, conduction solve 116.43 s each (max 1164.83 s, 21 solves), total 2762 s
+3611:ALL PASSED
+--compare needs at least two result files /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/078/results/08_conduction_bar_3d_mpi_eps00125_np*.json, found 1
+
+=== 2026-12-29 21:09:39  3. Faelle 01-07 seriell in einer Kopie, Vergleich mit den Ergebnissen vom 11.11.2026
+solution      : /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/alex_overlay_078suite/alex/solution.py
+postprocessing: /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/alex_overlay_078suite/alex/postprocessing.py
+PASS  01_conduction_bar
+PASS  02_potential_drop_static_crack
+PASS  03_crack_closure_contact
+PASS  04_thermal_residual_stress

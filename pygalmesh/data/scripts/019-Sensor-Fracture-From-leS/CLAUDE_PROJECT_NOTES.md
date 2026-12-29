@@ -8,8 +8,14 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 
 ### Kurzfassung
 
-* Eingereicht: Netzjob 60023993 (`mesh-les-frac`, `medium`), nach Freigabe von Alex, 29.12. 19:11.
-  Sonst nichts. Verbrauchte Kernstunden bis dahin: 0.
+* Eingereicht, jeweils nach Freigabe von Alex: Netzjob 60023993 (`mesh-les-frac`, `medium`, 29.12.
+  19:11, wartet noch) und Prüfjob 60025498 (`p1-078-verif`, 29.12. 19:53). Der Prüfjob lief ins
+  Zeitlimit (TIMEOUT nach 01:30:09) und hat 144,2 Kernstunden verbraucht, ohne die Frage von P1 zu
+  beantworten: `srun` hat die Prozesse nicht verbunden.
+* Zwei Befunde zum Cluster, beide betreffen auch die Skripte von 016: (1) `srun … apptainer exec`
+  startet N serielle Einzelläufe statt eines MPI-Laufs. (2) Der Übersetzungs-Cache von DOLFINx auf dem
+  Cluster enthält 502 719 Dateien (16 GB) und macht jeden Formular-Aufruf 0,44 s langsam. Das
+  Jobskript von P1 ist für beides korrigiert und lokal vollständig getestet; neu eingereicht ist nichts.
 * Auf `medium` (ganze Probe JM-25-77) ist nie ein Bruchlauf durchgelaufen, und das Netz gab es
   nirgends mehr. Es wird mit dem unveränderten Netzjob von 016 neu erzeugt.
 * Die Projektnummer bleibt `p0023647` (Verlängerung bis 30.11.2027).
@@ -242,7 +248,52 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
   * Vollständiger Durchlauf des neuen Jobskripts lokal im Container (Prozesszahlen 2 und 4 statt 32 und
     96, kleines Netz, sonst unverändert): Wahl `mpirun`, alle Läufe von Fall 08 bestanden, Fälle 01–07
     bestanden und 2645 Zahlen identisch mit dem 11.11. (113 Prüfungen), Exit 0.
-* Abbrechen darf ich den Job nicht ohne Freigabe. Ohne Abbruch läuft er bis zum Zeitlimit (21:23).
+* Abbrechen durfte ich den Job nicht ohne Freigabe; eine Antwort auf die Frage danach kam nicht. Er
+  lief bis zum Zeitlimit.
+
+### Job 60025498 beendet (29.12., 21:23): Auswertung und zweiter Befund (Übersetzungs-Cache)
+
+* `sacct`: TIMEOUT, Laufzeit 01:30:09, 96 Kerne auf `mpsd0004`, Konto `p0023647` → 144,2 Kernstunden.
+  Schritte: 60025498.6 (96 serielle Läufe auf dem großen Netz) OUT_OF_MEMORY nach 46 min; 60025498.9
+  (Fälle 01–07) vom Zeitlimit abgebrochen. `monitor_logs/monitor_60025498.txt`.
+* Textausgaben gesichert nach `p1_verification/cluster_results_60025498/` (2,0 MB, 25 Dateien, nur Text;
+  Zuordnung der Namen in `LIESMICH.md` dort). H5/XDMF sind auf dem Scratch geblieben.
+* Was die Dateien trotzdem zeigen (alles serielle Läufe, also keine Aussage zu MPI):
+  * Kleines Netz (177 600 Tetraeder), ein Prozess im Cluster-Container auf i02 gegen ein Prozess auf dem
+    Mac: 520 Zahlen verglichen (ohne Zeiten), größte relative Abweichung 3,2e-8, und zwar bei einer
+    Fehlergröße von 4,2e-8 (absolut 1,3e-15); R_y ohne Riss 15.999999999978712 gegen 15.999999999980407
+    (`case08/…_np1.json` gegen `078/local_results_20261229/…_np1.json`).
+  * Großes Netz (`--eps 0.0125`, 3 686 400 Tetraeder, 640 297 Knoten), ein Prozess: 64 von 64 Prüfungen
+    bestanden (`case08/…_eps00125_np1.json`). Zeit 2762 s, davon 21 Leitungslösungen mit im Mittel
+    116 s, die längste 1165 s; Speicher je Prozess knapp 10 GB (`sacct` MaxRSS 9 965 740 K). 96 solche
+    Läufe gleichzeitig passen nicht in 96 × 4000 MB, daher der Speicherabbruch.
+  * Fälle 01–04 auf i02 gegen den 11.11.2026: 2182 Werte, größte relative Abweichung 3,78e-8, alle 82
+    Prüfungen bestanden (`suite_compare_auf_dem_mac_erzeugt.txt`). Die Fälle 05–07 fehlen.
+* **Zweiter Befund: die Fälle 01–07 liefen viel zu langsam.** Fall 05 schaffte auf dem Cluster 254
+  Zeitschritte in rund 8 Minuten; auf dem Mac braucht er 5 s für 305 Schritte. Mit diesem Tempo wäre
+  auch der korrigierte Job an seiner Zeitgrenze gescheitert.
+* **Ursache** (auf dem Login-Knoten gemessen, kein Job): DOLFINx legt übersetzte Formulare in
+  `~/.cache/fenics` ab. Im Container ist `/home` der Ordner `shared`; der Cache liegt deshalb auf dem
+  Host in `$HOME/dolfinx_alex/shared/as12vapa/.cache/fenics`. Dort liegen **502 719 Dateien, 16 GB**
+  (älteste in einer Stichprobe vom 02.06.2025). Das sind 86 % aller Dateien und ein Drittel der Belegung
+  des Cluster-HOME (45,9 von 50 GiB, 582 353 Dateien). Bei jedem Aufruf von `fem.form` wird dieses
+  Verzeichnis gelesen:
+  * mit diesem Cache: 0,44 s je Aufruf (erster Aufruf 3,1 s),
+  * mit leerem Cache auf der lokalen Platte: 0,001 s je Aufruf (erster Aufruf mit Übersetzen 0,26 s).
+* **Gegenprobe am echten Fall:** Fall 05 auf dem Login-Knoten mit leerem lokalem Cache: 22 s für beide
+  Läufe einschließlich Übersetzen, `ALL PASSED`, 57 Zahlen wie am 11.11. (max. relativ 1,68e-10).
+* **Tragweite:** Alle Läufe im Cluster-Container benutzen diesen Cache, also auch die von 016. Wie viel
+  Zeit frühere Läufe dadurch verloren haben, habe ich nicht gemessen. Die Zahl der Dateien (je Modul
+  vier, in einer Stichprobe von 20 000 Namen; das wären rund 125 000 übersetzte Module) legt nahe, dass
+  Läufe in jedem Zeitschritt neu übersetzen, weil sich eine Zahl im Formular ändert. Das ist eine
+  Vermutung; es gehört in P2 (Zeit je Schritt messen).
+* **Korrektur im Jobskript von P1:** eigener, leerer Cache je Job über `XDG_CACHE_HOME`, zuerst unter
+  `/tmp` auf dem Knoten, sonst im Arbeitsordner auf dem Scratch. Schritt 0 prüft über beide Wege in den
+  Container (über `srun` und aus der Batch-Shell), dass DOLFINx diesen Cache benutzt und dort übersetzen
+  und laden kann; sonst endet der Job mit Code 4, ohne zu rechnen. Der alte Cache wird nicht angefasst.
+* Lokal im Container mit Ersatzbefehlen geprüft: vollständiger Durchlauf Exit 0 (Cache über beide Wege
+  benutzt, Fall 08 mit 2 und 4 Prozessen bestanden, Fälle 01–07 113 Prüfungen bestanden, Cache am Ende
+  605 Dateien, 26 MB, aufgeräumt); Container ohne die Cache-Variable → Exit 4 ohne Rechnung.
 
 ### Nicht geprüft / offen
 
@@ -252,12 +303,21 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
   (die Gegenprobe lief mit `NO_DOCKER=1` in einem Container).
 * Iterative Löser für das Leitungsproblem (`--solver cg_hypre`, `cg_gamg` in Fall 08) sind nicht gelaufen.
 * Schrittzeit auf `medium`: keine Messung. Vorschlag: nach dem Netzjob ein kurzer Zeittest mit 96 Kernen.
+* Ob frühere Läufe (015–018) in jedem Zeitschritt neu übersetzt haben (würde die Größe des Caches
+  erklären) und ob sie als ein MPI-Lauf liefen.
+* Welche der 21 Leitungslösungen auf dem großen Netz 1165 s brauchte (zehnmal so lang wie das Mittel).
+* MPI auf dem Cluster ist weiterhin nicht nachgewiesen: Der korrigierte Prüfjob ist nicht gelaufen.
 
 ### Entscheidungen bei Alex
 
 1. Erledigt am 29.12.: Netzjob `mesh-les-frac` freigegeben und eingereicht (60023993); Commit und Push
    dieses Ordners nach `Meshing` freigegeben.
-2. Offen: Freigabe des Prüfjobs `p1-078-verif` (höchstens 144 Kernstunden), jetzt mit `-C i02 -N 1`
-   statt `-C i01` (Abweichung vom Auftrag, weil SLURM i01 nicht mehr annimmt).
+2. Erledigt am 29.12.: Prüfjob `p1-078-verif` freigegeben und eingereicht (60025498), mit `-C i02 -N 1`
+   statt `-C i01`. Ergebnis: TIMEOUT, siehe oben.
 3. Offen: Commit von `multiphysics.py` und 078 in `dolfinx_alex` (Branch nennt Alex; für den Cluster
    nicht nötig).
+4. Offen: neue Freigabe für den korrigierten Prüfjob `p1-078-verif` (Konto `p0023647`, 96 Kerne auf
+   einem i02-Knoten × 90 min = höchstens 144 Kernstunden, keine Abhängigkeit).
+5. Offen: Was mit dem alten Übersetzungs-Cache geschieht (`$HOME/dolfinx_alex/shared/as12vapa/.cache/fenics`,
+   16 GB, 502 719 Dateien). Löschen macht ein Drittel des Cluster-HOME frei und ist gefahrlos, solange
+   kein Job daraus liest (die Dateien entstehen bei Bedarf neu). Ich lösche nichts ohne Freigabe.

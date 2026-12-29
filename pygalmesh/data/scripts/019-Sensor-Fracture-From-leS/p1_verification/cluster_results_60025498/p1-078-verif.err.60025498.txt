@@ -1,0 +1,5 @@
+srun: error: mpsd0004: task 0: Exited with exit code 1
+srun: error: mpsd0004: task 0: Exited with exit code 1
+[2026-12-29T21:23:38.008] error: *** STEP 60025498.9 ON mpsd0004 CANCELLED AT 2026-12-29T21:23:38 DUE TO TIME LIMIT ***
+[2026-12-29T21:23:38.009] error: *** JOB 60025498 ON mpsd0004 CANCELLED AT 2026-12-29T21:23:38 DUE TO TIME LIMIT ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
