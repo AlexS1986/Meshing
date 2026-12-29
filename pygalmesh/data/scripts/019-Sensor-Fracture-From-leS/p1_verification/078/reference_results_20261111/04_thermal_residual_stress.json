@@ -1,0 +1,72 @@
+{
+  "parameters": {
+    "dT": -300.0,
+    "nu": 0.3,
+    "E_316L": 193000.0,
+    "E_174PH": 197000.0,
+    "alpha_316L": 1.65e-05,
+    "alpha_174PH": 1.1e-05,
+    "h": 0.125
+  },
+  "a": {
+    "sigma_xx": 1364.7857142856933,
+    "sigma_xx_exact": 1364.7857142857147,
+    "sigma_yy": 5.317874511321607e-13,
+    "newton_iterations": 1
+  },
+  "b": {
+    "sigma_316L": 229.8087043145819,
+    "sigma_316L_exact": 229.79725274725263,
+    "sigma_174PH": -229.80870431536005,
+    "sigma_174PH_exact": -229.79725274725294,
+    "mismatch_strain": -0.0021450000000000006
+  },
+  "checks": [
+    {
+      "check": "(a) clamped bar, sigma_xx = -E alpha dT/(1 - nu)  [MPa]",
+      "value": 1364.7857142856933,
+      "reference": 1364.7857142857147,
+      "error": 1.566042585875822e-14,
+      "tolerance": 1e-08,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(a) clamped bar, sigma_yy = 0  [MPa]",
+      "value": 5.317874511321607e-13,
+      "reference": 0.0,
+      "error": 5.317874511321607e-13,
+      "tolerance": 0.0013647857142857146,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "(b) laminate, sigma_xx in 316L (outer layers)  [MPa]",
+      "value": 229.8087043145819,
+      "reference": 229.79725274725263,
+      "error": 4.98333517583666e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) laminate, sigma_xx in 17-4 PH (inner layer)  [MPa]",
+      "value": -229.80870431536005,
+      "reference": -229.79725274725294,
+      "error": 4.983335514328665e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) laminate, axial force balance  [MPa mm]",
+      "value": -1.5563159649900626e-09,
+      "reference": 0.0,
+      "error": 1.5563159649900626e-09,
+      "tolerance": 0.9191890109890105,
+      "kind": "abs",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

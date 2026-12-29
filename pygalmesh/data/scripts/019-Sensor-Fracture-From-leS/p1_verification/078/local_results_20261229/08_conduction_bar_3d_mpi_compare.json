@@ -1,0 +1,79 @@
+{
+  "reference_processes": 1,
+  "mesh": {
+    "cells": 177600,
+    "nodes": 33825,
+    "h": 0.025,
+    "nx": 40,
+    "ny": 74,
+    "nz": 10,
+    "cells_per_process_min": 177600,
+    "cells_per_process_max": 177600,
+    "minimum_threshold": 0.22119921692859512
+  },
+  "parameters": {
+    "W": 1.0,
+    "L": 2.0,
+    "T": 0.25,
+    "a": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "eps": 0.05,
+    "h_ratio": 2.0,
+    "h_max": 0.1,
+    "s_lo": 0.3,
+    "s_hi": 0.5,
+    "y0": 0.1,
+    "eta_e": 1e-08,
+    "solver": "mumps",
+    "quadrature_degree": null
+  },
+  "tolerance": 1e-08,
+  "comparison": [
+    {
+      "processes": 1,
+      "comparable": true,
+      "host": "b394b7e07bfa",
+      "machine": "aarch64",
+      "max_rel_deviation_R": 0.0,
+      "max_abs_deviation_potential": 0.0,
+      "largest_deviation_in": "uncracked R_x",
+      "own_checks_passed": true,
+      "t_total": 21.29561424255371,
+      "t_conduction_solve_mean": 0.5833569821857271,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "processes": 4,
+      "comparable": true,
+      "host": "50208adedc31",
+      "machine": "aarch64",
+      "max_rel_deviation_R": 1.4412915305701029e-12,
+      "max_abs_deviation_potential": 7.951972413877684e-14,
+      "largest_deviation_in": "uncracked R_x",
+      "own_checks_passed": true,
+      "t_total": 15.903805017471313,
+      "t_conduction_solve_mean": 0.4035164401644752,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "processes": 8,
+      "comparable": true,
+      "host": "7d5452dd690e",
+      "machine": "aarch64",
+      "max_rel_deviation_R": 1.4728218644695363e-12,
+      "max_abs_deviation_potential": 7.85205234166142e-14,
+      "largest_deviation_in": "uncracked R_y",
+      "own_checks_passed": true,
+      "t_total": 17.66862392425537,
+      "t_conduction_solve_mean": 0.4220770881289527,
+      "tolerance": 1e-08,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

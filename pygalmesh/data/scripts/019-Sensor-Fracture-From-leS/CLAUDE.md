@@ -1,0 +1,87 @@
+# CLAUDE.md — 019 Rissfortschritt mit elektrischer Auslesung (GAMM 2027)
+
+Erste Datei für eine neue Session in diesem Ordner. Danach `CLAUDE_PROJECT_NOTES.md` (Protokoll,
+neueste Session oben) und `JOBS.md` (Jobbuch) lesen.
+
+## 1. Wozu
+
+Cluster-Rechnungen für den Vortrag auf der GAMM-Jahrestagung in Ulm, 8.–12. März 2027 (Beitrag 326,
+„Material as a sensor: phase-field fracture and electrical conduction in hybrid porous materials").
+Gebraucht wird: Rissfortschritt durch die gemessene Mikrostruktur der Probe JM-25-77 mit dem Verlauf
+des elektrischen Widerstands (R/R0 über Rissfläche und Rissspitzenposition) und die Trennung des
+Anteils aus dem Riss vom Anteil aus der Porosität.
+
+Vortragsordner: `~/Work/Hypo/Hypo/Publications/10_GAMM2027_Material_as_Sensor/`
+(`03_Talk_Plan.md` Schritte A–G, `decisions_log.md` Entscheidungen, englisch, nur anhängen).
+Modell und Prüffälle: `dolfinx_alex/shared/scripts/078-multifunctional-extension/`,
+Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
+
+## 2. Arbeitspakete (jedes erst, wenn das vorige geprüft ist)
+
+| Paket | Inhalt | Stand 29.12.2026 |
+|---|---|---|
+| P0 | Bestandsaufnahme | fertig, siehe Protokoll |
+| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig; Cluster-Job vorbereitet (`p1_verification/`), nicht eingereicht. Netzjob für `medium` läuft unter 60023993 (siehe `JOBS.md`) |
+| P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | offen |
+| P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
+| P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |
+| P5 | Rissfortschritt mit Auslesung: lokal auf dem 068-Netz, dann Produktionslauf JM-25-77 `medium` | offen, Einreichung bis Anfang Februar geplant |
+| P6 | Auswertung, Abbildungen nach `Publications/10_…/figures/` | offen |
+| P7 | WAAM-Stahl, 2D, nur nach Freigabe | offen |
+
+## 3. Regeln (von Alex, 29.12.2026)
+
+* Nur Konto `p0023647`, immer explizit mit `-A`. Nie `l0003507`, nie ein anderes Lehrstuhlkonto.
+  Ohne `-A` landet ein Job auf dem Standardkonto. Die Projektnummer bleibt nach der Verlängerung
+  dieselbe (JARDS: Antrag 30078, Laufzeit 01.12.2026–30.11.2027, geprüft am 29.12.2026).
+* Ohne Freigabe von Alex nichts einreichen und nichts abbrechen. Jede Einreichung einzeln nach
+  Freigabe. Die Anfrage nennt: Jobs, Config, Konto, Kerne × Zeitlimit = maximale Kernstunden,
+  Abhängigkeiten. Vorher immer `DRY_RUN=1`.
+* Code nur über Git: Mac commit + push → Cluster pull → Sync nach Scratch, mit `cmp` prüfen.
+  Nichts direkt auf dem Scratch ändern. Keine H5/XDMF ins Repo.
+* Netze und `.leS` sind Daten: Quelle, Ziel und Größe nennen, erst nach Freigabe kopieren (rsync,
+  danach SHA-256 vergleichen).
+* 016, 017, 018, 068, die Fälle 01–07 von 078 und fremde Jobs nicht anfassen.
+* Bestehende `alex`-Module nicht ändern, Neues nur in `multiphysics.py`. In `$HOME/dolfinx_alex` auf
+  dem Cluster keinen Branch wechseln. Diese Studie verändert den Baum dort gar nicht: `multiphysics.py`
+  liegt als Kopie mit SHA-256 im Studienordner und wird über `PYTHONPATH` vor `alex` gelegt
+  (`alex` hat kein `__init__.py`, ist also ein Namespace-Paket). `PYTHONPATH` im Container nur
+  ergänzen, nie ersetzen (`p1_verification/in_container.sh`).
+* `OPENBLAS_CORETYPE=SkylakeX` und `cd "$working_directory"` in allen Jobskripten erhalten.
+* Nur behaupten, was eine Ergebnisdatei zeigt. Materialdaten ohne Quelle sind Platzhalter. Kein
+  „erstmals". Mails und ConfTool macht Alex.
+* Ungeschädigte effektive elektrische Eigenschaften gehören A01 (Vereinbarung vom 02.10.2026). R0 und
+  die Leitfähigkeit des intakten Schaums werden hier nur als Bezugswert gerechnet.
+* Felddateien bleiben auf dem Cluster. Vor einer Kopie auf den Mac Größe nennen und fragen.
+* Nie einen Hostnamen raten. Cluster: `lcluster13.hrz.tu-darmstadt.de` (Ausweich `lcluster20…`).
+* Beide GitHub-Repos (`Meshing`, `dolfinx_alex`) sind ohne Anmeldung lesbar (geprüft 29.12.2026).
+  Ein Push veröffentlicht den Code.
+
+## 4. Was beim Rechnen zu beachten ist
+
+* **Scratch wird geleert.** Am 29.12.2026 lag unter `$HPC_SCRATCH/pygalmesh` keine Datei mehr (Netz,
+  `.leS`, Skripte, Ergebnisse). Eingaben kurz vor jeder Einreichung neu synchronisieren, Textergebnisse
+  nach jedem Job sofort ins Repo sichern. Das Cluster-HOME ist fast voll (45,9 von 50 GiB).
+* **Stromrichtung.** Der Riss liegt in der Ebene y = y_mid und wächst nach +x. Strom in x (Endblöcke
+  als Elektroden) läuft parallel zum Riss. Deshalb werden nach jedem Schritt alle drei Richtungen
+  gerechnet (Abweichung vom Vortragsplan, in `decisions_log.md` festgehalten).
+* **Leitfähigkeit im Riss.** Schwellenfunktion, anisotrope Form, nie s². Schwelle mit
+  `mf.minimum_threshold(h, epsilon)` prüfen (Voreinstellung 0,3/0,5 braucht h ≤ ε/2).
+* **Schale.** Die Aluminiumschale der 016-Netze ist nicht markiert, sie wird über Koordinaten erkannt.
+  Je Stromrichtung leitet nur das Elektrodenpaar, alle anderen Schalenteile bekommen Leitfähigkeit null.
+* **Punktauswertung.** `mf.evaluate_at_points(..., tolerance=...)` für Punkte auf einer Oberfläche
+  (Befund aus Fall 08: ohne Toleranz gehen Punkte durch Rundung der Netzkoordinaten verloren).
+* **Kein Neustart im 016-Skript.** Vor dem Produktionslauf Vorschlag an Alex: Checkpoint oder so
+  auslegen, dass ein Job reicht. Zur Schrittzeit auf `medium` gibt es noch keine Messung.
+* Grenzen nennen: Spiegelebene bei x ≈ 23,7 mm ist künstlich; ε ≈ 1,03 mm ist größer als die Stegdicke.
+
+## 5. Ordner
+
+```text
+CLAUDE.md, CLAUDE_PROJECT_NOTES.md, JOBS.md, status_CLUSTER.sh
+p1_verification/    P1 auf dem Cluster: Kopie der 078-Skripte, Zusatzordner für alex, Jobskript
+```
+
+Die Kopie der 016-Vorlage mit der Auslesung (P2) kommt hinzu, sobald P1 geprüft ist.
+Das Netz erzeugt der unveränderte Netzjob von 016; das Archiv unter
+`$HPC_SCRATCH/pygalmesh/data/resources/generated_meshes/` gehört zu keiner Studie.

@@ -1,0 +1,190 @@
+{
+  "parameters": {
+    "L": 10.0,
+    "H": 2.0,
+    "h": 0.1,
+    "rho_316L": 0.73,
+    "rho_174PH": 0.97,
+    "transition": 4.0,
+    "nu": 0.3,
+    "strain": 0.001,
+    "c_p": 0.5,
+    "alpha": 0.02
+  },
+  "a": {
+    "R": 2.000000000000059,
+    "R_exact": 2.0
+  },
+  "b": {
+    "R": 4.249997635201202,
+    "R_exact": 4.249999999999999,
+    "segment_centres_mm": [
+      1.5,
+      2.5,
+      3.5,
+      4.5,
+      5.5,
+      6.5,
+      7.5,
+      8.5
+    ],
+    "rho_apparent": [
+      0.7300051918534256,
+      0.7300582516729581,
+      0.7599373765166926,
+      0.8199921897117525,
+      0.8799928771312058,
+      0.9399407538707538,
+      0.9700604450290861,
+      0.9700055513695931
+    ],
+    "rho_exact": [
+      0.7300000000000002,
+      0.7300000000000002,
+      0.7599999999999999,
+      0.82,
+      0.88,
+      0.94,
+      0.97,
+      0.97
+    ]
+  },
+  "c": {
+    "dR_over_R": 0.0014306151644893905,
+    "gauge_factor": 1.4306151644893905,
+    "gauge_factor_exact": 1.4285714285714286
+  },
+  "d": {
+    "R_over_R0": 1.010000000000013,
+    "exact": 1.01
+  },
+  "checks": [
+    {
+      "check": "(a) homogeneous bar, R = L/(gamma H)",
+      "value": 2.000000000000059,
+      "reference": 2.0,
+      "error": 2.9531932455029164e-14,
+      "tolerance": 1e-10,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(a) current from the boundary flux = V/R",
+      "value": 0.5000000000001499,
+      "reference": 0.49999999999998523,
+      "error": 3.2929214910383117e-13,
+      "tolerance": 1e-10,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) graded bar, total resistance",
+      "value": 4.249997635201202,
+      "reference": 4.249999999999999,
+      "error": 5.564232463019809e-07,
+      "tolerance": 1e-06,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 1 (x = 1..2 mm)",
+      "value": 0.7300051918534256,
+      "reference": 0.7300000000000002,
+      "error": 7.112127980001922e-06,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 2 (x = 2..3 mm)",
+      "value": 0.7300582516729581,
+      "reference": 0.7300000000000002,
+      "error": 7.979681227112432e-05,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 3 (x = 3..4 mm)",
+      "value": 0.7599373765166926,
+      "reference": 0.7599999999999999,
+      "error": 8.23993201412138e-05,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 4 (x = 4..5 mm)",
+      "value": 0.8199921897117525,
+      "reference": 0.82,
+      "error": 9.524741765217592e-06,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 5 (x = 5..6 mm)",
+      "value": 0.8799928771312058,
+      "reference": 0.88,
+      "error": 8.094169084351474e-06,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 6 (x = 6..7 mm)",
+      "value": 0.9399407538707538,
+      "reference": 0.94,
+      "error": 6.302779707034745e-05,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 7 (x = 7..8 mm)",
+      "value": 0.9700604450290861,
+      "reference": 0.97,
+      "error": 6.231446297534738e-05,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(b) apparent resistivity, segment 8 (x = 8..9 mm)",
+      "value": 0.9700055513695931,
+      "reference": 0.97,
+      "error": 5.723061436212794e-06,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(c) dR/R, model (linearised pull-back)",
+      "value": 0.0014306151644893905,
+      "reference": 0.0014306151645206988,
+      "error": 2.1884494216806852e-11,
+      "tolerance": 1e-08,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(c) gauge factor dR/(R eps) = 1/(1 - nu)",
+      "value": 1.4306151644893905,
+      "reference": 1.4285714285714286,
+      "error": 0.0014306151425733436,
+      "tolerance": 0.005,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "(d) R/R0 = 1 + c_p alpha",
+      "value": 1.010000000000013,
+      "reference": 1.01,
+      "error": 1.297092246591767e-14,
+      "tolerance": 1e-10,
+      "kind": "rel",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

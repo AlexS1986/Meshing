@@ -1,0 +1,101 @@
+{
+  "parameters": {
+    "W": 4.0,
+    "L": 6.0,
+    "a0": 1.0,
+    "a_end": 2.5,
+    "eps": 0.1,
+    "h_ratio": 2.0,
+    "gc": 1.0,
+    "lam": 1.0,
+    "mu": 1.0,
+    "eta": 1e-05,
+    "mob": 1000.0,
+    "overload": 1.5,
+    "v": 1.0,
+    "dt_max": 0.01,
+    "dt_min": 1e-09,
+    "split": "none",
+    "eta_e": 1e-08,
+    "tag": ""
+  },
+  "cells": 11520,
+  "steps": 202,
+  "Gc_num": 1.125,
+  "crack_growth": 1.7500000000000004,
+  "steps_in_steady_growth": 140,
+  "R_over_R0_start_end": [
+    1.0019789623407036,
+    1.3808107886094005
+  ],
+  "a_el_minus_x_tip_over_eps": {
+    "mean": 1.9269546148274432,
+    "min": 1.6864874188461232,
+    "max": 2.1823951807698583,
+    "rms_about_mean": 0.14339453038889663
+  },
+  "a_el_minus_a_gamma_over_eps": {
+    "mean": -0.7892651233535058,
+    "min": -0.9911776600108047,
+    "max": -0.6015585033660553
+  },
+  "x_tip_minus_x_K_over_eps": 1.9187276785714273,
+  "slope_a_el_vs_x_tip": 1.0015819595039614,
+  "slope_a_el_vs_a_gamma": 1.0267043035804677,
+  "J_over_Gc_num": {
+    "mean": 1.0353379624520205,
+    "min": 1.024255809191027,
+    "max": 1.047181358445376
+  },
+  "PD_over_Johnson_at_x_tip_minus_1": {
+    "mean": 0.1340111821238384
+  },
+  "checks": [
+    {
+      "check": "crack has grown by more than 10 epsilon",
+      "value": 1.0,
+      "reference": 1.0,
+      "error": 0.0,
+      "tolerance": 0.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "slope d(a_el)/d(x_tip) during steady growth",
+      "value": 1.0015819595039614,
+      "reference": 1.0,
+      "error": 0.0015819595039614498,
+      "tolerance": 0.05,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "offset (a_el - x_tip)/epsilon, mean in (0, 3)",
+      "value": 1.9269546148274432,
+      "reference": 1.5,
+      "error": 0.42695461482744324,
+      "tolerance": 1.5,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "scatter of (a_el - x_tip)/epsilon about its mean (rms) < 0.25",
+      "value": 0.14339453038889663,
+      "reference": 0.0,
+      "error": 0.14339453038889663,
+      "tolerance": 0.25,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "J-integral / (J_c (1 + h/(4 eps))) during steady growth",
+      "value": 1.0353379624520205,
+      "reference": 1.0,
+      "error": 0.03533796245202048,
+      "tolerance": 0.1,
+      "kind": "rel",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,193 @@
+# Sitzungsprotokoll 019 — Rechnungen für den GAMM-Vortrag 2027
+
+Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `CLAUDE.md`.
+
+---
+
+## Session 2026-12-29 (P0 Bestandsaufnahme, P1 lokal, Vorbereitung Cluster)
+
+### Kurzfassung
+
+* Eingereicht: Netzjob 60023993 (`mesh-les-frac`, `medium`), nach Freigabe von Alex, 29.12. 19:11.
+  Sonst nichts. Verbrauchte Kernstunden bis dahin: 0.
+* Auf `medium` (ganze Probe JM-25-77) ist nie ein Bruchlauf durchgelaufen, und das Netz gab es
+  nirgends mehr. Es wird mit dem unveränderten Netzjob von 016 neu erzeugt.
+* Die Projektnummer bleibt `p0023647` (Verlängerung bis 30.11.2027).
+* Fall 08 von 078 (3D-Stab mit Riss, drei Stromrichtungen, MPI) läuft lokal mit 1, 4 und 8 Prozessen:
+  64 Prüfungen je Lauf bestanden, R hängt nicht von der Prozesszahl ab.
+* Befund aus Fall 08: `evaluate_at_points` verlor Punkte auf Stirnflächen. Behoben mit einem neuen
+  optionalen Argument `tolerance`; die Fälle 01–07 liefern damit dieselben Zahlen wie vorher.
+* Commit und Push dieses Ordners nach `Meshing`: von Alex am 29.12. freigegeben (Dateiliste und Hinweis
+  auf die öffentlichen Repos lagen ihm vor). Der Commit in `dolfinx_alex` ist zurückgestellt.
+
+### P0 Bestandsaufnahme (nur gelesen)
+
+**Cluster** (`lcluster13`, Nutzer `as12vapa`, 29.12.2026 16:17–18:40):
+
+* `squeue`: keine Jobs.
+* `$HOME/meshing/Meshing`: `main` auf `057e029`, fünf Commits hinter GitHub (`83c21bd`); die fünf
+  Commits betreffen nur 015/017 (Doku, Kontoregel), 016 ist gleich.
+* `$HOME/dolfinx_alex`: `main` auf `b6b103a`, sauber. `multiphysics.py` und 078 fehlen dort.
+  Container `alex-dolfinx.sif` vom 02.03.2026.
+* SHA-256 `alex/*.py` Mac gegen Cluster: 14 von 16 gemeinsamen Dateien identisch. `postprocessing.py`
+  und `solution.py` weichen nur durch die uncommitteten Änderungen auf dem Mac ab (dort u. a.
+  `NEWTON_TYPE=snes`); die committeten Stände sind gleich.
+* Scratch: `find $HPC_SCRATCH/pygalmesh -type f | wc -l` = 0. Nur leere Ordner mit Zeiten zwischen
+  17.10. und 16.12.2026. Damit fehlten Netzarchiv, alle `.leS`, die synchronisierten Skripte und alle
+  016-Ergebnisse. Lesart: automatische Bereinigung nach einigen Wochen (nicht in der HRZ-Doku
+  nachgeschlagen).
+* Quota: HOME 45,88 von 50 GiB; Scratch 2,34 GiB von 20 TiB.
+* `sacct` seit 31.08.2026 für 016: Tabelle in `JOBS.md`. Der einzige fertige Bruchlauf (54434208,
+  29:56 min, 96 Kerne) lief auf dem kleinen Riegel mit 34 657 Tetraedern. Auf `medium`: 54484380
+  vor dem Start abgebrochen, 54484919 nach 60 min auf 32 Kernen (i02) im Zeitlimit.
+* Kernstunden (`sreport -t Hours cluster AccountUtilizationByUser Accounts=p0023647`): Konto
+  5 368 732 CPU-Stunden seit 01.01.2026, davon `as12vapa` 3 532 029; seit 31.08.2026 Konto
+  1 444 385, `as12vapa` 1 245 407. `csreport` zeigt für `p0023647` nur die Zeile Dez 2025
+  (0,115 k verbraucht, 0 bewilligt); das Restkontingent ist daraus nicht ablesbar.
+* Konten des Nutzers (`sacctmgr`): `p0023647` (Standardkonto, MaxSubmit 1000), `l0003507`,
+  `special00008`, `project02338` und `project02668` (beide MaxSubmit 0).
+
+**Mac:**
+
+* `dolfinx_alex`: Branch `klaim-rev2-part16`, HEAD `ebdd47b`, ein Commit nicht gepusht.
+  `multiphysics.py` und `078-…` ungetrackt; `solution.py` und `postprocessing.py` geändert.
+* `Meshing`: `main` auf `83c21bd`, gleich mit GitHub.
+* Nächste freie Nummern: `dolfinx_alex/shared/scripts` 080, `pygalmesh/data/scripts` 019 (dieser Ordner).
+
+**Netzquellen** (Reihenfolge des Auftrags):
+
+| # | Quelle | Befund |
+|---|---|---|
+| 1 | Cluster-Archiv des 016-Netzes `medium`, `JM-25_77_85p55.leS` | beides gelöscht |
+| 2 | Mac, vier 017-Netze (JM-25-71, -77, -83, -88, r4) unter `Publications/03_Folgepaper_…/projects/a02/auswertung_017/daten/netze/` | vorhanden, zusammen 646 MB; JM-25-77: 3 157 990 Tetraeder, 892 799 Knoten. Archive `017_freeze_meshes_20260915.tar.gz` (182 MB) und `017_freeze_voxel_20260915.tar.gz` daneben. Ob sie dieselbe Schale haben wie 016: nicht geprüft |
+| 3 | Mac, Beispielnetz `068-…/input_mesh/dlfx_mesh.{xdmf,h5}` | vorhanden, 381 039 Tetraeder, 14,6 MB |
+| 4 | Toshiba-Platte (`/Volumes/TOSHIBAEXT`) | alle vier `.leS` unter `MacbookExtension_Backup_2026-12-17/Archiv-2026-10-26/Downloads/documents-export-2026-10-20/`. Kein 016-Netz |
+| 5 | Zenodo `10.5281/zenodo.16980358` | 32 Dateien, 21,9 GB: XRM-DICOM der Proben A/B/C (15,1 µm), keine `.leS`, keine Netze. Öffentliche TIB-Suche: kein Treffer zu TRR 375. Nichts heruntergeladen |
+| 6 | Neu erzeugen | nötig |
+
+`JM-25_77_85p55.leS` liegt auch auf dem Mac:
+`Meshing/pygalmesh/data/scripts/014-Yield-Surface-From-leS/A01_segmented/` (2 500 206 615 Byte).
+
+### Projektnummer (Frage von Alex am 29.12.)
+
+* JARDS (Antragsliste, im Browser gelesen, nichts geändert): Projekt `p0023647`, Anträge 23647
+  (01.12.2024–30.11.2025), 25962 (01.12.2025–30.11.2026) und 30078 (01.12.2026–30.11.2027, Call
+  2027/2). Die Verlängerung läuft unter derselben Projektnummer. Daneben steht ein offener Entwurf
+  25836 (letzte Änderung 04.11.2026), den ich nicht angefasst habe.
+* Cluster: `sacctmgr` zeigt keine neue Nummer. `sbatch --test-only -A p0023647 …` wird angenommen.
+  Im Dezember 2026 lief auf `p0023647` noch kein Job (`sacct -S 2026-12-01`: leer).
+* Vorgabe von Alex: nicht auf dem Lehrstuhlprojekt rechnen.
+
+### Daten auf den Cluster kopiert (freigegeben am 29.12.)
+
+* Quelle: Mac, `…/014-Yield-Surface-From-leS/A01_segmented/JM-25_77_85p55.leS`.
+* Ziel: `$HPC_SCRATCH/pygalmesh/data/resources/A01_segmented/`, 2 500 206 615 Byte, rsync, 13,5 min.
+* SHA-256 auf beiden Seiten: `5aec0eb4bc275c611e2dc9a350ab2c6a76bcebe5239f4fa1e405f38c9dc1f9dc`.
+* Zeitstempel der Datei auf dem Cluster mit `touch` auf den 29.12. gesetzt (rsync hatte den 18.08.
+  übernommen; unklar, ob die Bereinigung nach dem Dateialter geht).
+
+### Cluster vorbereitet (nichts eingereicht)
+
+* `git merge --ff-only origin/main` in `$HOME/meshing/Meshing`: jetzt `83c21bd`. Vorher geprüft: keine
+  eingehende Datei kollidiert mit ungetrackten oder geänderten Dateien.
+* `SKIP_CONFIGS=1 016-Fracture-From-leS/02_create_folders_CLUSTER.sh`: Scratch hat wieder 7728 Dateien
+  (4,9 G). rsync meldete Code 23 wegen einer einzigen Zeile, `cannot delete non-empty directory:
+  data/scripts/009-Binning-Variation-CT-Stiffness/results` (dort liegt im HOME ein Verweis, auf Scratch
+  ein Ordner; betrifft nur Studie 009). Alle 7727 Dateien des HOME-Baums sind auf Scratch vorhanden.
+  016: 70 Dateien mit `cmp` verglichen, keine Abweichung. Protokoll: `$HOME/sync_016_20261229.log`.
+* Probelauf des Netzjobs: `DRY_RUN=1 ONLY_MESH=1 submit_fracture_pipeline_CLUSTER.sh
+  config-fracture-JM-25-77-medium.json` → `sbatch -t 1440 -p mem …/job_generate_mesh_CLUSTER.sh
+  config-fracture-JM-25-77-medium.json`. Kopf des Jobskripts: `-A p0023647`, `-n 32`,
+  `--mem-per-cpu=45000`, `-C "m01&mem1536g"`, ein Knoten. `sbatch --test-only`: Start voraussichtlich
+  30.12.2026 16:33 auf `mpqc0001`. Der Job löscht das Netzarchiv der Config und legt es neu an; das
+  Archiv ist leer.
+* SHA-256 auf Scratch und Mac gleich: Config `9646a94d…`, `job_generate_mesh_CLUSTER.sh` `58a07719…`,
+  `run_generate_mesh_CLUSTER.sh` `a8924194…`.
+
+### P1 lokal: Fall 08 von 078
+
+Dateien (alle in `dolfinx_alex/shared/scripts/078-multifunctional-extension/`, ungetrackt):
+`08_conduction_bar_3d_mpi.py`, `run_08_mpi_local.sh`, Ergebnisse `results/08_conduction_bar_3d_mpi*`.
+README (Befund 6), CLAUDE.md und `run_all_local.sh` von 078 ergänzt.
+
+**Aufbau.** Stab 1 × 4 × 0,25, Rissebene y = 0, Rissfront entlang z, Wachstum nach +x, wie im
+CT-Bruchlauf. Drei Elektrodenpaare: y (quer zum Riss, Bezug Johnson), x (entlang der Rissebene), z
+(entlang der Rissfront). Schwellenfunktion in anisotroper und isotroper Form. Bezug: dasselbe Problem
+in 2D auf den Knoten der x-y-Ebene (immer auf einem Prozess), Johnson, scharfer Riss.
+
+**Ergebnis** (Container-Image `dolfinx_alex-alex-dolfinx`, aarch64, `docker run`, 29.12.2026):
+
+| Netz | Tetraeder | Prozesse | Prüfungen | größte Abweichung von R zum seriellen Lauf | Zeit je Leitungslösung |
+|---|---|---|---|---|---|
+| ε/W = 0,05 | 177 600 | 1, 4, 8 | je 64 bestanden | 1,5e-12 | 0,58 / 0,40 / 0,42 s |
+| ε/W = 0,025 (`--tag _eps0025`) | 825 600 | 1, 4, 8 | je 64 bestanden | 9,6e-12 | 5,73 / 2,71 / 2,43 s |
+
+Quelle: `results/08_conduction_bar_3d_mpi_compare.json`, `…_eps0025_compare.json` und die Dateien
+`…_np<N>.json`. Die Sondenpotentiale stimmen auf 1,0e-13 überein.
+
+Zahlen für a/W = 0,5 (`…_np1.json`), Änderung von R gegen den Stab ohne Riss:
+
+| ε/W | Form | R_y | Fehler der Risslänge in ε | R_x | R_z |
+|---|---|---|---|---|---|
+| 0,05 | anisotrop | +12,19 % (Johnson +11,03 %) | +0,45 | +0,088 % | +4e-8 |
+| 0,05 | isotrop | +14,39 % | +1,22 | +1,42 % | +1,28 % |
+| 0,025 | anisotrop | +11,64 % | +0,48 | +0,023 % | +1e-8 |
+| 0,025 | isotrop | +12,90 % | +1,41 | +0,68 % | +0,64 % |
+
+* 3D gegen 2D: R_y·T und R_x·T stimmen auf 4,1e-5 (ε/W = 0,05) und 2,2e-5 (0,025) überein.
+* Strom entlang des Risses (x und z): Ein scharfer Riss ändert nichts. Die anisotrope Form hält das
+  auf 0,09 % (R_x) und 7e-8 (R_z) ein, die isotrope fügt 0,6 bis 2,1 % hinzu. Für den Vortrag heißt
+  das: In x und z ist ein kleines Signal bei isotroper Form ein Artefakt des Bandes.
+
+**Befund `evaluate_at_points`.** Auf dem Netz mit ε/W = 0,025 fand die Funktion 18 von 445 Testpunkten
+nicht, seriell wie parallel. Es sind die 18 Punkte auf den Stirnflächen y = ±2: Die Netzkoordinate dort
+ist durch Rundung 1,1e-15 kleiner als 2 (mit einem Hilfsskript nachgemessen: Abstand zur nächsten Zelle
+1,1e-15, kein Kandidat im Suchbaum). Auf dem gröberen Netz trifft die Rundung zufällig genau.
+Änderung in `multiphysics.py`: neues optionales Argument `tolerance` (Länge, Voreinstellung 0 = Verhalten
+wie bisher). Ein Punkt, der das Netz um höchstens diese Länge verfehlt, wird in der nächsten Zelle
+ausgewertet; ein Punkt in einer Zelle irgendeines Prozesses hat Vorrang. Fall 08 prüft das (Punkte auf
+den Flächen, eine halbe Toleranz außerhalb, 0,1 außerhalb).
+SHA-256 von `multiphysics.py`: vorher `c8d6cc8e…`, jetzt `2be80895…`.
+
+**Gegenprobe Fälle 01–07.** Mit der geänderten `multiphysics.py` in einer Kopie des Ordners gerechnet
+(die gespeicherten Ergebnisse vom 11.11.2026 blieben unberührt): 8 Läufe bestanden, 113 Prüfungen,
+alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0).
+
+### P1 Cluster: vorbereitet in `p1_verification/`
+
+* `078/`: Kopie der 078-Skripte (Stand 29.12.), `078/local_results_20261229/` mit den lokalen
+  Ergebnissen von Fall 08 (1, 4, 8 Prozesse, zwei Netze), `078/reference_results_20261111/` mit den JSON
+  der Fälle 01–07. Ein Ordner namens `results` ist im Meshing-Repo ignoriert (`.gitignore`, `**/results/`);
+  das Jobskript kopiert die lokalen Ergebnisse deshalb vor dem Vergleich nach `078/results/`.
+* `alex_overlay_multiphysics/alex/multiphysics.py` und `alex_overlay_078suite/alex/{solution.py,
+  postprocessing.py}`: Kopien vom Mac. `alex` hat kein `__init__.py`; `in_container.sh` legt die Ordner
+  vor den `PYTHONPATH` des Images. Lokal im Container geprüft: `multiphysics`, `solution`,
+  `postprocessing` kommen aus den Zusatzordnern, `linearelastic` aus `/home/utils`.
+  Erster Versuch mit ersetztem `PYTHONPATH`: `ModuleNotFoundError: No module named 'dolfinx'`. Das Image
+  trägt den dolfinx-Pfad im `PYTHONPATH`; er darf nur ergänzt werden.
+* `SHA256SUMS`: Prüfsummen aller Kopien; Jobskript und Einreichskript prüfen sie.
+* `job_p1_verification_CLUSTER.sh`: (1) Fall 08 mit 32 und 96 Prozessen auf dem Netz der lokalen Läufe,
+  Vergleich aller fünf Prozesszahlen; (2) Fall 08 mit `--eps 0.0125` (160 × 96 × 40 × 6 = 3 686 400
+  Tetraeder, 640 297 Knoten; Größenordnung des Produktionsnetzes) mit 32 und 96; (3) Fälle 01–07 seriell in einer
+  Kopie, Vergleich mit dem 11.11.
+* Ressourcen: 96 Kerne × 4000 MB, `-C i01`, 90 min, höchstens 144 Kernstunden.
+* Vergleiche in Schritt 1: die beiden Cluster-Läufe gegeneinander mit 1e-8 (`--min_processes 32`), alle
+  fünf Prozesszahlen (Mac aarch64 gegen Cluster x86) mit 1e-6. Für die Fälle 01–07 lag der Unterschied
+  zweier Architekturen bisher bei 4e-8 (README von 078); für das Leitungsproblem ist er nicht gemessen.
+
+### Nicht geprüft / offen
+
+* Ob die 017-Netze dieselbe Schale haben wie 016. h ≤ ε/2 für das 068- und die 017-Netze.
+* SHA-256 der `.leS`-Kopie auf der Toshiba-Platte gegen die auf dem Mac.
+* Der `docker run`-Zweig von `run_all_local.sh` in 078 ist weiterhin nie aus der Mac-Shell gelaufen
+  (die Gegenprobe lief mit `NO_DOCKER=1` in einem Container).
+* Iterative Löser für das Leitungsproblem (`--solver cg_hypre`, `cg_gamg` in Fall 08) sind nicht gelaufen.
+* Schrittzeit auf `medium`: keine Messung. Vorschlag: nach dem Netzjob ein kurzer Zeittest mit 96 Kernen.
+
+### Entscheidungen bei Alex
+
+1. Erledigt am 29.12.: Netzjob `mesh-les-frac` freigegeben und eingereicht (60023993); Commit und Push
+   dieses Ordners nach `Meshing` freigegeben.
+2. Offen: Freigabe des Prüfjobs `p1-078-verif` (höchstens 144 Kernstunden), nach dem Probelauf.
+3. Offen: Commit von `multiphysics.py` und 078 in `dolfinx_alex` (Branch nennt Alex; für den Cluster
+   nicht nötig).
