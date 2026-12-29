@@ -48,6 +48,9 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
   (`alex` hat kein `__init__.py`, ist also ein Namespace-Paket). `PYTHONPATH` im Container nur
   ergänzen, nie ersetzen (`p1_verification/in_container.sh`).
 * `OPENBLAS_CORETYPE=SkylakeX` und `cd "$working_directory"` in allen Jobskripten erhalten.
+* Knotentyp: `-C i01` nimmt SLURM seit Dezember 2026 nicht mehr an („Constraint i01 is not longer
+  allowed", 29.12.2026). Neue Jobskripte dieser Studie nutzen `-C i02 -N 1` (104 Kerne je Knoten).
+  Das Simulationsskript von 016 trägt noch `-C i01` und lässt sich so nicht mehr einreichen.
 * Nur behaupten, was eine Ergebnisdatei zeigt. Materialdaten ohne Quelle sind Platzhalter. Kein
   „erstmals". Mails und ConfTool macht Alex.
 * Ungeschädigte effektive elektrische Eigenschaften gehören A01 (Vereinbarung vom 02.10.2026). R0 und
@@ -78,7 +81,9 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 ## 5. Ordner
 
 ```text
-CLAUDE.md, CLAUDE_PROJECT_NOTES.md, JOBS.md, status_CLUSTER.sh
+CLAUDE.md, CLAUDE_PROJECT_NOTES.md, JOBS.md
+status_CLUSTER.sh   Status auf dem Cluster (Queue, sacct, Logs), liest nur
+monitor_MAC.sh      Überwachung eines Jobs vom Mac aus, schreibt monitor_logs/monitor_<JobID>.txt
 p1_verification/    P1 auf dem Cluster: Kopie der 078-Skripte, Zusatzordner für alex, Jobskript
 ```
 

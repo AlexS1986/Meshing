@@ -170,10 +170,40 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
   Vergleich aller fünf Prozesszahlen; (2) Fall 08 mit `--eps 0.0125` (160 × 96 × 40 × 6 = 3 686 400
   Tetraeder, 640 297 Knoten; Größenordnung des Produktionsnetzes) mit 32 und 96; (3) Fälle 01–07 seriell in einer
   Kopie, Vergleich mit dem 11.11.
-* Ressourcen: 96 Kerne × 4000 MB, `-C i01`, 90 min, höchstens 144 Kernstunden.
+* Ressourcen: 96 Kerne × 4000 MB, 90 min, höchstens 144 Kernstunden. Zuerst `-C i01`, nach dem
+  gescheiterten Probelauf `-C i02 -N 1` (siehe unten).
 * Vergleiche in Schritt 1: die beiden Cluster-Läufe gegeneinander mit 1e-8 (`--min_processes 32`), alle
   fünf Prozesszahlen (Mac aarch64 gegen Cluster x86) mit 1e-6. Für die Fälle 01–07 lag der Unterschied
   zweier Architekturen bisher bei 4e-8 (README von 078); für das Leitungsproblem ist er nicht gemessen.
+
+### Nach der Freigabe vom 29.12. abends
+
+* Netzjob eingereicht: 60023993, 19:11:27, Konto `p0023647` (in `squeue` geprüft), wartet auf den
+  Knoten mit 1,5 TB; SLURM schätzt den Start auf 30.12. 16:33.
+* Commit `1ee438c` (dieser Ordner) nach GitHub gepusht, Cluster vorgezogen, Sync nach Scratch. `cmp`:
+  019 40 Dateien, 016 70 Dateien, keine Abweichung. `SHA256SUMS` stimmt auf dem Cluster.
+  rsync meldete wieder Code 23 wegen des Ordners `009-…/results` (siehe oben).
+* Importprobe im Cluster-Container auf dem Login-Knoten (keine Rechnung): `multiphysics` kommt aus
+  `alex_overlay_multiphysics`, `solution` und `linearelastic` aus `/home/utils`; mit
+  `alex_overlay_078suite` kommen `solution` und `postprocessing` aus dem Zusatzordner. dolfinx 0.7.3.
+* **Probelauf des Prüfjobs gescheitert:** `sbatch --test-only … -C i01` →
+  „Constraint i01 is not longer allowed", `allocation failure`. Geprüft mit `sbatch --test-only`
+  (reicht nichts ein), 96 Kerne, 90 min: `-C i02`, `-C i03`, `-C avx512` und kein Constraint werden
+  angenommen, Start jeweils sofort. Mit 7 Tagen (Größe des Produktionslaufs) ebenso, Partition `long`.
+* `sinfo`: i01 92 Knoten (48 frei, der Rest gesperrt oder im Abbau), i02 576 Knoten mit 104 Kernen,
+  i03 240 Knoten mit 384 Kernen. Eine Ankündigung zum Ende von i01 steht nicht in den Nachrichten am
+  Login-Knoten.
+* Ohne `-N 1` verteilt SLURM 96 Tasks auf viele teilbelegte Knoten (im Test rund 90 Knoten auf i02).
+  Frühere Läufe (`sacct`): 54434208 (96 Kerne, i01, fertig in 29:56 min) lief auf 2 Knoten, 54484919
+  (32 Kerne, i02, Zeitlimit nach 60 min) auf 9 Knoten. Ob die Verteilung auf 9 Knoten den zweiten Lauf
+  gebremst hat, ist nicht untersucht.
+* Umstellung des Prüfjobs: `-C i02 -N 1` (Jobskript und Einreichskript). Folge für P5: Das
+  Simulationsskript von 016 (`-C i01`, ohne `-N 1`) lässt sich so nicht mehr einreichen; die Kopie in
+  dieser Studie bekommt `-C i02 -N 1`, wenn der Prüfjob auf i02 dieselben Zahlen liefert.
+* Nachricht des HRZ vom 11.12.2026 am Login-Knoten: vorläufige Schutzmaßnahmen gegen Sicherheitslücken
+  im Kernel, Jobs können abstürzen oder hängen, besonders bei MPI „All to All". Beim Prüfjob auf
+  hängende Schritte achten.
+* `monitor_MAC.sh` überwacht den Netzjob vom Mac aus (wartend alle 10 min, laufend alle 2 min).
 
 ### Nicht geprüft / offen
 
@@ -188,6 +218,7 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
 
 1. Erledigt am 29.12.: Netzjob `mesh-les-frac` freigegeben und eingereicht (60023993); Commit und Push
    dieses Ordners nach `Meshing` freigegeben.
-2. Offen: Freigabe des Prüfjobs `p1-078-verif` (höchstens 144 Kernstunden), nach dem Probelauf.
+2. Offen: Freigabe des Prüfjobs `p1-078-verif` (höchstens 144 Kernstunden), jetzt mit `-C i02 -N 1`
+   statt `-C i01` (Abweichung vom Auftrag, weil SLURM i01 nicht mehr annimmt).
 3. Offen: Commit von `multiphysics.py` und 078 in `dolfinx_alex` (Branch nennt Alex; für den Cluster
    nicht nötig).

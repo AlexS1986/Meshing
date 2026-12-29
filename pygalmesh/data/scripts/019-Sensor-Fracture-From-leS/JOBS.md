@@ -16,7 +16,7 @@ Status abfragen: `status_CLUSTER.sh <JobID ...>` (auf dem Cluster, liest nur).
 
 | Name | Was / Config | Ressourcen | höchstens | abhängig von | Probelauf |
 |---|---|---|---|---|---|
-| `p1-078-verif` | P1: Fall 08 von 078 mit 32 und 96 Prozessen auf zwei Netzen, Fälle 01–07 seriell. `p1_verification/job_p1_verification_CLUSTER.sh` | 96 Kerne × 4000 MB, `-C i01`, 90 min | 144 Kernstunden | keine | steht aus (nach Commit, Pull und Sync) |
+| `p1-078-verif` | P1: Fall 08 von 078 mit 32 und 96 Prozessen auf zwei Netzen, Fälle 01–07 seriell. `p1_verification/job_p1_verification_CLUSTER.sh` | 96 Kerne × 4000 MB, `-C i02`, ein Knoten, 90 min | 144 Kernstunden | keine | 1. Probelauf 29.12. 19:13 mit `-C i01`: von SLURM abgelehnt („Constraint i01 is not longer allowed"). Umgestellt auf `-C i02 -N 1` |
 
 ## Jobs von 016 vor dieser Studie (aus `sacct`, 29.12.2026)
 

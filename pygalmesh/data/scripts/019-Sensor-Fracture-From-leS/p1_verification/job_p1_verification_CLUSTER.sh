@@ -5,9 +5,13 @@
 #SBATCH -t 90
 #SBATCH -n 96
 #SBATCH --mem-per-cpu=4000
-#SBATCH -C i01
-# Ressourcen wie der Bruchlauf von 016 (96 x 4000 MB, i01, ohne -N 1), damit die
-# Pruefung in derselben Umgebung laeuft wie spaeter der Produktionslauf.
+#SBATCH -C i02
+#SBATCH -N 1
+# 96 x 4000 MB wie der Bruchlauf von 016. Den Knotentyp i01 nimmt SLURM seit Dezember 2026
+# nicht mehr an ("Constraint i01 is not longer allowed", Probelauf vom 29.12.2026). Deshalb
+# i02 (104 Kerne je Knoten), auf einem Knoten: ohne -N 1 verteilt SLURM die 96 Tasks auf
+# viele teilbelegte Knoten, dann sagen die Zeiten nichts ueber den Produktionslauf.
+# i02 rechnet nur mit OPENBLAS_CORETYPE=SkylakeX richtig; Schritt 3 prueft das mit.
 #SBATCH -e /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/%x.err.%j
 #SBATCH -o /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/%x.out.%j
 #SBATCH --mail-type=END
@@ -35,7 +39,7 @@ set -uo pipefail      # bewusst ohne -e: jeder Schritt wird protokolliert, der C
 working_directory="$HPC_SCRATCH/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification"
 # Immer aus dem Projektordner unter /work/scratch arbeiten (Apptainer haengt das cwd ein).
 cd "$working_directory" || exit 2
-# OpenBLAS-Fix fuer i02 (Sapphire Rapids), harmlos auf i01. Nie entfernen.
+# OpenBLAS-Fix fuer i02 (Sapphire Rapids). Nie entfernen.
 export OPENBLAS_CORETYPE="${OPENBLAS_CORETYPE:-SkylakeX}"
 export APPTAINERENV_OPENBLAS_CORETYPE="${APPTAINERENV_OPENBLAS_CORETYPE:-$OPENBLAS_CORETYPE}"
 export SINGULARITYENV_OPENBLAS_CORETYPE="${SINGULARITYENV_OPENBLAS_CORETYPE:-$OPENBLAS_CORETYPE}"
@@ -70,6 +74,7 @@ step() { echo; echo "=== $(date '+%F %T')  $*"; }
 
 step "0. Vorpruefung: Kopien und Paketpfade"
 echo "Job $job_id auf $(hostname), Konto ${SLURM_JOB_ACCOUNT:-?}, Knoten ${SLURM_JOB_NODELIST:-?}, Tasks ${SLURM_NTASKS:-?}"
+echo "CPU: $(lscpu | sed -n 's/^Model name: *//p' | head -n 1), OPENBLAS_CORETYPE=$OPENBLAS_CORETYPE"
 sha256sum -c SHA256SUMS --quiet || { echo "FEHLER: SHA256SUMS stimmt nicht"; status=1; }
 run_container 1 "$PY_MF" "$CASE_DIR" python3 -c '
 import inspect, alex.multiphysics as mf, alex.solution as sol, alex.linearelastic as le, dolfinx
