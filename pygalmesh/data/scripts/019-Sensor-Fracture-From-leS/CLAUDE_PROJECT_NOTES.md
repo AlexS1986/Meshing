@@ -209,6 +209,41 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
 * `monitor_MAC.sh` überwacht den Netzjob vom Mac aus (wartend alle 10 min, laufend alle 2 min),
   Protokoll `monitor_logs/monitor_60023993.txt`. Feste Kontrollen am 30.12. um 9:07 und 17:12.
 
+### Prüfjob 60025498 (29.12., 19:53): Prozesse nicht verbunden
+
+* Freigabe von Alex, vorher Pull (`54b774f`), Sync, `cmp` ohne Abweichung, Probelauf sauber. Eingereicht
+  19:53:28, Start 19:53:29 auf `mpsd0004` (Xeon Platinum 8470Q), Konto `p0023647`, `.err` leer.
+* **Befund:** `08_conduction_bar_3d_mpi_np32.log` enthält 32-mal `MPI: 1 process(es)` und 32-mal
+  `ALL PASSED`; eine Datei `…_np32.json` entstand nicht (jeder Prozess schrieb `…_np1.json`). `srun -n 32
+  … apptainer exec … python3` hat also 32 voneinander unabhängige serielle Läufe gestartet, mit 96 ebenso.
+  Der Schritt meldete „PASS", weil jeder Einzellauf mit 0 endete; erst der Vergleich scheiterte (Step
+  60025498.3 FAILED). Danach rechnete der Job 32 serielle Läufe auf dem Netz mit 3 686 400 Tetraedern.
+* **Ursache** (auf dem Cluster nachgesehen): `scontrol show config`: `MpiDefault = pmix`. Das MPICH im
+  Container (4.1.2, `--with-device=ch4:ofi`, sonst Voreinstellungen) ist ohne PMIx gebaut. Die Prozesse
+  finden keinen Prozessmanager und starten jeder für sich.
+* **Tragweite:** Das Simulationsskript von 016 startet genauso (`srun -n "$ntasks" … apptainer exec`,
+  Zeilen 132–151). Ob frühere Läufe (016, 015, 017, 018) verbunden liefen, ist damit offen. Ich habe es
+  nicht geprüft; ein gespeichertes Protokoll von 017 (`drucky_sigy100h2000/elastoplastic_std_y_log.txt`)
+  zeigt keine doppelten Zeilen, was gegen unverbundene Läufe dort spricht. Möglich ist, dass sich die
+  Voreinstellung des Clusters geändert hat. Zu klären, bevor P5 geplant wird.
+* **Korrektur (vorbereitet, lokal getestet):**
+  * Fall 08 hat die Option `--expect_processes N` und bricht mit Code 3 ab, wenn MPI eine andere Zahl
+    meldet. Lokal im Container: 4 Prozesse bei erwarteten 8 → Exit 3; 1 Prozess bei erwarteten 4 →
+    Exit 3; 4 bei 4 → `ALL PASSED`.
+  * Das Jobskript macht in Schritt 0 eine Startprobe mit 4 Prozessen für drei Startarten: `mpirun` im
+    Container (wie die lokalen Läufe), `srun --mpi=pmi2`, `srun` wie bisher. Gerechnet wird mit der
+    ersten, die einen Lauf mit 4 verbundenen Prozessen liefert; sonst endet der Job mit Code 3, ohne zu
+    rechnen. `mpirun -launcher fork -n 2` im Container auf dem Login-Knoten: `MPISIZE 2`.
+  * Ein Lauf gilt nur als bestanden, wenn Exit 0, die Ergebnisdatei und die Zeile `MPI: N process(es)`
+    da sind. Reihenfolge neu: kleines Netz, Fälle 01–07, großes Netz zuletzt. Zeitgrenze je Schritt.
+    Ein vorhandener Ordner `078/results` wird am Anfang nach `078/results_before_<JobID>` verschoben.
+  * Lokal im Container mit Ersatzbefehlen für `srun` und `apptainer` geprüft: keine Startart verbindet →
+    Exit 3 ohne Rechnung; nur pmi2 verbindet → Wahl pmi2, Läufe mit 2 und 4 Prozessen bestanden.
+  * Vollständiger Durchlauf des neuen Jobskripts lokal im Container (Prozesszahlen 2 und 4 statt 32 und
+    96, kleines Netz, sonst unverändert): Wahl `mpirun`, alle Läufe von Fall 08 bestanden, Fälle 01–07
+    bestanden und 2645 Zahlen identisch mit dem 11.11. (113 Prüfungen), Exit 0.
+* Abbrechen darf ich den Job nicht ohne Freigabe. Ohne Abbruch läuft er bis zum Zeitlimit (21:23).
+
 ### Nicht geprüft / offen
 
 * Ob die 017-Netze dieselbe Schale haben wie 016. h ≤ ε/2 für das 068- und die 017-Netze.

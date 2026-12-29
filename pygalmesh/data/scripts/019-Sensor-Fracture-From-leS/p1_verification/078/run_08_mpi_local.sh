@@ -32,7 +32,7 @@ in_env() { # command...
 }
 for np in $NP_LIST; do
   log="$HERE/results/${CASE}${TAG}_np${np}.log"
-  in_env mpirun -np "$np" python3 "$CASE.py" "$@" > "$log" 2>&1
+  in_env mpirun -np "$np" python3 "$CASE.py" --expect_processes "$np" "$@" > "$log" 2>&1
   rc=$?
   if [[ $rc -eq 0 ]]; then echo "PASS  $CASE$TAG, $np process(es)"; else echo "FAIL  $CASE$TAG, $np process(es) (exit $rc, see $log)"; status=1; fi
 done

@@ -35,6 +35,9 @@ Run
     mpirun -np 8 python3 08_conduction_bar_3d_mpi.py         parallel
     python3 08_conduction_bar_3d_mpi.py --compare            after runs with several process numbers
     (--min_processes 32: only the files with 32 or more processes, e.g. the runs of the cluster)
+    --expect_processes N stops at once (exit code 3) when MPI does not report N processes. Use it
+    in every job script: a launcher that does not connect the processes starts N serial runs, each
+    of which passes all checks (seen on the cluster on 2026-12-29 with srun and Apptainer).
 Result files: results/08_conduction_bar_3d_mpi<tag>_np<processes>.json
 
 Normalised: W = 1, gamma = 1, potential difference 1.
@@ -77,6 +80,8 @@ parser.add_argument("--tol_partition", type=float, default=1.0e-8,
 parser.add_argument("--min_processes", type=int, default=1,
                     help="--compare: use only the result files with at least this number of processes "
                          "(e.g. only the runs of one machine)")
+parser.add_argument("--expect_processes", type=int, default=None,
+                    help="stop with exit code 3 unless MPI reports this number of processes")
 args = parser.parse_args()
 
 script_path = os.path.dirname(os.path.abspath(__file__))
@@ -181,6 +186,11 @@ import mf_common as mfc
 comm, rank, size = alex.os.set_mpi()
 if rank == 0:
     print(f"MPI: {size} process(es)", flush=True)
+if args.expect_processes is not None and size != args.expect_processes:
+    # every process of a not connected start is its own rank 0 and lands here
+    print(f"ERROR: MPI reports {size} process(es), expected {args.expect_processes}. "
+          "The launcher did not connect the processes.", flush=True)
+    sys.exit(3)
 
 W, L, T, gamma, dV = args.W, args.L, args.T, 1.0, 1.0
 eps = args.eps

@@ -11,12 +11,11 @@ Status abfragen: `status_CLUSTER.sh <JobID ...>` (auf dem Cluster, liest nur).
 | ID | Name | Was / Config | Commit Meshing | Commit dolfinx_alex (Cluster) | eingereicht | Konto | Ressourcen | abhängig von | Status | Laufzeit | Exit | Ergebnispfad | geprüft |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 60023993 | `mesh-les-frac` | Netz `medium` der ganzen Probe JM-25-77 neu erzeugen. Skript von 016, unverändert: `ONLY_MESH=1 016-Fracture-From-leS/submit_fracture_pipeline_CLUSTER.sh config-fracture-JM-25-77-medium.json` | `83c21bd` | `b6b103a` (für diesen Job ohne Belang) | 29.12.2026 19:11:27, Freigabe von Alex am 29.12. | `p0023647` (in `squeue` geprüft) | Partition `mem`, 1 Knoten, 32 Kerne × 45 000 MB, `-C "m01&mem1536g"`, 24 h; höchstens 768 Kernstunden | keine | PENDING (29.12. 19:17; SLURM schätzt den Start auf 30.12. 16:33, Grund `Resources`) | | | `$HPC_SCRATCH/pygalmesh/data/resources/generated_meshes/JM-25-77/leS-reduce-4/JM-25-77_les_fracture_medium_segmented/` | vor der Einreichung: `.leS` SHA-256 `5aec0eb4…`, 70 Dateien von 016 mit `cmp` gleich, Config `9646a94d…`, `DRY_RUN=1` sauber, Netzarchiv leer |
+| 60025498 | `p1-078-verif` | P1: Fall 08 von 078 mit 32 und 96 Prozessen auf zwei Netzen (177 600 und 3 686 400 Tetraeder), Fälle 01–07 seriell mit Vergleich gegen den 11.11.2026. `p1_verification/submit_p1_CLUSTER.sh` → `job_p1_verification_CLUSTER.sh`, keine Config | `54b774f` (Skripte seit `d876713` unverändert) | `b6b103a`, unverändert; `multiphysics.py`, `solution.py`, `postprocessing.py` aus dem Studienordner (`SHA256SUMS`) | 29.12.2026 19:53:28, Freigabe von Alex am 29.12. | `p0023647` (in `squeue` geprüft) | 96 Kerne × 4000 MB, `-C i02 -N 1`, 90 min; höchstens 144 Kernstunden | keine | RUNNING seit 19:53:29 auf `mpsd0004`. **Rechnet nicht, was er soll:** die Prozesse sind nicht verbunden (32 bzw. 96 serielle Einzelläufe), siehe Protokoll | | | `$HPC_SCRATCH/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/` (`p1-078-verif.out.60025498`, `078/results/`, `suite_run_60025498/`) | vor der Einreichung: Pull, Sync, `cmp` (019: 41, 016: 70 Dateien, keine Abweichung), `SHA256SUMS`, `DRY_RUN=1` sauber |
 
 ## Vorbereitet, noch nicht freigegeben
 
-| Name | Was / Config | Ressourcen | höchstens | abhängig von | Probelauf |
-|---|---|---|---|---|---|
-| `p1-078-verif` | P1: Fall 08 von 078 mit 32 und 96 Prozessen auf zwei Netzen, Fälle 01–07 seriell. `p1_verification/job_p1_verification_CLUSTER.sh` | 96 Kerne × 4000 MB, `-C i02`, ein Knoten, 90 min | 144 Kernstunden | keine | 1. Probelauf 29.12. 19:13 mit `-C i01`: von SLURM abgelehnt („Constraint i01 is not longer allowed"). Umgestellt auf `-C i02 -N 1` (Commit `d876713`). 2. Probelauf 29.12. 19:17: sauber, `sbatch --test-only`: 96 Kerne auf einem Knoten (`mpsd0008`), Start sofort |
+Nichts (Stand 29.12.2026, 19:55).
 
 ## Jobs von 016 vor dieser Studie (aus `sacct`, 29.12.2026)
 

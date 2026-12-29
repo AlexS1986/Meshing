@@ -74,6 +74,11 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
   Je Stromrichtung leitet nur das Elektrodenpaar, alle anderen Schalenteile bekommen Leitfähigkeit null.
 * **Punktauswertung.** `mf.evaluate_at_points(..., tolerance=...)` für Punkte auf einer Oberfläche
   (Befund aus Fall 08: ohne Toleranz gehen Punkte durch Rundung der Netzkoordinaten verloren).
+* **Start von MPI.** `srun -n N … apptainer exec … python3` (so startet das Skript von 016) verbindet
+  die Prozesse nicht: SLURM gibt PMIx vor, das MPICH im Container kennt es nicht, es entstehen N
+  serielle Läufe (Job 60025498, 29.12.2026). Jedes Jobskript dieser Studie prüft deshalb zuerst mit
+  einer Startprobe, ob MPI die verlangte Prozesszahl meldet, und jedes Laufskript bricht ab, wenn
+  nicht (`--expect_processes` in Fall 08). Gestartet wird mit `mpirun` im Container auf einem Knoten.
 * **Kein Neustart im 016-Skript.** Vor dem Produktionslauf Vorschlag an Alex: Checkpoint oder so
   auslegen, dass ein Job reicht. Zur Schrittzeit auf `medium` gibt es noch keine Messung.
 * Grenzen nennen: Spiegelebene bei x ≈ 23,7 mm ist künstlich; ε ≈ 1,03 mm ist größer als die Stegdicke.
