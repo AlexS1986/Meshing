@@ -294,6 +294,10 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
 * Lokal im Container mit Ersatzbefehlen geprüft: vollständiger Durchlauf Exit 0 (Cache über beide Wege
   benutzt, Fall 08 mit 2 und 4 Prozessen bestanden, Fälle 01–07 113 Prüfungen bestanden, Cache am Ende
   605 Dateien, 26 MB, aufgeräumt); Container ohne die Cache-Variable → Exit 4 ohne Rechnung.
+* Commit `9ef498b` gepusht, Cluster vorgezogen, Sync (`~/sync_019_20261229d.log`), `cmp` HOME gegen
+  Scratch ohne Abweichung (019: 69 Dateien, 016: 70 Dateien), `SHA256SUMS` stimmt. Probelauf 21:41:
+  sauber; `sbatch --test-only`: 96 Kerne auf einem Knoten (`mpsd0034`), Start sofort. Eingereicht ist
+  nichts. In der Queue steht nur der Netzjob 60023993 (wartend, Schätzung 30.12. 16:33).
 
 ### Nicht geprüft / offen
 
