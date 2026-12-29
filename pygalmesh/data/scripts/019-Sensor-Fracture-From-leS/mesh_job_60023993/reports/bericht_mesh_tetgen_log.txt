@@ -1,0 +1,655 @@
+Opening /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/scratch/generate_mesh_60023993/tmp/tetgen-postprocess-asnj86jq/mesh.node.
+Opening /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/scratch/generate_mesh_60023993/tmp/tetgen-postprocess-asnj86jq/mesh.ele.
+  Initializing memorypools.
+  tetrahedron per block: 8188.
+  Size of a point: 128 bytes.
+  Size of a tetrahedron: 96 (96) bytes.
+  Size of a shellface: 200 (200) bytes.
+  Initializing robust predicates.
+  sizeof(double) =  8
+  machine epsilon =   2.22045e-16 [IEEE 754 64-bit macheps]
+Reconstructing mesh ...
+Mesh reconstruction seconds:  10.1546
+
+Writing /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/scratch/generate_mesh_60023993/tmp/tetgen-postprocess-asnj86jq/mesh.1.node.
+Writing /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/scratch/generate_mesh_60023993/tmp/tetgen-postprocess-asnj86jq/mesh.1.ele.
+Writing /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/scratch/generate_mesh_60023993/tmp/tetgen-postprocess-asnj86jq/mesh.1.face.
+Writing /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/scratch/generate_mesh_60023993/tmp/tetgen-postprocess-asnj86jq/mesh.1.edge.
+
+Output seconds:  3.01399
+Total running seconds:  13.2126
+  Checking consistency of mesh...
+  In my studied opinion, the mesh appears to be consistent.
+  Checking consistency of the mesh boundary...
+  Mesh boundaries connected correctly.
+  Checking tet->seg connections...
+  Checking seg->tet connections...
+  Checking seg->seg connections...
+  !! Wrong seg-seg connection at point 498.
+  !! Wrong seg-seg connection at point 792.
+  !! Wrong seg-seg connection at point 1303.
+  !! Wrong seg-seg connection at point 1449.
+  !! Wrong seg-seg connection at point 1812.
+  !! Wrong seg-seg connection at point 1914.
+  !! Wrong seg-seg connection at point 2256.
+  !! Wrong seg-seg connection at point 2544.
+  !! Wrong seg-seg connection at point 3146.
+  !! Wrong seg-seg connection at point 3294.
+  !! Wrong seg-seg connection at point 3528.
+  !! Wrong seg-seg connection at point 4053.
+  !! Wrong seg-seg connection at point 4075.
+  !! Wrong seg-seg connection at point 4553.
+  !! Wrong seg-seg connection at point 5029.
+  !! Wrong seg-seg connection at point 5107.
+  !! Wrong seg-seg connection at point 5187.
+  !! Wrong seg-seg connection at point 5336.
+  !! Wrong seg-seg connection at point 5468.
+  !! Wrong seg-seg connection at point 5745.
+  !! Wrong seg-seg connection at point 5991.
+  !! Wrong seg-seg connection at point 6485.
+  !! Wrong seg-seg connection at point 7199.
+  !! Wrong seg-seg connection at point 7756.
+  !! Wrong seg-seg connection at point 8007.
+  !! Wrong seg-seg connection at point 8177.
+  !! Wrong seg-seg connection at point 8248.
+  !! Wrong seg-seg connection at point 8551.
+  !! Wrong seg-seg connection at point 8776.
+  !! Wrong seg-seg connection at point 10620.
+  !! Wrong seg-seg connection at point 10705.
+  !! Wrong seg-seg connection at point 10772.
+  !! Wrong seg-seg connection at point 13284.
+  !! Wrong seg-seg connection at point 13334.
+  !! Wrong seg-seg connection at point 17088.
+  !! Wrong seg-seg connection at point 17283.
+  !! Wrong seg-seg connection at point 17558.
+  !! Wrong seg-seg connection at point 18271.
+  !! Wrong seg-seg connection at point 21803.
+  !! Wrong seg-seg connection at point 24264.
+  !! Wrong seg-seg connection at point 24765.
+  !! Wrong seg-seg connection at point 25174.
+  !! Wrong seg-seg connection at point 26558.
+  !! Wrong seg-seg connection at point 30818.
+  !! Wrong seg-seg connection at point 32684.
+  !! Wrong seg-seg connection at point 33554.
+  !! Wrong seg-seg connection at point 33908.
+  !! Wrong seg-seg connection at point 34757.
+  !! Wrong seg-seg connection at point 34768.
+  !! Wrong seg-seg connection at point 35655.
+  !! Wrong seg-seg connection at point 38013.
+  !! Wrong seg-seg connection at point 38382.
+  !! Wrong seg-seg connection at point 38493.
+  !! Wrong seg-seg connection at point 41989.
+  !! Wrong seg-seg connection at point 42790.
+  !! Wrong seg-seg connection at point 43488.
+  !! Wrong seg-seg connection at point 45096.
+  !! Wrong seg-seg connection at point 45365.
+  !! Wrong seg-seg connection at point 46024.
+  !! Wrong seg-seg connection at point 46507.
+  !! Wrong seg-seg connection at point 48351.
+  !! Wrong seg-seg connection at point 48361.
+  !! Wrong seg-seg connection at point 49748.
+  !! Wrong seg-seg connection at point 51355.
+  !! Wrong seg-seg connection at point 52310.
+  !! Wrong seg-seg connection at point 55578.
+  !! Wrong seg-seg connection at point 56106.
+  !! Wrong seg-seg connection at point 57227.
+  !! Wrong seg-seg connection at point 57229.
+  !! Wrong seg-seg connection at point 57230.
+  !! Wrong seg-seg connection at point 57232.
+  !! Wrong seg-seg connection at point 58456.
+  !! Wrong seg-seg connection at point 58593.
+  !! Wrong seg-seg connection at point 61156.
+  !! Wrong seg-seg connection at point 64474.
+  !! Wrong seg-seg connection at point 65050.
+  !! Wrong seg-seg connection at point 65946.
+  !! Wrong seg-seg connection at point 66073.
+  !! Wrong seg-seg connection at point 66226.
+  !! Wrong seg-seg connection at point 66848.
+  !! Wrong seg-seg connection at point 68701.
+  !! Wrong seg-seg connection at point 70028.
+  !! Wrong seg-seg connection at point 71195.
+  !! Wrong seg-seg connection at point 71872.
+  !! Wrong seg-seg connection at point 71873.
+  !! Wrong seg-seg connection at point 72439.
+  !! Wrong seg-seg connection at point 73048.
+  !! Wrong seg-seg connection at point 74023.
+  !! Wrong seg-seg connection at point 74315.
+  !! Wrong seg-seg connection at point 74407.
+  !! Wrong seg-seg connection at point 74552.
+  !! Wrong seg-seg connection at point 74723.
+  !! Wrong seg-seg connection at point 74924.
+  !! Wrong seg-seg connection at point 75692.
+  !! Wrong seg-seg connection at point 76847.
+  !! Wrong seg-seg connection at point 80481.
+  !! Wrong seg-seg connection at point 83174.
+  !! Wrong seg-seg connection at point 83881.
+  !! Wrong seg-seg connection at point 84383.
+  !! Wrong seg-seg connection at point 85440.
+  !! Wrong seg-seg connection at point 85442.
+  !! Wrong seg-seg connection at point 85444.
+  !! Wrong seg-seg connection at point 87308.
+  !! Wrong seg-seg connection at point 88606.
+  !! Wrong seg-seg connection at point 90461.
+  !! Wrong seg-seg connection at point 90462.
+  !! Wrong seg-seg connection at point 92830.
+  !! Wrong seg-seg connection at point 92845.
+  !! Wrong seg-seg connection at point 93136.
+  !! Wrong seg-seg connection at point 95846.
+  !! Wrong seg-seg connection at point 96288.
+  !! Wrong seg-seg connection at point 96824.
+  !! Wrong seg-seg connection at point 97027.
+  !! Wrong seg-seg connection at point 98489.
+  !! Wrong seg-seg connection at point 99194.
+  !! Wrong seg-seg connection at point 99677.
+  !! Wrong seg-seg connection at point 100500.
+  !! Wrong seg-seg connection at point 101414.
+  !! Wrong seg-seg connection at point 102708.
+  !! Wrong seg-seg connection at point 102709.
+  !! Wrong seg-seg connection at point 103548.
+  !! Wrong seg-seg connection at point 103562.
+  !! Wrong seg-seg connection at point 103564.
+  !! Wrong seg-seg connection at point 104011.
+  !! Wrong seg-seg connection at point 105510.
+  !! Wrong seg-seg connection at point 105831.
+  !! Wrong seg-seg connection at point 106639.
+  !! Wrong seg-seg connection at point 106678.
+  !! Wrong seg-seg connection at point 109002.
+  !! Wrong seg-seg connection at point 109146.
+  !! Wrong seg-seg connection at point 109500.
+  !! Wrong seg-seg connection at point 110526.
+  !! Wrong seg-seg connection at point 111618.
+  !! Wrong seg-seg connection at point 116157.
+  !! Wrong seg-seg connection at point 116173.
+  !! Wrong seg-seg connection at point 116691.
+  !! Wrong seg-seg connection at point 117010.
+  !! Wrong seg-seg connection at point 118868.
+  !! Wrong seg-seg connection at point 120486.
+  !! Wrong seg-seg connection at point 120738.
+  !! Wrong seg-seg connection at point 122862.
+  !! Wrong seg-seg connection at point 124588.
+  !! Wrong seg-seg connection at point 124619.
+  !! Wrong seg-seg connection at point 126277.
+  !! Wrong seg-seg connection at point 126428.
+  !! Wrong seg-seg connection at point 127486.
+  !! Wrong seg-seg connection at point 129759.
+  !! Wrong seg-seg connection at point 130133.
+  !! Wrong seg-seg connection at point 130218.
+  !! Wrong seg-seg connection at point 132793.
+  !! Wrong seg-seg connection at point 132795.
+  !! Wrong seg-seg connection at point 133508.
+  !! Wrong seg-seg connection at point 135650.
+  !! Wrong seg-seg connection at point 137560.
+  !! Wrong seg-seg connection at point 139098.
+  !! Wrong seg-seg connection at point 140451.
+  !! Wrong seg-seg connection at point 140947.
+  !! Wrong seg-seg connection at point 140949.
+  !! Wrong seg-seg connection at point 141212.
+  !! Wrong seg-seg connection at point 143238.
+  !! Wrong seg-seg connection at point 143253.
+  !! Wrong seg-seg connection at point 143256.
+  !! Wrong seg-seg connection at point 144123.
+  !! Wrong seg-seg connection at point 144549.
+  !! Wrong seg-seg connection at point 145834.
+  !! Wrong seg-seg connection at point 146548.
+  !! Wrong seg-seg connection at point 146976.
+  !! Wrong seg-seg connection at point 150254.
+  !! Wrong seg-seg connection at point 152299.
+  !! Wrong seg-seg connection at point 152407.
+  !! Wrong seg-seg connection at point 153576.
+  !! Wrong seg-seg connection at point 153689.
+  !! Wrong seg-seg connection at point 153987.
+  !! Wrong seg-seg connection at point 154126.
+  !! Wrong seg-seg connection at point 157524.
+  !! Wrong seg-seg connection at point 158133.
+  !! Wrong seg-seg connection at point 158145.
+  !! Wrong seg-seg connection at point 158295.
+  !! Wrong seg-seg connection at point 158670.
+  !! Wrong seg-seg connection at point 159067.
+  !! Wrong seg-seg connection at point 159354.
+  !! Wrong seg-seg connection at point 159358.
+  !! Wrong seg-seg connection at point 159363.
+  !! Wrong seg-seg connection at point 159628.
+  !! Wrong seg-seg connection at point 159849.
+  !! Wrong seg-seg connection at point 160294.
+  !! Wrong seg-seg connection at point 160297.
+  !! Wrong seg-seg connection at point 160298.
+  !! Wrong seg-seg connection at point 160301.
+  !! Wrong seg-seg connection at point 160892.
+  !! Wrong seg-seg connection at point 160893.
+  !! Wrong seg-seg connection at point 161185.
+  !! Wrong seg-seg connection at point 161747.
+  !! Wrong seg-seg connection at point 161765.
+  !! Wrong seg-seg connection at point 162390.
+  !! Wrong seg-seg connection at point 162517.
+  !! Wrong seg-seg connection at point 164298.
+  !! Wrong seg-seg connection at point 166683.
+  !! Wrong seg-seg connection at point 167511.
+  !! Wrong seg-seg connection at point 168796.
+  !! Wrong seg-seg connection at point 169460.
+  !! Wrong seg-seg connection at point 171232.
+  !! Wrong seg-seg connection at point 171234.
+  !! Wrong seg-seg connection at point 171235.
+  !! Wrong seg-seg connection at point 171680.
+  !! Wrong seg-seg connection at point 171690.
+  !! Wrong seg-seg connection at point 172815.
+  !! Wrong seg-seg connection at point 172865.
+  !! Wrong seg-seg connection at point 173620.
+  !! Wrong seg-seg connection at point 174086.
+  !! Wrong seg-seg connection at point 174828.
+  !! Wrong seg-seg connection at point 175084.
+  !! Wrong seg-seg connection at point 175108.
+  !! Wrong seg-seg connection at point 176674.
+  !! Wrong seg-seg connection at point 182224.
+  !! Wrong seg-seg connection at point 185595.
+  !! Wrong seg-seg connection at point 185806.
+  !! Wrong seg-seg connection at point 187959.
+  !! Wrong seg-seg connection at point 188437.
+  !! Wrong seg-seg connection at point 191699.
+  !! Wrong seg-seg connection at point 192242.
+  !! Wrong seg-seg connection at point 193251.
+  !! Wrong seg-seg connection at point 193448.
+  !! Wrong seg-seg connection at point 193612.
+  !! Wrong seg-seg connection at point 194291.
+  !! Wrong seg-seg connection at point 195621.
+  !! Wrong seg-seg connection at point 198895.
+  !! Wrong seg-seg connection at point 201564.
+  !! Wrong seg-seg connection at point 202683.
+  !! Wrong seg-seg connection at point 202798.
+  !! Wrong seg-seg connection at point 204048.
+  !! Wrong seg-seg connection at point 204278.
+  !! Wrong seg-seg connection at point 206612.
+  !! Wrong seg-seg connection at point 207564.
+  !! Wrong seg-seg connection at point 210264.
+  !! Wrong seg-seg connection at point 210579.
+  !! Wrong seg-seg connection at point 211300.
+  !! Wrong seg-seg connection at point 214440.
+  !! Wrong seg-seg connection at point 217717.
+  !! Wrong seg-seg connection at point 218135.
+  !! Wrong seg-seg connection at point 219024.
+  !! Wrong seg-seg connection at point 219308.
+  !! Wrong seg-seg connection at point 219634.
+  !! Wrong seg-seg connection at point 220172.
+  !! Wrong seg-seg connection at point 220470.
+  !! Wrong seg-seg connection at point 220534.
+  !! Wrong seg-seg connection at point 220866.
+  !! Wrong seg-seg connection at point 221418.
+  !! Wrong seg-seg connection at point 222476.
+  !! Wrong seg-seg connection at point 223721.
+  !! Wrong seg-seg connection at point 223849.
+  !! Wrong seg-seg connection at point 229519.
+  !! Wrong seg-seg connection at point 229531.
+  !! Wrong seg-seg connection at point 229912.
+  !! Wrong seg-seg connection at point 230057.
+  !! Wrong seg-seg connection at point 231343.
+  !! Wrong seg-seg connection at point 231344.
+  !! Wrong seg-seg connection at point 231731.
+  !! Wrong seg-seg connection at point 234160.
+  !! Wrong seg-seg connection at point 234224.
+  !! Wrong seg-seg connection at point 237009.
+  !! Wrong seg-seg connection at point 238895.
+  !! Wrong seg-seg connection at point 240355.
+  !! Wrong seg-seg connection at point 240672.
+  !! Wrong seg-seg connection at point 241494.
+  !! Wrong seg-seg connection at point 242082.
+  !! Wrong seg-seg connection at point 242619.
+  !! Wrong seg-seg connection at point 243952.
+  !! Wrong seg-seg connection at point 243953.
+  !! Wrong seg-seg connection at point 246448.
+  !! Wrong seg-seg connection at point 246994.
+  !! Wrong seg-seg connection at point 247202.
+  !! Wrong seg-seg connection at point 249037.
+  !! Wrong seg-seg connection at point 249038.
+  !! Wrong seg-seg connection at point 250843.
+  !! Wrong seg-seg connection at point 251279.
+  !! Wrong seg-seg connection at point 255054.
+  !! Wrong seg-seg connection at point 259398.
+  !! Wrong seg-seg connection at point 261693.
+  !! Wrong seg-seg connection at point 264785.
+  !! Wrong seg-seg connection at point 264791.
+  !! Wrong seg-seg connection at point 265341.
+  !! Wrong seg-seg connection at point 265557.
+  !! Wrong seg-seg connection at point 269085.
+  !! Wrong seg-seg connection at point 270091.
+  !! Wrong seg-seg connection at point 270337.
+  !! Wrong seg-seg connection at point 270639.
+  !! Wrong seg-seg connection at point 272263.
+  !! Wrong seg-seg connection at point 274348.
+  !! Wrong seg-seg connection at point 275316.
+  !! Wrong seg-seg connection at point 279710.
+  !! Wrong seg-seg connection at point 282849.
+  !! Wrong seg-seg connection at point 283450.
+  !! Wrong seg-seg connection at point 285222.
+  !! Wrong seg-seg connection at point 285223.
+  !! Wrong seg-seg connection at point 289703.
+  !! Wrong seg-seg connection at point 289704.
+  !! Wrong seg-seg connection at point 290942.
+  !! Wrong seg-seg connection at point 294576.
+  !! Wrong seg-seg connection at point 296193.
+  !! Wrong seg-seg connection at point 296609.
+  !! Wrong seg-seg connection at point 297608.
+  !! Wrong seg-seg connection at point 298284.
+  !! Wrong seg-seg connection at point 300831.
+  !! Wrong seg-seg connection at point 301639.
+  !! Wrong seg-seg connection at point 301765.
+  !! Wrong seg-seg connection at point 303295.
+  !! Wrong seg-seg connection at point 304257.
+  !! Wrong seg-seg connection at point 308008.
+  !! Wrong seg-seg connection at point 310106.
+  !! Wrong seg-seg connection at point 310107.
+  !! Wrong seg-seg connection at point 310138.
+  !! Wrong seg-seg connection at point 310241.
+  !! Wrong seg-seg connection at point 310624.
+  !! Wrong seg-seg connection at point 315245.
+  !! Wrong seg-seg connection at point 316270.
+  !! Wrong seg-seg connection at point 317111.
+  !! Wrong seg-seg connection at point 319163.
+  !! Wrong seg-seg connection at point 321539.
+  !! Wrong seg-seg connection at point 322873.
+  !! Wrong seg-seg connection at point 323198.
+  !! Wrong seg-seg connection at point 323805.
+  !! Wrong seg-seg connection at point 324560.
+  !! Wrong seg-seg connection at point 331438.
+  !! Wrong seg-seg connection at point 331992.
+  !! Wrong seg-seg connection at point 332408.
+  !! Wrong seg-seg connection at point 332454.
+  !! Wrong seg-seg connection at point 334717.
+  !! Wrong seg-seg connection at point 335905.
+  !! Wrong seg-seg connection at point 336269.
+  !! Wrong seg-seg connection at point 336893.
+  !! Wrong seg-seg connection at point 337986.
+  !! Wrong seg-seg connection at point 339145.
+  !! Wrong seg-seg connection at point 343249.
+  !! Wrong seg-seg connection at point 344729.
+  !! Wrong seg-seg connection at point 346782.
+  !! Wrong seg-seg connection at point 347083.
+  !! Wrong seg-seg connection at point 348794.
+  !! Wrong seg-seg connection at point 349504.
+  !! Wrong seg-seg connection at point 352157.
+  !! Wrong seg-seg connection at point 353612.
+  !! Wrong seg-seg connection at point 354386.
+  !! Wrong seg-seg connection at point 354534.
+  !! Wrong seg-seg connection at point 360645.
+  !! Wrong seg-seg connection at point 361449.
+  !! Wrong seg-seg connection at point 361535.
+  !! Wrong seg-seg connection at point 363247.
+  !! Wrong seg-seg connection at point 363453.
+  !! Wrong seg-seg connection at point 363819.
+  !! Wrong seg-seg connection at point 368453.
+  !! Wrong seg-seg connection at point 370170.
+  !! Wrong seg-seg connection at point 371078.
+  !! Wrong seg-seg connection at point 377721.
+  !! Wrong seg-seg connection at point 379450.
+  !! Wrong seg-seg connection at point 381902.
+  !! Wrong seg-seg connection at point 385845.
+  !! Wrong seg-seg connection at point 387036.
+  !! Wrong seg-seg connection at point 388733.
+  !! Wrong seg-seg connection at point 395013.
+  !! Wrong seg-seg connection at point 398087.
+  !! Wrong seg-seg connection at point 398116.
+  !! Wrong seg-seg connection at point 398744.
+  !! Wrong seg-seg connection at point 399725.
+  !! Wrong seg-seg connection at point 406024.
+  !! Wrong seg-seg connection at point 408417.
+  !! Wrong seg-seg connection at point 410089.
+  !! Wrong seg-seg connection at point 410094.
+  !! Wrong seg-seg connection at point 410171.
+  !! Wrong seg-seg connection at point 411154.
+  !! Wrong seg-seg connection at point 413943.
+  !! Wrong seg-seg connection at point 415484.
+  !! Wrong seg-seg connection at point 415822.
+  !! Wrong seg-seg connection at point 419117.
+  !! Wrong seg-seg connection at point 421050.
+  !! Wrong seg-seg connection at point 425654.
+  !! Wrong seg-seg connection at point 425798.
+  !! Wrong seg-seg connection at point 427364.
+  !! Wrong seg-seg connection at point 430266.
+  !! Wrong seg-seg connection at point 431193.
+  !! Wrong seg-seg connection at point 432216.
+  !! Wrong seg-seg connection at point 434711.
+  !! Wrong seg-seg connection at point 435717.
+  !! Wrong seg-seg connection at point 436985.
+  !! Wrong seg-seg connection at point 437385.
+  !! Wrong seg-seg connection at point 439486.
+  !! Wrong seg-seg connection at point 441863.
+  !! Wrong seg-seg connection at point 442067.
+  !! Wrong seg-seg connection at point 442169.
+  !! Wrong seg-seg connection at point 442252.
+  !! Wrong seg-seg connection at point 443283.
+  !! Wrong seg-seg connection at point 443478.
+  !! Wrong seg-seg connection at point 447052.
+  !! Wrong seg-seg connection at point 447193.
+  !! Wrong seg-seg connection at point 449903.
+  !! Wrong seg-seg connection at point 451977.
+  !! Wrong seg-seg connection at point 453185.
+  !! Wrong seg-seg connection at point 453607.
+  !! Wrong seg-seg connection at point 456890.
+  !! Wrong seg-seg connection at point 457407.
+  !! Wrong seg-seg connection at point 457834.
+  !! Wrong seg-seg connection at point 459361.
+  !! Wrong seg-seg connection at point 462004.
+  !! Wrong seg-seg connection at point 462048.
+  !! Wrong seg-seg connection at point 462607.
+  !! Wrong seg-seg connection at point 462629.
+  !! Wrong seg-seg connection at point 465235.
+  !! Wrong seg-seg connection at point 468061.
+  !! Wrong seg-seg connection at point 470174.
+  !! Wrong seg-seg connection at point 472656.
+  !! Wrong seg-seg connection at point 473294.
+  !! Wrong seg-seg connection at point 474380.
+  !! Wrong seg-seg connection at point 474462.
+  !! Wrong seg-seg connection at point 474612.
+  !! Wrong seg-seg connection at point 475758.
+  !! Wrong seg-seg connection at point 476650.
+  !! Wrong seg-seg connection at point 477157.
+  !! Wrong seg-seg connection at point 477431.
+  !! Wrong seg-seg connection at point 479690.
+  !! Wrong seg-seg connection at point 480015.
+  !! Wrong seg-seg connection at point 480332.
+  !! Wrong seg-seg connection at point 480720.
+  !! Wrong seg-seg connection at point 481799.
+  !! Wrong seg-seg connection at point 482494.
+  !! Wrong seg-seg connection at point 483838.
+  !! Wrong seg-seg connection at point 484154.
+  !! Wrong seg-seg connection at point 487531.
+  !! Wrong seg-seg connection at point 488656.
+  !! Wrong seg-seg connection at point 492369.
+  !! Wrong seg-seg connection at point 492898.
+  !! Wrong seg-seg connection at point 492964.
+  !! Wrong seg-seg connection at point 492992.
+  !! Wrong seg-seg connection at point 494417.
+  !! Wrong seg-seg connection at point 495553.
+  !! Wrong seg-seg connection at point 495630.
+  !! Wrong seg-seg connection at point 495972.
+  !! Wrong seg-seg connection at point 496015.
+  !! Wrong seg-seg connection at point 498650.
+  !! Wrong seg-seg connection at point 498758.
+  !! Wrong seg-seg connection at point 498794.
+  !! Wrong seg-seg connection at point 499934.
+  !! Wrong seg-seg connection at point 502165.
+  !! Wrong seg-seg connection at point 502203.
+  !! Wrong seg-seg connection at point 502229.
+  !! Wrong seg-seg connection at point 503146.
+  !! Wrong seg-seg connection at point 504773.
+  !! Wrong seg-seg connection at point 505184.
+  !! Wrong seg-seg connection at point 505217.
+  !! Wrong seg-seg connection at point 505404.
+  !! Wrong seg-seg connection at point 505676.
+  !! Wrong seg-seg connection at point 506246.
+  !! Wrong seg-seg connection at point 506525.
+  !! Wrong seg-seg connection at point 507901.
+  !! Wrong seg-seg connection at point 510038.
+  !! Wrong seg-seg connection at point 511545.
+  !! Wrong seg-seg connection at point 511778.
+  !! Wrong seg-seg connection at point 512355.
+  !! Wrong seg-seg connection at point 513107.
+  !! Wrong seg-seg connection at point 513526.
+  !! Wrong seg-seg connection at point 513923.
+  !! Wrong seg-seg connection at point 516759.
+  !! Wrong seg-seg connection at point 517391.
+  !! Wrong seg-seg connection at point 518396.
+  !! Wrong seg-seg connection at point 522231.
+  !! Wrong seg-seg connection at point 524788.
+  !! Wrong seg-seg connection at point 524869.
+  !! Wrong seg-seg connection at point 525304.
+  !! Wrong seg-seg connection at point 526202.
+  !! Wrong seg-seg connection at point 526932.
+  !! Wrong seg-seg connection at point 528785.
+  !! Wrong seg-seg connection at point 529648.
+  !! Wrong seg-seg connection at point 529923.
+  !! Wrong seg-seg connection at point 530385.
+  !! Wrong seg-seg connection at point 530397.
+  !! Wrong seg-seg connection at point 531493.
+  !! Wrong seg-seg connection at point 533088.
+  !! Wrong seg-seg connection at point 533886.
+  !! Wrong seg-seg connection at point 534288.
+  !! Wrong seg-seg connection at point 534654.
+  !! Wrong seg-seg connection at point 537271.
+  !! Wrong seg-seg connection at point 537728.
+  !! Wrong seg-seg connection at point 538660.
+  !! Wrong seg-seg connection at point 539099.
+  !! Wrong seg-seg connection at point 539338.
+  !! Wrong seg-seg connection at point 539532.
+  !! Wrong seg-seg connection at point 540013.
+  !! Wrong seg-seg connection at point 540289.
+  !! Wrong seg-seg connection at point 540935.
+  !! Wrong seg-seg connection at point 542188.
+  !! Wrong seg-seg connection at point 544379.
+  !! Wrong seg-seg connection at point 544744.
+  !! Wrong seg-seg connection at point 545968.
+  !! Wrong seg-seg connection at point 547029.
+  !! Wrong seg-seg connection at point 547604.
+  !! Wrong seg-seg connection at point 549156.
+  !! Wrong seg-seg connection at point 551182.
+  !! Wrong seg-seg connection at point 551446.
+  !! Wrong seg-seg connection at point 551732.
+  !! Wrong seg-seg connection at point 552141.
+  !! Wrong seg-seg connection at point 553960.
+  !! Wrong seg-seg connection at point 555853.
+  !! Wrong seg-seg connection at point 555875.
+  !! Wrong seg-seg connection at point 558065.
+  !! Wrong seg-seg connection at point 559050.
+  !! Wrong seg-seg connection at point 559676.
+  !! Wrong seg-seg connection at point 560435.
+  !! Wrong seg-seg connection at point 561192.
+  !! Wrong seg-seg connection at point 561613.
+  !! Wrong seg-seg connection at point 563026.
+  !! Wrong seg-seg connection at point 565245.
+  !! Wrong seg-seg connection at point 567667.
+  !! Wrong seg-seg connection at point 569039.
+  !! Wrong seg-seg connection at point 569878.
+  !! Wrong seg-seg connection at point 572527.
+  !! Wrong seg-seg connection at point 575300.
+  !! Wrong seg-seg connection at point 575420.
+  !! Wrong seg-seg connection at point 576251.
+  !! Wrong seg-seg connection at point 578110.
+  !! Wrong seg-seg connection at point 579990.
+  !! Wrong seg-seg connection at point 580023.
+  !! Wrong seg-seg connection at point 581497.
+  !! Wrong seg-seg connection at point 584251.
+  !! Wrong seg-seg connection at point 584387.
+  !! Wrong seg-seg connection at point 584467.
+  !! Wrong seg-seg connection at point 586476.
+  !! Wrong seg-seg connection at point 587297.
+  !! Wrong seg-seg connection at point 587499.
+  !! Wrong seg-seg connection at point 591262.
+  !! Wrong seg-seg connection at point 591928.
+  !! Wrong seg-seg connection at point 592037.
+  !! Wrong seg-seg connection at point 592886.
+  !! Wrong seg-seg connection at point 593860.
+  !! Wrong seg-seg connection at point 595297.
+  !! Wrong seg-seg connection at point 596349.
+  !! Wrong seg-seg connection at point 598619.
+  !! Wrong seg-seg connection at point 598661.
+  !! Wrong seg-seg connection at point 599186.
+  !! Wrong seg-seg connection at point 599750.
+  !! Wrong seg-seg connection at point 601272.
+  !! Wrong seg-seg connection at point 602633.
+  !! Wrong seg-seg connection at point 605280.
+  !! Wrong seg-seg connection at point 605837.
+  !! Wrong seg-seg connection at point 606075.
+  !! Wrong seg-seg connection at point 606688.
+  !! Wrong seg-seg connection at point 609181.
+  !! Wrong seg-seg connection at point 610037.
+  !! Wrong seg-seg connection at point 610424.
+  !! Wrong seg-seg connection at point 610732.
+  !! Wrong seg-seg connection at point 615352.
+  !! Wrong seg-seg connection at point 615409.
+  !! Wrong seg-seg connection at point 617413.
+  !! Wrong seg-seg connection at point 617751.
+  !! Wrong seg-seg connection at point 618304.
+  !! Wrong seg-seg connection at point 618495.
+  !! Wrong seg-seg connection at point 619058.
+  !! Wrong seg-seg connection at point 619267.
+  !! Wrong seg-seg connection at point 620201.
+  !! Wrong seg-seg connection at point 620480.
+  !! Wrong seg-seg connection at point 622141.
+  !! Wrong seg-seg connection at point 623539.
+  !! Wrong seg-seg connection at point 624961.
+  !! Wrong seg-seg connection at point 626494.
+  !! !! !! !! Found 561 missing connections.
+
+Statistics:
+
+  Input points: 628521
+  Input tetrahedra: 2638437
+
+  Mesh points: 628521
+  Mesh tetrahedra: 2638437
+  Mesh faces: 5678261
+  Mesh faces on facets: 802774
+  Mesh edges on segments: 846951
+  Steiner points inside domain: 249334
+  Steiner points on facets:  101090
+  Steiner points on segments:  1380
+
+Mesh quality statistics:
+
+  Smallest volume:       7.2762e-09   |  Largest volume:         0.014576
+  Shortest edge:          6.877e-06   |  Longest edge:            0.69209
+  Smallest asp.ratio:        1.2254   |  Largest asp.ratio:    6.5302e+05
+  Smallest facangle:     0.00021009   |  Largest facangle:       179.9974
+  Smallest dihedral:     0.00015546   |  Largest dihedral:       179.9978
+
+  Aspect ratio histogram:
+         < 1.5       :     80805      |      6 - 10         :     17518
+     1.5 - 2         :    952299      |     10 - 15         :      5101
+       2 - 2.5       :    900654      |     15 - 25         :      3558
+     2.5 - 3         :    393658      |     25 - 50         :      2452
+       3 - 4         :    212882      |     50 - 100        :      1169
+       4 - 6         :     67112      |    100 -            :      1229
+  (A tetrahedron's aspect ratio is its longest edge length divided by its
+    smallest side height)
+
+  Face angle histogram:
+      0 -  10 degrees:     16288      |     90 - 100 degrees:    581103
+     10 -  20 degrees:     44648      |    100 - 110 degrees:    181540
+     20 -  30 degrees:    365681      |    110 - 120 degrees:     47559
+     30 -  40 degrees:   1413710      |    120 - 130 degrees:     13348
+     40 -  50 degrees:   3399938      |    130 - 140 degrees:      4705
+     50 -  60 degrees:   3892196      |    140 - 150 degrees:      3176
+     60 -  70 degrees:   3208309      |    150 - 160 degrees:      2774
+     70 -  80 degrees:   2454278      |    160 - 170 degrees:      2792
+     80 -  90 degrees:   1400116      |    170 - 180 degrees:      2622
+
+  Dihedral angle histogram:
+       0 -  5 degrees:      8715      |     80 - 110 degrees:   3806130
+       5 - 10 degrees:     10656      |    110 - 120 degrees:    507001
+      10 - 20 degrees:     72259      |    120 - 130 degrees:    297512
+      20 - 30 degrees:    372288      |    130 - 140 degrees:    153524
+      30 - 40 degrees:    938129      |    140 - 150 degrees:     69657
+      40 - 50 degrees:   1928554      |    150 - 160 degrees:     22939
+      50 - 60 degrees:   2755387      |    160 - 170 degrees:      6402
+      60 - 70 degrees:   2616822      |    170 - 175 degrees:      2223
+      70 - 80 degrees:   2260326      |    175 - 180 degrees:      2098
+
+
+Memory usage statistics:
+
+  Maximum number of tetrahedra:  3441211
+  Maximum number of tet blocks (blocksize = 8188):  421
+  Approximate memory for tetrahedral mesh (bytes):  740,751,944
+  Approximate memory for extra pointers (bytes):  119,054,992
+  Approximate memory for algorithms (bytes):  0
+  Approximate memory for working arrays (bytes):  0
+  Approximate total used memory (bytes):  859,806,936
+

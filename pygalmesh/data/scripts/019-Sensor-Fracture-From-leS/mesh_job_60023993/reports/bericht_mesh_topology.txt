@@ -1,0 +1,39 @@
+Mesh topology verdict: bad
+Mesh: /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0/mesh.xdmf
+Selection: 2638437 / 2638437 tetrahedra with medit:ref == 1
+
+Tetrahedral topology:
+  points: 628521
+  tetrahedra: 2638437
+  duplicate_tetrahedra: 0
+  degenerate_tetrahedra: 0
+  tiny_tetrahedra: 0
+  negative_orientation_tetrahedra: 0
+  smallest_abs_volume: 7.2762e-09
+  median_abs_volume: 1.8138e-03
+  tiny_volume_limit: 1.8138e-11
+  nonmanifold_tetra_faces: 0
+
+Boundary surface topology:
+  boundary_faces: 767374
+  degenerate_boundary_faces: 0
+  boundary_edges: 1147918
+  open_boundary_edges: 0
+  nonmanifold_boundary_edges: 3143
+  boundary_components: 86
+
+Optional surface checks:
+  trimesh_available: True
+  pyvista_available: True
+  surface_watertight: False
+  surface_winding_consistent: False
+  self_intersection_check: not_available
+
+Repair:
+  not_run
+
+Repair guidance:
+  duplicate/degenerate/tiny tetrahedra can be removed mechanically, but this may create holes if many elements are removed.
+  negative tetra orientation can be fixed by swapping two local vertex indices.
+  open or non-manifold boundary edges usually require remeshing from a cleaner surface or voxel mask.
+  true surface self-intersections are best repaired before tetrahedralization, using surface repair/remeshing tools rather than editing the tetra mesh blindly.

@@ -1,0 +1,25 @@
+Mesh crop-boundary snap report
+==============================
+
+mesh: /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0//mesh.xdmf
+output: /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0//mesh.xdmf
+bounds_min: [-23.714000701904297, -0.4007999897003174, -0.4007999897003174]
+bounds_max: [23.780799865722656, 20.240400314331055, 15.163599967956543]
+tolerance: 0.2334659993648529
+tolerance_fraction: 0.015
+original_points: 671806
+final_points: 628521
+removed_unreferenced_points: 43285
+original_tetrahedra: 2958580
+final_tetrahedra: 2638437
+removed_duplicate_vertex_tetrahedra: 0
+removed_tiny_or_zero_volume_tetrahedra: 320143
+removed_inverted_tetrahedra: 0
+reoriented_inverted_tetrahedra: 5342
+moved_nodes: 122459
+snapped_nodes_x_min: 10456
+snapped_nodes_x_max: 10440
+snapped_nodes_y_min: 25794
+snapped_nodes_y_max: 25634
+snapped_nodes_z_min: 33407
+snapped_nodes_z_max: 33979

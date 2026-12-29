@@ -1,0 +1,24 @@
+Surface topology verdict: good
+
+Surface topology:
+  surface_vertices: 5099622
+  surface_faces: 10212456
+  surface_edges: 15318684
+  surface_open_edges: 0
+  surface_nonmanifold_edges: 0
+  surface_duplicate_faces: 0
+  surface_watertight: True
+  surface_winding_consistent: True
+  surface_euler_number: -6606
+  surface_components: 1337
+  surface_components_before_filter: 1337
+  surface_component_min_faces: 0
+  surface_component_min_area: 0.0
+  surface_component_min_abs_volume: 0.0
+  surface_components_removed_by_filter: 0
+  surface_component_faces_removed_by_filter: 0
+  surface_component_area_removed_by_filter: 0.0
+  surface_component_abs_volume_removed_by_filter: 0.0
+  surface_decimation_reduction: 0.0
+  surface_faces_before_decimation: 10212456
+  surface_faces_after_decimation: 10212456

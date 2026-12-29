@@ -1,0 +1,22 @@
+Mesh quality verdict: bad
+TetGen log: /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0/mesh.tetgen.log
+
+Summary metrics:
+  mesh_points: 628521
+  mesh_tetrahedra: 2638437
+  largest_aspect_ratio: 653020
+  smallest_dihedral: 1.5546e-04
+  dihedral_0_5_count: 8715
+  dihedral_0_5_fraction: 5.5052e-04
+  dihedral_5_10_count: 10656
+  dihedral_5_10_fraction: 6.7313e-04
+  smallest_facet_angle: 2.1009e-04
+
+Checks:
+  [good] tetgen_consistency: mesh consistency check
+  [good] boundary_consistency: boundary connectivity check
+  [bad] largest_aspect_ratio: value=653020, good=20.0, acceptable=50.0, direction=max
+  [bad] smallest_dihedral: value=1.5546e-04, good=10.0, acceptable=5.0, direction=min
+  [acceptable] dihedral_0_5_fraction: value=5.5052e-04, good=0.0, acceptable=0.001, direction=max
+  [good] dihedral_5_10_fraction: value=6.7313e-04, good=0.01, acceptable=0.05, direction=max
+  [bad] smallest_facet_angle: value=2.1009e-04, good=5.0, acceptable=2.0, direction=min

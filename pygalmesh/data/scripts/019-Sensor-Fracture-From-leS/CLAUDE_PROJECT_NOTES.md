@@ -9,9 +9,13 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 ### Kurzfassung
 
 * Eingereicht, jeweils nach Freigabe von Alex: Netzjob 60023993 (`mesh-les-frac`, `medium`, 29.12.
-  19:11, wartet noch) und Prüfjob 60025498 (`p1-078-verif`, 29.12. 19:53). Der Prüfjob lief ins
-  Zeitlimit (TIMEOUT nach 01:30:09) und hat 144,2 Kernstunden verbraucht, ohne die Frage von P1 zu
-  beantworten: `srun` hat die Prozesse nicht verbunden.
+  19:11) und Prüfjob 60025498 (`p1-078-verif`, 29.12. 19:53). Der Prüfjob lief ins Zeitlimit (TIMEOUT
+  nach 01:30:09) und hat 144,2 Kernstunden verbraucht, ohne die Frage von P1 zu beantworten: `srun`
+  hat die Prozesse nicht verbunden.
+* Der Netzjob ist fertig (Exit 0, 13:39 min, 7,3 Kernstunden): Netz `medium` der ganzen Probe mit
+  628 521 Knoten und 2 638 437 Tetraedern. Die Schwelle der Leitfähigkeitsfunktion ist darauf
+  eingehalten, aber knapp; der Qualitätsbericht der Pipeline nennt das Netz „bad" (entartete Zellen
+  an der Außenfläche der Schale).
 * Zwei Befunde zum Cluster, beide betreffen auch die Skripte von 016: (1) `srun … apptainer exec`
   startet N serielle Einzelläufe statt eines MPI-Laufs. (2) Der Übersetzungs-Cache von DOLFINx auf dem
   Cluster enthält 502 719 Dateien (16 GB) und macht jeden Formular-Aufruf 0,44 s langsam. Das
@@ -299,6 +303,43 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
   sauber; `sbatch --test-only`: 96 Kerne auf einem Knoten (`mpsd0034`), Start sofort. Eingereicht ist
   nichts. In der Queue steht nur der Netzjob 60023993 (wartend, Schätzung 30.12. 16:33).
 
+### Netzjob 60023993 fertig (29.12., 22:25): Netz `medium` geprüft
+
+* `sacct`: COMPLETED, Exit 0:0, 00:13:39, 32 Kerne auf `mpqc0001`, Konto `p0023647` → 7,3 Kernstunden.
+  Start 22:11:51, also früher als die Schätzung von SLURM (30.12. 16:33). `.err` 0 Bytes.
+  `monitor_logs/monitor_60023993.txt`. Textausgaben: `mesh_job_60023993/` (108 KB, Zuordnung in
+  `LIESMICH.md` dort).
+* Netz (bleibt auf dem Scratch): `…/generated_meshes/JM-25-77/leS-reduce-4/JM-25-77_les_fracture_medium_segmented/subvolume_x0_y0/dlfx_mesh.h5`,
+  99 520 000 Bytes, SHA-256 `69bf94f91c43b3addb0560b6d1543c778e8cbabea4f47219b8031205e5d38e99`.
+  628 521 Knoten, 2 638 437 Tetraeder (vor dem Anschnappen an den Quader 2 958 580). Das sind
+  2 514 084 Freiheitsgrade für u und s. Die Schätzung in 016 war rund 5 Mio Tetraeder und 3,7 Mio
+  Freiheitsgrade. Quader: x −23,714…23,781, y −0,401…20,240, z −0,401…15,164 mm.
+* Prüfliste aus den Notizen von 016: `mirrored_shape = (591, 297, 221)`, `material_multiplier` 1,9967;
+  `shelled_shape = (711, 309, 233)`; im Protokoll keine Warnung „differs from meshed npy shape".
+  Aluminiumanteil nach der Reduktion 14,545 % (Porosität 85,455 %). Netzvolumen 5229,4 mm³ gegen
+  5374,5 mm³ aus den vernetzten Voxeln (18 030 487 × (66,8 µm)³): 2,7 % weniger.
+* **Netzweite gegen ε** (`check_mesh_h.py`, ε = 1,03206 mm aus der Config, Ausgabe
+  `mesh_job_60023993/netzpruefung_60023993.json`); h ist die längste Kante je Zelle:
+  * Median 0,336 mm, 95 % unter 0,481, 99 % unter 0,528, Maximum 0,692 mm; ε/2 = 0,516 mm.
+  * 39 582 Zellen (1,50 %) liegen über ε/2, im Band um die Rissebene (|y − y_mid| < ε) 2679 von 252 220.
+    Die Regel „h ≤ ε/2" gilt also nicht für jede Zelle.
+  * Worauf es ankommt: `minimum_threshold(h_max, ε)` = 0,285 liegt unter s_lo = 0,3. Die Schwelle
+    0,3/0,5 ist damit auf diesem Netz zulässig, mit wenig Abstand (zulässig wäre h bis 0,736 mm).
+* **Qualität.** Der Bericht der Pipeline (`reports/bericht_mesh_quality.txt`) lautet „bad": größtes
+  Seitenverhältnis 653 020, kleinster Flächenwinkel 1,55e-4°, 8715 Tetraeder (0,055 %) mit einem
+  Flächenwinkel unter 5°. Topologie (`bericht_mesh_topology.txt`) „bad": 3143 nicht-mannigfaltige
+  Randkanten, keine doppelten, entarteten oder umgestülpten Tetraeder, kleinstes Volumen 7,3e-9 mm³.
+  Eigene Auswertung mit q = 6√2·V/h³ (1 für das regelmäßige Tetraeder): 1488 Zellen mit q < 0,01,
+  davon 1477 höchstens eine mittlere Kantenlänge von einer Außenfläche des Quaders entfernt; alle 134
+  Zellen mit q < 0,001 liegen 0,06 bis 0,31 mm unter einer Außenfläche, also in der Schale. Sie
+  entstehen offenbar beim Anschnappen der Knoten an den Quader (`bericht_mesh_snap_boundary.txt`:
+  122 459 Knoten verschoben, 320 143 Tetraeder entfernt). Im Band um die Rissebene sind es 101 bzw. 11.
+* Was das für die Rechnung heißt, zeigt keine Datei. Vergleichswert: ein Netz von 011 hatte „bad" mit
+  Seitenverhältnis 60. Der billigste Test ist P3 (Leitung ohne Riss auf diesem Netz) und der
+  Zeittest: Meldet MUMPS dort Fehler oder stimmen Stromein- und -austritt nicht, muss das Netz ohne
+  die entarteten Zellen neu erzeugt werden (in einer Kopie der Config in 019, 016 bleibt unverändert).
+* Für die 017-Netze und das 068-Netz steht die Prüfung noch aus (`check_mesh_h.py` ist dafür da).
+
 ### Nicht geprüft / offen
 
 * Ob die 017-Netze dieselbe Schale haben wie 016. h ≤ ε/2 für das 068- und die 017-Netze.
@@ -306,7 +347,10 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
 * Der `docker run`-Zweig von `run_all_local.sh` in 078 ist weiterhin nie aus der Mac-Shell gelaufen
   (die Gegenprobe lief mit `NO_DOCKER=1` in einem Container).
 * Iterative Löser für das Leitungsproblem (`--solver cg_hypre`, `cg_gamg` in Fall 08) sind nicht gelaufen.
-* Schrittzeit auf `medium`: keine Messung. Vorschlag: nach dem Netzjob ein kurzer Zeittest mit 96 Kernen.
+* Schrittzeit auf `medium`: keine Messung. Vorschlag: ein kurzer Zeittest mit 96 Kernen, sobald P1
+  geprüft ist (das Netz ist jetzt da).
+* Ob die entarteten Zellen an der Außenfläche der Schale die Löser stören.
+* Ob das Netz bei einem zweiten Lauf desselben Jobs bitgleich entsteht (Prüfsumme liegt jetzt vor).
 * Ob frühere Läufe (015–018) in jedem Zeitschritt neu übersetzt haben (würde die Größe des Caches
   erklären) und ob sie als ein MPI-Lauf liefen.
 * Welche der 21 Leitungslösungen auf dem großen Netz 1165 s brauchte (zehnmal so lang wie das Mittel).
@@ -325,3 +369,9 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
 5. Offen: Was mit dem alten Übersetzungs-Cache geschieht (`$HOME/dolfinx_alex/shared/as12vapa/.cache/fenics`,
    16 GB, 502 719 Dateien). Löschen macht ein Drittel des Cluster-HOME frei und ist gefahrlos, solange
    kein Job daraus liest (die Dateien entstehen bei Bedarf neu). Ich lösche nichts ohne Freigabe.
+6. Offen: dauerhafte Kopie des Netzes. `dlfx_mesh.h5` (99,5 MB) liegt nur auf dem Scratch, der nach
+   Wochen geleert wird. Vorschlag: Kopie auf den Mac nach
+   `Meshing/pygalmesh/data/resources/generated_meshes/JM-25-77/leS-reduce-4/JM-25-77_les_fracture_medium_segmented/`
+   (rsync, danach SHA-256 vergleichen). Nicht kopiert, wartet auf Freigabe.
+7. Offen: Netz trotz „bad" verwenden und in P3 und im Zeittest prüfen (mein Vorschlag) oder gleich
+   ohne die entarteten Randzellen neu erzeugen.

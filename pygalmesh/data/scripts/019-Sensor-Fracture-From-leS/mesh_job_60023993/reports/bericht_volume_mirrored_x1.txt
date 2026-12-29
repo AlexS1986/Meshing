@@ -1,0 +1,16 @@
+Voxel mirror extrusion report
+==============================
+
+axis: x
+plane: min
+drop_duplicate_plane: True
+repetitions: 1
+original_shape: (296, 297, 221)
+mirrored_shape: (591, 297, 221)
+original_voxels: 19428552
+mirrored_voxels: 38791467
+volume_multiplier: 1.9966216216216217
+steps: [{'axis': 'x', 'plane': 'min', 'drop_duplicate_plane': True, 'input_shape': (296, 297, 221), 'output_shape': (591, 297, 221), 'input_voxels': 19428552, 'output_voxels': 38791467, 'volume_multiplier': 1.9966216216216217, 'step': 1}]
+original_material_voxels: 16602583
+mirrored_material_voxels: 33150298
+material_multiplier: 1.996695213027997

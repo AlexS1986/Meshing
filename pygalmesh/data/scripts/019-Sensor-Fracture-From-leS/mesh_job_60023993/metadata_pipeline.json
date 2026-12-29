@@ -1,0 +1,304 @@
+{
+    "00_dicom2npy": {
+        "source": "A01_les_2_npy.py",
+        "NumberOfSlices": 221,
+        "ReductionFactor": 4,
+        "SliceThickness": 0.0668,
+        "PixelSpacing": [
+            0.0668,
+            0.0668
+        ],
+        "SliceThicknessUnit": "mm"
+    },
+    "A01_les_2_npy": {
+        "source_file": "/data/resources/A01_segmented/JM-25_77_85p55.leS",
+        "output_file": "/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/segmented_3D_volume.npy",
+        "created": "2026-12-29T22:12:11",
+        "les_header": {
+            "nx": 1187,
+            "ny": 1188,
+            "nz": 886,
+            "voxel_size": 1.67e-05
+        },
+        "line_order": "C",
+        "axis_order": "x, y, z",
+        "crop": {
+            "x_range": [
+                0,
+                1184
+            ],
+            "y_range": [
+                0,
+                1188
+            ],
+            "z_range": [
+                0,
+                884
+            ],
+            "dropped_for_reduce": {
+                "x": 3,
+                "z": 2
+            }
+        },
+        "reduce": {
+            "factor": 4,
+            "mode": "majority",
+            "threshold": 0.5,
+            "smooth_sigma": 0.0,
+            "smoothing_applied": false
+        },
+        "source_shape": [
+            1184,
+            1188,
+            884
+        ],
+        "output_shape": [
+            296,
+            297,
+            221
+        ],
+        "dtype": "uint8",
+        "phase_convention": "pipeline",
+        "les_material_value": 1,
+        "array_material_value": 0,
+        "array_pore_value": 1,
+        "voxel_size_source_m": 1.67e-05,
+        "voxel_size_m": 6.68e-05,
+        "voxel_size_mm": 0.0668,
+        "voxel_size_um": 66.8,
+        "raw_label_counts": {
+            "0": 1063696055,
+            "1": 179731273
+        },
+        "material_volume_fraction_source": 0.14454505619487237,
+        "material_volume_fraction_output": 0.1454544322191381,
+        "porosity_output": 0.8545455677808619,
+        "material_bounds_material": {
+            "x": [
+                0,
+                295
+            ],
+            "y": [
+                0,
+                296
+            ],
+            "z": [
+                0,
+                220
+            ]
+        },
+        "material_bounds_full": {
+            "x": [
+                0,
+                295
+            ],
+            "y": [
+                0,
+                296
+            ],
+            "z": [
+                0,
+                220
+            ]
+        },
+        "bounds_mode": "full",
+        "runtime_seconds": 15.088610410690308
+    },
+    "02a_rotate_pic_to_align_with_axis.py": {
+        "timestamp": "2026-12-29T22:12:11",
+        "input_path": "/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/segmented_3D_volume.npy",
+        "written_by": "A01_les_2_npy.py (no rotation applied)",
+        "angles_deg": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "material_value": 1,
+        "pore_value": 0,
+        "final_shape": [
+            296,
+            297,
+            221
+        ],
+        "material_bounds": {
+            "x": [
+                0,
+                295
+            ],
+            "y": [
+                0,
+                296
+            ],
+            "z": [
+                0,
+                220
+            ]
+        },
+        "bounds_mode": "full"
+    },
+    "02b_build_subvolume_arrays.py": {
+        "subvolume_count": 1,
+        "xy_divisions": 1,
+        "material_bounds": {
+            "x": [
+                0,
+                295
+            ],
+            "y": [
+                0,
+                296
+            ],
+            "z": [
+                0,
+                220
+            ]
+        },
+        "subvolume_output_folder": "/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D",
+        "subvolumes": [
+            {
+                "x_start": 0,
+                "x_end": 295,
+                "y_start": 0,
+                "y_end": 296,
+                "z_start": 0,
+                "z_end": 220,
+                "shape": [
+                    296,
+                    297,
+                    221
+                ],
+                "path": "subvolume_x0_y0",
+                "relative_density": 0.8545455677808619,
+                "porosity": 0.1454544322191381
+            }
+        ]
+    },
+    "03_mesh_3D_array": {
+        "specimen_name": "JM-25-77_les_fracture_medium_segmented",
+        "input_volume_shape": [
+            711,
+            309,
+            233
+        ],
+        "subvolume_bounds": {
+            "x_range": [
+                0,
+                711
+            ]
+        },
+        "smoothing_sigma": 1,
+        "threshold_method": "otsu",
+        "scale_factor": 1.0,
+        "voxel_size": [
+            0.0668,
+            0.0668,
+            0.0668
+        ],
+        "voxel_dim": 0.0668,
+        "mesh_output_path": "/work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0//mesh.xdmf",
+        "meshing_method": "sdf_pygalmesh",
+        "timestamp": "2026-12-29T22:12:30.372011",
+        "segmented_volume_value_counts": {
+            "0": 33159380,
+            "1": 18030487
+        },
+        "sdf_pygalmesh_parameters": {
+            "material_value": 1,
+            "sdf_sigma_voxels": 1.0,
+            "level": 0.0,
+            "pad_width": 3,
+            "keep_largest_component": true,
+            "component_connectivity": 6,
+            "fill_holes": true,
+            "require_watertight_surface": true,
+            "reorient": false,
+            "marching_cubes_step_size": 1,
+            "surface_decimation_reduction": 0.0,
+            "surface_decimation_preserve_topology": true,
+            "surface_decimation_splitting": false,
+            "surface_decimation_boundary_vertex_deletion": false,
+            "min_surface_component_faces": 0,
+            "pygalmesh_parameters": {
+                "max_element_size_factor": 2.9940119760479043,
+                "max_facet_distance_factor": 0.9980039920159681,
+                "exude_time_limit": 30,
+                "exude_sliver_bound": 0.0,
+                "lloyd": false,
+                "odt": false,
+                "perturb": true,
+                "exude": true,
+                "max_edge_size_at_feature_edges_factor": 0.0,
+                "min_facet_angle": 0.0,
+                "max_radius_surface_delaunay_ball_factor": 0.0,
+                "max_circumradius_edge_ratio": 0.0,
+                "seed": 0,
+                "verbose": true
+            }
+        },
+        "sdf_pygalmesh_surface": {
+            "surface_vertices": 5099622,
+            "surface_faces": 10212456,
+            "surface_watertight": true,
+            "surface_winding_consistent": true,
+            "surface_euler_number": -6606,
+            "surface_components": 1337,
+            "surface_repair_enabled": true,
+            "surface_repair_duplicate_faces_removed": 0,
+            "surface_repair_faces_removed": 0,
+            "surface_repair_iterations": 0,
+            "surface_repair_open_edges_before": 0,
+            "surface_repair_nonmanifold_before": 0,
+            "surface_repair_open_edges_after": 0,
+            "surface_repair_nonmanifold_after": 0,
+            "surface_repair_reverted": false,
+            "surface_components_before_filter": 1337,
+            "surface_component_min_faces": 0,
+            "surface_component_min_area": 0.0,
+            "surface_component_min_abs_volume": 0.0,
+            "surface_components_removed_by_filter": 0,
+            "surface_component_faces_removed_by_filter": 0,
+            "surface_component_area_removed_by_filter": 0.0,
+            "surface_component_abs_volume_removed_by_filter": 0.0,
+            "surface_decimation_reduction": 0.0,
+            "surface_faces_before_decimation": 10212456,
+            "surface_faces_after_decimation": 10212456,
+            "surface_edges": 15318684,
+            "surface_open_edges": 0,
+            "surface_nonmanifold_edges": 0,
+            "surface_duplicate_faces": 0,
+            "surface_report_path": "/work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0//mesh_sdf_surface.topology.txt"
+        },
+        "sdf_pygalmesh_output": {
+            "surface_off_path": "/work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0/mesh_sdf_surface.off",
+            "reorient": false,
+            "pygalmesh_parameters": {
+                "max_element_size_factor": 2.9940119760479043,
+                "max_facet_distance_factor": 0.9980039920159681,
+                "max_edge_size_at_feature_edges_factor": 0.0,
+                "max_radius_surface_delaunay_ball_factor": 0.0,
+                "lloyd": false,
+                "odt": false,
+                "perturb": true,
+                "exude": true,
+                "max_edge_size_at_feature_edges": 0.0,
+                "min_facet_angle": 0.0,
+                "max_radius_surface_delaunay_ball": 0.0,
+                "max_cell_circumradius": 0.2,
+                "max_facet_distance": 0.06666666666666667,
+                "max_circumradius_edge_ratio": 0.0,
+                "verbose": true,
+                "seed": 0,
+                "exude_time_limit": 30,
+                "exude_sliver_bound": 0.0
+            }
+        },
+        "sdf_pygalmesh_voxel_cleanup": {
+            "original_material_voxels": 18039569,
+            "used_material_voxels": 18030487,
+            "removed_component_voxels": 9082,
+            "component_count_before_keep_largest": 4348,
+            "keep_largest_component": true,
+            "component_connectivity": 6
+        }
+    }
+}

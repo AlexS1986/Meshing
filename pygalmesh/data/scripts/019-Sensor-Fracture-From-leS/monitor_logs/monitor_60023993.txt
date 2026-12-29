@@ -1,0 +1,4 @@
+2026-12-29 19:17:51  Ueberwachung von Job 60023993 gestartet (wartend alle 600 s, laufend alle 120 s)
+2026-12-29 19:17:52  Zustand PENDING (Laufzeit 0:00, Konto p0023647, Start 2026-12-30T16:33:18, (Resources))
+2026-12-29 22:18:18  Zustand RUNNING (Laufzeit 6:27, Konto p0023647, Start 2026-12-29T22:11:51, mpqc0001)
+2026-12-29 22:26:24  Job 60023993 hat die Queue verlassen: 60023993|mesh-les-frac|p0023647|COMPLETED|00:13:39|0:0|mpqc0001

@@ -1,0 +1,17 @@
+Additive voxel shell report
+===========================
+Input volume: /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0//volume_mirrored_x1.npy
+Output volume: /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0//volume_external_shell.npy
+
+shell_value: 0
+thicknesses: {'x_min': 60, 'x_max': 60, 'y_min': 6, 'y_max': 6, 'z_min': 6, 'z_max': 6}
+original_shape: (591, 297, 221)
+shelled_shape: (711, 309, 233)
+original_voxels: 38791467
+shelled_voxels: 51189867
+added_shell_voxels: 12398400
+volume_multiplier: 1.3196166827101434
+before_value_counts: {'0': 5641169, '1': 33150298}
+after_value_counts: {'0': 18039569, '1': 33150298}
+
+Interpretation: this step pads the volume outward and fills only the newly added padding region; it does not overwrite the original cropped/mirrored voxel data.

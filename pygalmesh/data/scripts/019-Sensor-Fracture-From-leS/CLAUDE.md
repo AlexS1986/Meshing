@@ -21,7 +21,7 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 | Paket | Inhalt | Stand 29.12.2026 |
 |---|---|---|
 | P0 | Bestandsaufnahme | fertig, siehe Protokoll |
-| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job vorbereitet, nicht freigegeben. Netzjob für `medium`: 60023993 (siehe `JOBS.md`) |
+| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job vorbereitet, nicht freigegeben. Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
 | P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | offen |
 | P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
 | P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |
@@ -69,7 +69,10 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
   als Elektroden) läuft parallel zum Riss. Deshalb werden nach jedem Schritt alle drei Richtungen
   gerechnet (Abweichung vom Vortragsplan, in `decisions_log.md` festgehalten).
 * **Leitfähigkeit im Riss.** Schwellenfunktion, anisotrope Form, nie s². Schwelle mit
-  `mf.minimum_threshold(h, epsilon)` prüfen (Voreinstellung 0,3/0,5 braucht h ≤ ε/2).
+  `mf.minimum_threshold(h, epsilon)` prüfen (Voreinstellung 0,3/0,5 braucht h ≤ ε/2). Für jedes
+  Netz `check_mesh_h.py` laufen lassen. Netz `medium` vom 29.12.2026: h bis 0,692 mm bei
+  ε = 1,032 mm, Schwellenwert 0,285 < 0,3, also zulässig mit wenig Abstand; ε nicht verkleinern
+  und s_lo nicht senken, ohne neu zu prüfen.
 * **Schale.** Die Aluminiumschale der 016-Netze ist nicht markiert, sie wird über Koordinaten erkannt.
   Je Stromrichtung leitet nur das Elektrodenpaar, alle anderen Schalenteile bekommen Leitfähigkeit null.
 * **Punktauswertung.** `mf.evaluate_at_points(..., tolerance=...)` für Punkte auf einer Oberfläche
@@ -95,6 +98,8 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 CLAUDE.md, CLAUDE_PROJECT_NOTES.md, JOBS.md
 status_CLUSTER.sh   Status auf dem Cluster (Queue, sacct, Logs), liest nur
 monitor_MAC.sh      Überwachung eines Jobs vom Mac aus, schreibt monitor_logs/monitor_<JobID>.txt
+check_mesh_h.py     Netzprüfung: längste Kante gegen ε/2, Schwelle minimum_threshold, entartete Zellen
+mesh_job_<JobID>/   Textausgaben und Berichte eines Netzjobs, Prüfsumme des Netzes
 p1_verification/    P1 auf dem Cluster: Kopie der 078-Skripte, Zusatzordner für alex, Jobskript
 p1_verification/cluster_results_<JobID>/   Textausgaben eines Jobs (vom Scratch gesichert)
 monitor_logs/       Protokolle von monitor_MAC.sh

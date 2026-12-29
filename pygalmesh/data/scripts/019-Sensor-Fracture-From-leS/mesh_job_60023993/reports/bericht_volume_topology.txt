@@ -1,0 +1,34 @@
+Voxel topology verdict: bad
+Input volume: /work/scratch/as12vapa/pygalmesh/data/scripts/016-Fracture-From-leS/JM-25-77_les_fracture_medium_segmented/JM-25-77_les_fracture_medium_segmented_3D/subvolume_x0_y0/volume.npy
+Cleaned output: not_written
+Cleanup enabled: False
+Use cleaned for meshing: False
+
+Before cleanup:
+  shape: (296, 297, 221)
+  total_voxels: 19428552
+  material_voxels: 16602583
+  pore_voxels: 2825969
+  relative_density: 0.8545455677808619
+  material_components_6: 1835
+  material_components_26: 1054
+  material_components_joined_only_by_edge_or_corner: 781
+  largest_material_component_6: 16577415
+  smallest_material_component_6: 1
+  pore_components_6: 2194
+  pore_components_26: 188
+  pore_components_joined_only_by_edge_or_corner: 2006
+  enclosed_pore_components_6: 2170
+  enclosed_pore_voxels_6: 4526
+  mixed_2x2x2_blocks: 2274897
+  material_ambiguous_2x2x2_blocks: 41181
+  pore_ambiguous_2x2x2_blocks: 27910
+
+Actions:
+  none
+
+Interpretation:
+  material/pore components joined only by edge or corner indicate digital topology ambiguity.
+  ambiguous 2x2x2 blocks are likely sources of non-manifold extracted surfaces.
+  small component removal and small cavity filling are conservative cleanup operations.
+  binary opening/closing is stronger and can change density and thin struts; use only after checking the report.
