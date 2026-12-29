@@ -203,7 +203,11 @@ alle 2645 Zahlen identisch mit den gespeicherten (größte relative Abweichung 0
 * Nachricht des HRZ vom 11.12.2026 am Login-Knoten: vorläufige Schutzmaßnahmen gegen Sicherheitslücken
   im Kernel, Jobs können abstürzen oder hängen, besonders bei MPI „All to All". Beim Prüfjob auf
   hängende Schritte achten.
-* `monitor_MAC.sh` überwacht den Netzjob vom Mac aus (wartend alle 10 min, laufend alle 2 min).
+* Commit `d876713` mit der Umstellung gepusht, Cluster vorgezogen, Sync, `cmp` (019: 41 Dateien, 016:
+  70 Dateien, keine Abweichung), `SHA256SUMS` stimmt. Zweiter Probelauf 19:17: sauber. `sbatch
+  --test-only`: 96 Kerne auf einem Knoten (`mpsd0008`), Partition `deflt`, Start sofort.
+* `monitor_MAC.sh` überwacht den Netzjob vom Mac aus (wartend alle 10 min, laufend alle 2 min),
+  Protokoll `monitor_logs/monitor_60023993.txt`. Feste Kontrollen am 30.12. um 9:07 und 17:12.
 
 ### Nicht geprüft / offen
 
