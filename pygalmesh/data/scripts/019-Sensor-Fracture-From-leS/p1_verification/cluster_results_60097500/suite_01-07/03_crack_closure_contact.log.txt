@@ -1,0 +1,38 @@
+MPI-STATUS: Process: 0 of 1 processes.
+Newton settings: max_it=30 rtol=1e-09 atol=1e-10 criterion=residual relaxation=1  (Defaults)
+KSP options (prefix 'nls_solve_'): defaults applied = {'mat_mumps_icntl_14': 100, 'mat_mumps_icntl_4': 1}, already set by script = ['pc_factor_mat_solver_type']
+Default KSP Type: preonly
+Default PC Type: lu
+Default KSP Type: preonly
+Default PC Type: lu
+
+R_0 (uncracked) = 4.00000, R_Johnson (a = 0.5) = 4.44127
+crack signal = (R - R_0)/(R_Johnson - R_0): 1 = crack fully visible, 0 = crack invisible
+load                CMOD  aniso  kappa          R  crack signal
+tension       +6.019e-04    yes      -    4.45191        1.0241
+tension       +6.019e-04    yes      0    4.45191        1.0241
+tension       +6.019e-04    yes    0.5    4.45187        1.0240
+tension       +6.019e-04    yes      1    4.45186        1.0240
+tension       +6.019e-04     no      -    4.47584        1.0783
+tension       +6.019e-04     no      0    4.47584        1.0783
+tension       +6.019e-04     no    0.5    4.47584        1.0783
+tension       +6.019e-04     no      1    4.47584        1.0783
+compression   -4.574e-05    yes      -    4.45191        1.0241
+compression   -4.574e-05    yes      0    4.45191        1.0241
+compression   -4.574e-05    yes    0.5    4.00930        0.0211
+compression   -4.574e-05    yes      1    4.00003        0.0001
+compression   -4.574e-05     no      -    4.47584        1.0783
+compression   -4.574e-05     no      0    4.47584        1.0783
+compression   -4.574e-05     no    0.5    4.00947        0.0215
+compression   -4.574e-05     no      1    4.00011        0.0003
+
+check                                                              value     reference      error       tol  result
+aniso: open crack, kappa = 1 changes R by < 1e-4            4.451856e+00  4.451906e+00   1.13e-05   1.0e-04  PASS
+aniso: closed crack, kappa = 1 -> uncracked strip           4.000026e+00  4.000000e+00   6.50e-06   1.0e-04  PASS
+aniso: closed crack, kappa = 0 -> as open                   4.451906e+00  4.451906e+00   0.00e+00   1.0e-08  PASS
+iso: open crack, kappa = 1 changes R by < 1e-4              4.475841e+00  4.475841e+00   0.00e+00   1.0e-04  PASS
+iso: closed crack, kappa = 1 -> uncracked strip             4.000111e+00  4.000000e+00   2.77e-05   1.0e-04  PASS
+iso: closed crack, kappa = 0 -> as open                     4.475841e+00  4.475841e+00   0.00e+00   1.0e-08  PASS
+aniso: open crack against Johnson                           4.451906e+00  4.441271e+00   2.39e-03   1.0e-02  PASS
+crack opens in tension (CMOD > 0)                           1.000000e+00  1.000000e+00   0.00e+00   0.0e+00  PASS
+ALL PASSED

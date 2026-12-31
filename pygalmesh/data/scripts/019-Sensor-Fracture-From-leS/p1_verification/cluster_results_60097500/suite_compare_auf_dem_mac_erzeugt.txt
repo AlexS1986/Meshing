@@ -1,0 +1,11 @@
+Datei                                            Werte      max rel      max abs  checks  Ergebnis
+01_conduction_bar.json                              99     3.78e-08     1.02e-11      14  PASS
+02_potential_drop_static_crack.json               1893     1.11e-09     0.00e+00      55  PASS
+03_crack_closure_contact.json                      154     6.79e-09     0.00e+00       8  PASS
+04_thermal_residual_stress.json                     36     7.25e-09     3.28e-10       5  PASS
+05_bar_fracture_residual_stress.json                57     1.68e-10     1.55e-15       7  PASS
+05_bar_fracture_residual_stress_split.json          57     4.54e-11     1.55e-15       7  PASS
+06_surfing_crack_resistance.json                    57     5.61e-13     0.00e+00       5  PASS
+07_graded_bar_plasticity_resistivity.json          292     1.21e-08     0.00e+00      12  PASS
+Pruefungen insgesamt: 113
+ALL PASSED

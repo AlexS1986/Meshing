@@ -1,0 +1,84 @@
+MPI: 96 process(es)
+mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 36835 to 39353
+a = 0.25: crack profile 18.7 s, 227 s since start
+a = 0.5: crack profile 16.7 s, 347 s since start
+a = 0.75: crack profile 17.1 s, 468 s since start
+
+R over R of the intact bar. y: across the crack, x: along the crack plane, z: along the crack front.
+da/eps = (crack length implied by R_y - true crack length)/epsilon
+    a model                Ry/Ry0    Johnson         2D  3D/2D - 1   da/eps   Rx/Rx0 - 1   Rz/Rz0 - 1
+ 0.25 threshold_aniso     1.02647    1.02520    1.02647  +1.32e-06   +0.485   +5.790e-05   +1.303e-09
+ 0.25 threshold_iso       1.02903    1.02520    1.02903  -2.45e-06   +1.423   +1.713e-03   +1.601e-03
+  0.5 threshold_aniso     1.11361    1.11032    1.11361  +2.12e-06   +0.521   +5.965e-05   +2.686e-09
+  0.5 threshold_iso       1.12076    1.11032    1.12076  -4.62e-06   +1.618   +3.345e-03   +3.224e-03
+ 0.75 threshold_aniso     1.31397    1.30575    1.31396  +2.22e-06   +0.536   +6.025e-05   +4.069e-09
+ 0.75 threshold_iso       1.33242    1.30575    1.33243  -9.14e-06   +1.684   +4.963e-03   +4.853e-03
+
+times: 2D reference 2.6 s, mesh 14.8 s, crack profile 17.48 s each, conduction solve 18.71 s each (max 34.53 s, 21 solves), total 468 s
+
+check                                                              value     reference      error       tol  result
+no crack: areas of the six faces from the facet tags, max   9.992007e-15  0.000000e+00   9.99e-15   1.0e-12  PASS
+no crack: R_x against exact                                 1.000000e+00  1.000000e+00   2.77e-13   1.0e-09  PASS
+no crack: current into the bar, direction x, against dV/R   1.000000e+00  1.000000e+00   6.42e-14   1.0e-09  PASS
+no crack: current out of the bar, direction x, against dV/  1.000000e+00  1.000000e+00   9.93e-14   1.0e-09  PASS
+no crack: R_z against exact                                 6.250000e-02  6.250000e-02   2.21e-13   1.0e-09  PASS
+no crack: current into the bar, direction z, against dV/R   1.600000e+01  1.600000e+01   2.13e-13   1.0e-09  PASS
+no crack: current out of the bar, direction z, against dV/  1.600000e+01  1.600000e+01   1.97e-13   1.0e-09  PASS
+no crack: R_y against exact                                 1.600000e+01  1.600000e+01   8.88e-14   1.0e-09  PASS
+no crack: current into the bar, direction y, against dV/R   6.250000e-02  6.250000e-02   1.30e-12   1.0e-09  PASS
+no crack: current out of the bar, direction y, against dV/  6.250000e-02  6.250000e-02   3.64e-12   1.0e-09  PASS
+no crack: evaluate_at_points, 445 points, points not found  0.000000e+00  0.000000e+00   0.00e+00   0.0e+00  PASS
+no crack: evaluate_at_points, max error against exact pote  6.703527e-13  0.000000e+00   6.70e-13   1.0e-10  PASS
+no crack: evaluate_at_points, 6 points half a tolerance ou  6.000000e+00  6.000000e+00   0.00e+00   0.0e+00  PASS
+no crack: evaluate_at_points, the same 6 points, max error  2.101871e-13  0.000000e+00   2.10e-13   1.0e-10  PASS
+no crack: evaluate_at_points, the same 6 points without to  0.000000e+00  0.000000e+00   0.00e+00   0.0e+00  PASS
+no crack: evaluate_at_points, 6 points 0.1 outside the bar  1.000000e+00  1.000000e+00   0.00e+00   0.0e+00  PASS
+a = 0.25, threshold_aniso: R_y T against 2D                 4.105892e+00  4.105886e+00   1.32e-06   2.0e-04  PASS
+a = 0.25, threshold_aniso: R_x T against 2D                 2.500145e-01  2.500148e-01   1.13e-06   2.0e-04  PASS
+a = 0.25, threshold_aniso: potential drop against 2D        5.666446e-01  5.666318e-01   2.26e-05   1.0e-03  PASS
+a = 0.25, threshold_aniso: potential drop, spread over z,   2.181584e-04  0.000000e+00   2.18e-04   5.0e-03  PASS
+a = 0.25, threshold_aniso: current into the bar, direction  6.088766e-02  6.088811e-02   7.34e-06   1.0e-03  PASS
+a = 0.25, threshold_aniso: current out of the bar, directi  6.088856e-02  6.088811e-02   7.34e-06   1.0e-03  PASS
+a = 0.25, threshold_aniso: da/eps in (0, 2)                 4.845033e-01  1.000000e+00   5.15e-01   1.0e+00  PASS
+a = 0.25, threshold_aniso: R_x against sharp crack (no cha  1.000058e+00  1.000000e+00   5.79e-05   2.0e-03  PASS
+a = 0.25, threshold_aniso: R_z against sharp crack (no cha  6.250000e-02  6.250000e-02   1.30e-09   1.0e-06  PASS
+a = 0.25, threshold_iso: R_y T against 2D                   4.116125e+00  4.116135e+00   2.45e-06   2.0e-04  PASS
+a = 0.25, threshold_iso: R_x T against 2D                   2.504281e-01  2.504279e-01   8.90e-07   2.0e-04  PASS
+a = 0.25, threshold_iso: potential drop against 2D          5.977304e-01  5.977477e-01   2.90e-05   1.0e-03  PASS
+a = 0.25, threshold_iso: potential drop, spread over z, re  2.072023e-04  0.000000e+00   2.07e-04   5.0e-03  PASS
+a = 0.25, threshold_iso: current into the bar, direction y  6.073625e-02  6.073674e-02   8.04e-06   1.0e-03  PASS
+a = 0.25, threshold_iso: current out of the bar, direction  6.073723e-02  6.073674e-02   8.03e-06   1.0e-03  PASS
+a = 0.25, threshold_iso: da/eps in (0, 2)                   1.422568e+00  1.000000e+00   4.23e-01   1.0e+00  PASS
+a = 0.5, threshold_aniso: R_y T against 2D                  4.454434e+00  4.454425e+00   2.12e-06   2.0e-04  PASS
+a = 0.5, threshold_aniso: R_x T against 2D                  2.500149e-01  2.500152e-01   1.18e-06   2.0e-04  PASS
+a = 0.5, threshold_aniso: potential drop against 2D         1.164898e+00  1.164888e+00   8.31e-06   1.0e-03  PASS
+a = 0.5, threshold_aniso: potential drop, spread over z, r  7.255757e-05  0.000000e+00   7.26e-05   5.0e-03  PASS
+a = 0.5, threshold_aniso: current into the bar, direction   5.612248e-02  5.612385e-02   2.45e-05   1.0e-03  PASS
+a = 0.5, threshold_aniso: current out of the bar, directio  5.612523e-02  5.612385e-02   2.45e-05   1.0e-03  PASS
+a = 0.5, threshold_aniso: da/eps in (0, 2)                  5.211450e-01  1.000000e+00   4.79e-01   1.0e+00  PASS
+a = 0.5, threshold_aniso: R_x against sharp crack (no chan  1.000060e+00  1.000000e+00   5.96e-05   2.0e-03  PASS
+a = 0.5, threshold_aniso: R_z against sharp crack (no chan  6.250000e-02  6.250000e-02   2.69e-09   1.0e-06  PASS
+a = 0.5, threshold_iso: R_y T against 2D                    4.483024e+00  4.483044e+00   4.62e-06   2.0e-04  PASS
+a = 0.5, threshold_iso: R_x T against 2D                    2.508362e-01  2.508357e-01   1.78e-06   2.0e-04  PASS
+a = 0.5, threshold_iso: potential drop against 2D           1.214509e+00  1.214529e+00   1.62e-05   1.0e-03  PASS
+a = 0.5, threshold_iso: potential drop, spread over z, rel  6.810970e-05  0.000000e+00   6.81e-05   5.0e-03  PASS
+a = 0.5, threshold_iso: current into the bar, direction y,  5.576449e-02  5.576593e-02   2.58e-05   1.0e-03  PASS
+a = 0.5, threshold_iso: current out of the bar, direction   5.576737e-02  5.576593e-02   2.58e-05   1.0e-03  PASS
+a = 0.5, threshold_iso: da/eps in (0, 2)                    1.617594e+00  1.000000e+00   6.18e-01   1.0e+00  PASS
+a = 0.75, threshold_aniso: R_y T against 2D                 5.255861e+00  5.255849e+00   2.22e-06   2.0e-04  PASS
+a = 0.75, threshold_aniso: R_x T against 2D                 2.500151e-01  2.500154e-01   1.19e-06   2.0e-04  PASS
+a = 0.75, threshold_aniso: potential drop against 2D        2.111588e+00  2.111586e+00   9.25e-07   1.0e-03  PASS
+a = 0.75, threshold_aniso: potential drop, spread over z,   3.258012e-05  0.000000e+00   3.26e-05   5.0e-03  PASS
+a = 0.75, threshold_aniso: current into the bar, direction  4.756398e-02  4.756595e-02   4.14e-05   1.0e-03  PASS
+a = 0.75, threshold_aniso: current out of the bar, directi  4.756792e-02  4.756595e-02   4.14e-05   1.0e-03  PASS
+a = 0.75, threshold_aniso: da/eps in (0, 2)                 5.362249e-01  1.000000e+00   4.64e-01   1.0e+00  PASS
+a = 0.75, threshold_aniso: R_x against sharp crack (no cha  1.000060e+00  1.000000e+00   6.03e-05   2.0e-03  PASS
+a = 0.75, threshold_aniso: R_z against sharp crack (no cha  6.250000e-02  6.250000e-02   4.07e-09   1.0e-06  PASS
+a = 0.75, threshold_iso: R_y T against 2D                   5.329690e+00  5.329738e+00   9.14e-06   2.0e-04  PASS
+a = 0.75, threshold_iso: R_x T against 2D                   2.512409e-01  2.512402e-01   2.66e-06   2.0e-04  PASS
+a = 0.75, threshold_iso: potential drop against 2D          2.203984e+00  2.204026e+00   1.89e-05   1.0e-03  PASS
+a = 0.75, threshold_iso: potential drop, spread over z, re  2.994711e-05  0.000000e+00   2.99e-05   5.0e-03  PASS
+a = 0.75, threshold_iso: current into the bar, direction y  4.690503e-02  4.690705e-02   4.30e-05   1.0e-03  PASS
+a = 0.75, threshold_iso: current out of the bar, direction  4.690906e-02  4.690705e-02   4.30e-05   1.0e-03  PASS
+a = 0.75, threshold_iso: da/eps in (0, 2)                   1.684325e+00  1.000000e+00   6.84e-01   1.0e+00  PASS
+ALL PASSED

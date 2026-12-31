@@ -1,0 +1,89 @@
+
+=== 2026-12-31 13:25:51  0. Vorpruefung: Kopien, Paketpfade, Uebersetzungs-Cache, Startart von MPI
+Job 60097500 auf mpsd0224, Konto p0023647, Knoten mpsd0224, Tasks 96
+CPU: Intel(R) Xeon(R) Platinum 8470Q, OPENBLAS_CORETYPE=SkylakeX, Kerne der Batch-Shell: 0-11,13-24,26-37,39-50,52-63,65-76,78-89,91-102
+dolfinx 0.7.3
+multiphysics: /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/alex_overlay_multiphysics/alex/multiphysics.py
+solution    : /home/utils/alex/solution.py
+linearelastic: /home/utils/alex/linearelastic.py
+JIT-Cache (ueber srun): /tmp/fenics_jit_60097500_kL6pkA/fenics, Eintraege vorher 0, nachher 8, erstes Formular 1.59 s, Wiederholung 0.001 s
+JIT-Cache (aus der Batch-Shell): /tmp/fenics_jit_60097500_kL6pkA/fenics, Eintraege vorher 8, nachher 8, erstes Formular 0.10 s, Wiederholung 0.001 s
+Uebersetzungs-Cache des Jobs: /tmp/fenics_jit_60097500_kL6pkA
+Startprobe mit 4 Prozessen (Anzahl gleicher Zeilen, dann die Zeile; verbunden = '1 MPISIZE 4 ...'):
+  mpirun im Container : 1 MPISIZE 4 CPUs 96;
+  srun --mpi=pmi2     : 1 MPISIZE 4 CPUs 96;
+  srun (wie 016)      : 4 MPISIZE 1 CPUs 96;
+Gewaehlte Startart: mpirun
+Vorhandenen Ordner 078/results nach 078/results_before_60097500 verschoben.
+
+=== 2026-12-31 13:26:07  1. Fall 08, Netz der lokalen Laeufe, 32 und 96 Prozesse
+PASS  08_conduction_bar_3d_mpi, 32 Prozesse, 34 s
+1:MPI: 32 process(es)
+2:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 5414 to 5687
+17:times: 2D reference 3.7 s, mesh 0.6 s, crack profile 0.75 s each, conduction solve 0.60 s each (max 1.18 s, 21 solves), total 29 s
+84:ALL PASSED
+PASS  08_conduction_bar_3d_mpi, 96 Prozesse, 31 s
+1:MPI: 96 process(es)
+2:mesh: 177600 tetrahedra, 33825 nodes, h = 0.025, epsilon = 0.05, cells per process 1783 to 1895
+17:times: 2D reference 0.5 s, mesh 1.2 s, crack profile 0.71 s each, conduction solve 0.82 s each (max 1.81 s, 21 solves), total 24 s
+84:ALL PASSED
+
+reference: 32 process(es), 08_conduction_bar_3d_mpi_np32.json
+ processes       host         max dR/R       max |dphi|  t_total/s  t_solve/s  result
+        32     x86_64        0.000e+00        0.000e+00       28.9       0.60  PASS
+        96     x86_64        7.749e-14        3.228e-14       24.0       0.82  PASS
+ALL PASSED
+
+reference: 1 process(es), 08_conduction_bar_3d_mpi_np1.json
+ processes       host         max dR/R       max |dphi|  t_total/s  t_solve/s  result
+         1    aarch64        0.000e+00        0.000e+00       21.3       0.58  PASS
+         4    aarch64        1.441e-12        7.952e-14       15.9       0.40  PASS
+         8    aarch64        1.473e-12        7.852e-14       17.7       0.42  PASS
+        32     x86_64        1.423e-12        7.547e-14       28.9       0.60  PASS
+        96     x86_64        1.430e-12        6.606e-14       24.0       0.82  PASS
+ALL PASSED
+
+=== 2026-12-31 13:27:16  2. Faelle 01-07 seriell in einer Kopie, Vergleich mit den Ergebnissen vom 11.11.2026
+solution      : /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/alex_overlay_078suite/alex/solution.py
+postprocessing: /work/scratch/as12vapa/pygalmesh/data/scripts/019-Sensor-Fracture-From-leS/p1_verification/alex_overlay_078suite/alex/postprocessing.py
+PASS  01_conduction_bar
+PASS  02_potential_drop_static_crack
+PASS  03_crack_closure_contact
+PASS  04_thermal_residual_stress
+PASS  05_bar_fracture_residual_stress
+PASS  05_bar_fracture_residual_stress_split
+PASS  06_surfing_crack_resistance
+PASS  07_graded_bar_plasticity_resistivity
+Laufzeit der Faelle 01-07: 259 s
+Datei                                            Werte      max rel      max abs  checks  Ergebnis
+01_conduction_bar.json                              99     3.78e-08     1.02e-11      14  PASS
+02_potential_drop_static_crack.json               1893     1.11e-09     0.00e+00      55  PASS
+03_crack_closure_contact.json                      154     6.79e-09     0.00e+00       8  PASS
+04_thermal_residual_stress.json                     36     7.25e-09     3.28e-10       5  PASS
+05_bar_fracture_residual_stress.json                57     1.68e-10     1.55e-15       7  PASS
+05_bar_fracture_residual_stress_split.json          57     4.54e-11     1.55e-15       7  PASS
+06_surfing_crack_resistance.json                    57     5.61e-13     0.00e+00       5  PASS
+07_graded_bar_plasticity_resistivity.json          292     1.21e-08     0.00e+00      12  PASS
+Pruefungen insgesamt: 113
+ALL PASSED
+
+=== 2026-12-31 13:31:44  3. Fall 08, Netz in Produktionsgroesse (--eps 0.0125), 32 und 96 Prozesse
+PASS  08_conduction_bar_3d_mpi_eps00125, 32 Prozesse, 451 s
+1:MPI: 32 process(es)
+2:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 112500 to 117410
+17:times: 2D reference 2.5 s, mesh 2.6 s, crack profile 18.23 s each, conduction solve 18.26 s each (max 18.59 s, 21 solves), total 447 s
+84:ALL PASSED
+PASS  08_conduction_bar_3d_mpi_eps00125, 96 Prozesse, 478 s
+1:MPI: 96 process(es)
+2:mesh: 3686400 tetrahedra, 640297 nodes, h = 0.00625, epsilon = 0.0125, cells per process 36835 to 39353
+17:times: 2D reference 2.6 s, mesh 14.8 s, crack profile 17.48 s each, conduction solve 18.71 s each (max 34.53 s, 21 solves), total 468 s
+84:ALL PASSED
+
+reference: 32 process(es), 08_conduction_bar_3d_mpi_eps00125_np32.json
+ processes       host         max dR/R       max |dphi|  t_total/s  t_solve/s  result
+        32     x86_64        0.000e+00        0.000e+00      446.8      18.26  PASS
+        96     x86_64        2.272e-12        4.436e-13      468.0      18.71  PASS
+ALL PASSED
+Uebersetzungs-Cache am Ende: 605 Dateien, 20M
+
+=== 2026-12-31 13:47:16  Ende, Exit-Code 0

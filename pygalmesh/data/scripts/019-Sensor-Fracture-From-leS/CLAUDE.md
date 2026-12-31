@@ -21,7 +21,7 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 | Paket | Inhalt | Stand 31.12.2026 |
 |---|---|---|
 | P0 | Bestandsaufnahme | fertig, siehe Protokoll |
-| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job 60097500 am 31.12. 10:51 eingereicht (Freigabe von Alex am 31.12.), wartet. Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
+| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job 60097500 am 31.12. bestanden (Exit 0, 34,5 Kernstunden; R mit 32 und 96 Prozessen wie seriell, Fälle 01–07 wie am 11.11.; `p1_verification/cluster_results_60097500/`). **P1 fertig.** Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
 | P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | offen |
 | P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
 | P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |
@@ -93,6 +93,9 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 * **Abschaltung im Januar.** Der Cluster ist vom 18.01.2027, 15:00, bis etwa 20.01.2027 abends aus
   (Meldung des HRZ vom 14.12.2026). Jobs starten nur, wenn sie vorher sicher fertig sind: ein Lauf
   mit 7 Tagen Zeitlimit also spätestens am 11.01., 15 Uhr, sonst erst nach dem 20.01.
+* **Mehr Prozesse helfen dem direkten Löser nicht.** Fall 08 auf 640 297 Knoten: Leitungslösung mit
+  MUMPS 18,3 s bei 32 und 18,7 s bei 96 Prozessen (Job 60097500). Für `medium` (628 521 Knoten)
+  heißt das grob 1 min je Zeitschritt für drei Stromrichtungen; iterative Löser sind ungeprüft.
 * **Kein Neustart im 016-Skript.** Vor dem Produktionslauf Vorschlag an Alex: Checkpoint oder so
   auslegen, dass ein Job reicht. Zur Schrittzeit auf `medium` gibt es noch keine Messung.
 * Grenzen nennen: Spiegelebene bei x ≈ 23,7 mm ist künstlich; ε ≈ 1,03 mm ist größer als die Stegdicke.

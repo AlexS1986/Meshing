@@ -1,0 +1,6 @@
+
+reference: 32 process(es), 08_conduction_bar_3d_mpi_eps00125_np32.json
+ processes       host         max dR/R       max |dphi|  t_total/s  t_solve/s  result
+        32     x86_64        0.000e+00        0.000e+00      446.8      18.26  PASS
+        96     x86_64        2.272e-12        4.436e-13      468.0      18.71  PASS
+ALL PASSED

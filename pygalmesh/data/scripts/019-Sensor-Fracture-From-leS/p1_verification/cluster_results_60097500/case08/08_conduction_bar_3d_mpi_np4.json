@@ -1,0 +1,931 @@
+{
+  "parameters": {
+    "W": 1.0,
+    "L": 2.0,
+    "T": 0.25,
+    "a": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "eps": 0.05,
+    "h_ratio": 2.0,
+    "h_max": 0.1,
+    "s_lo": 0.3,
+    "s_hi": 0.5,
+    "y0": 0.1,
+    "eta_e": 1e-08,
+    "solver": "mumps",
+    "quadrature_degree": null,
+    "tag": "",
+    "write_fields": false,
+    "compare": false,
+    "tol_partition": 1e-08
+  },
+  "mpi_size": 4,
+  "environment": {
+    "host": "50208adedc31",
+    "machine": "aarch64",
+    "dolfinx": "0.7.3",
+    "petsc": "3.20.0",
+    "OPENBLAS_CORETYPE": ""
+  },
+  "mesh": {
+    "cells": 177600,
+    "nodes": 33825,
+    "h": 0.025,
+    "nx": 40,
+    "ny": 74,
+    "nz": 10,
+    "cells_per_process_min": 43949,
+    "cells_per_process_max": 44877,
+    "minimum_threshold": 0.22119921692859512
+  },
+  "uncracked": {
+    "areas": {
+      "1": 1.0000000000000095,
+      "2": 1.000000000000008,
+      "3": 0.24999999999999817,
+      "4": 0.24999999999999786,
+      "5": 4.000000000000016,
+      "6": 4.000000000000022
+    },
+    "R_x": 1.0000000000002447,
+    "I_in_x": 1.0000000000000144,
+    "I_out_x": 0.9999999999999949,
+    "R_z": 0.06250000000001515,
+    "I_in_z": 16.000000000000085,
+    "I_out_z": 16.000000000000057,
+    "R_y": 15.99999999999877,
+    "I_in_y": 0.062499999999992055,
+    "I_out_y": 0.06250000000002157,
+    "points": {
+      "number": 445,
+      "tolerance": 2.5e-08,
+      "nan": 0,
+      "nan_without_tolerance": 0,
+      "max_abs_error": 3.708144902248023e-14,
+      "near_points": 6,
+      "near_found": 6,
+      "near_found_without_tolerance": 0,
+      "near_max_abs_error": 2.271860539183045e-14,
+      "outside_gives_nan": true
+    }
+  },
+  "cracked": [
+    {
+      "a": 0.25,
+      "model": "threshold_aniso",
+      "R_x": 1.0007922957636817,
+      "I_in_x": 0.9992095560507351,
+      "I_out_x": 0.9992071284668714,
+      "R_z": 0.06250000111869354,
+      "I_in_z": 15.99999994664489,
+      "I_out_z": 15.999999765672786,
+      "R_y": 16.47822261621706,
+      "I_in_y": 0.06068415932157404,
+      "I_out_y": 0.0606881533472545,
+      "R_x_sharp": 1.0,
+      "R_z_sharp": 0.0625,
+      "R_y_johnson": 16.4032277924751,
+      "R_x_2d_over_T": 1.0008010072831466,
+      "R_y_2d_over_T": 16.478023926353238,
+      "R_x_over_intact": 1.0007922957636817,
+      "R_y_over_intact": 1.0298889135135663,
+      "R_z_over_intact": 1.0000000178990966,
+      "a_electrical": 0.2715865462869202,
+      "da_over_eps": 0.4317309257384039,
+      "probe_potentials": [
+        -0.07351274969212619,
+        0.07319577518373666,
+        -0.07335571318760595,
+        0.07318345947507422,
+        -0.07332822913019744,
+        0.07319022248909958,
+        -0.07315659550781936,
+        0.07319165028247414
+      ],
+      "PD_per_current": 0.6036327174077945,
+      "PD_spread_over_z": 0.0014841897439946683,
+      "PD_2d": 0.6034794656969626,
+      "PD_johnson": 0.5528918361888717
+    },
+    {
+      "a": 0.25,
+      "model": "threshold_iso",
+      "R_x": 1.0074387669689915,
+      "I_in_x": 0.9926164924888539,
+      "I_out_x": 0.9925941297610114,
+      "R_z": 0.06288872951006012,
+      "I_in_z": 15.90103595692954,
+      "I_out_z": 15.9010141421033,
+      "R_y": 16.598779738285504,
+      "I_in_y": 0.060242908957476735,
+      "I_out_y": 0.06024786891643505,
+      "R_x_sharp": 1.0,
+      "R_z_sharp": 0.0625,
+      "R_y_johnson": 16.4032277924751,
+      "R_x_2d_over_T": 1.0074367113308538,
+      "R_y_2d_over_T": 16.598934879680797,
+      "R_x_over_intact": 1.0074387669689915,
+      "R_y_over_intact": 1.037423733642844,
+      "R_z_over_intact": 1.006219672160962,
+      "a_electrical": 0.3026929257099748,
+      "da_over_eps": 1.053858514199496,
+      "probe_potentials": [
+        -0.0845403707014855,
+        0.08453579988485863,
+        -0.08442689426319704,
+        0.08448576184946167,
+        -0.0844086891755938,
+        0.08448883404242921,
+        -0.08427838547526713,
+        0.08443867035808883
+      ],
+      "PD_per_current": 0.7008870076553824,
+      "PD_spread_over_z": 0.0014902166714049203,
+      "PD_2d": 0.7009361431370633,
+      "PD_johnson": 0.5528918361888717
+    },
+    {
+      "a": 0.5,
+      "model": "threshold_aniso",
+      "R_x": 1.000882812004858,
+      "I_in_x": 0.9991226758021965,
+      "I_out_x": 0.9991232472877973,
+      "R_z": 0.0625000026038848,
+      "I_in_z": 15.999999628891754,
+      "I_out_z": 15.999999448263043,
+      "R_y": 17.950846731203985,
+      "I_in_y": 0.055701920816016035,
+      "I_out_y": 0.05571343483200018,
+      "R_x_sharp": 1.0,
+      "R_z_sharp": 0.0625,
+      "R_y_johnson": 17.765084801221214,
+      "R_x_2d_over_T": 1.0008924880995504,
+      "R_y_2d_over_T": 17.950476248965494,
+      "R_x_over_intact": 1.000882812004858,
+      "R_y_over_intact": 1.121927920700249,
+      "R_z_over_intact": 1.0000000416621568,
+      "a_electrical": 0.5224120374598262,
+      "da_over_eps": 0.44824074919652457,
+      "probe_potentials": [
+        -0.13571537758223978,
+        0.13552217850145415,
+        -0.13561943465835175,
+        0.13551834253779915,
+        -0.13559928971100343,
+        0.13552358255515892,
+        -0.13548794213491241,
+        0.1355268578772481
+      ],
+      "PD_per_current": 1.216745421298253,
+      "PD_spread_over_z": 0.0009996650246355543,
+      "PD_2d": 1.2166244031405233,
+      "PD_johnson": 1.1441901720097258
+    },
+    {
+      "a": 0.5,
+      "model": "threshold_iso",
+      "R_x": 1.014157000211255,
+      "I_in_x": 0.9860416193323064,
+      "I_out_x": 0.9860218137691974,
+      "R_z": 0.06330013163489286,
+      "I_in_z": 15.797601129193861,
+      "I_out_z": 15.79758025065461,
+      "R_y": 18.30311382165396,
+      "I_in_y": 0.05462890825582691,
+      "I_out_y": 0.05464210581390733,
+      "R_x_sharp": 1.0,
+      "R_z_sharp": 0.0625,
+      "R_y_johnson": 17.765084801221214,
+      "R_x_2d_over_T": 1.0141555603616919,
+      "R_y_2d_over_T": 18.303441046505643,
+      "R_x_over_intact": 1.014157000211255,
+      "R_y_over_intact": 1.1439446138533724,
+      "R_z_over_intact": 1.0128021061582857,
+      "a_electrical": 0.5609964793835907,
+      "da_over_eps": 1.219929587671813,
+      "probe_potentials": [
+        -0.15084263901569014,
+        0.15085215707032698,
+        -0.1507817176798928,
+        0.15082031134738072,
+        -0.15077087912498532,
+        0.1508188719362274,
+        -0.1506998945796295,
+        0.15078426288309071
+      ],
+      "PD_per_current": 1.3800213030546433,
+      "PD_spread_over_z": 0.0009638356743599807,
+      "PD_2d": 1.3801017716613306,
+      "PD_johnson": 1.1441901720097258
+    },
+    {
+      "a": 0.75,
+      "model": "threshold_aniso",
+      "R_x": 1.0009298310697754,
+      "I_in_x": 0.9990852480199727,
+      "I_out_x": 0.9990757191792025,
+      "R_z": 0.06250000409389928,
+      "I_in_z": 15.999999378507571,
+      "I_out_z": 15.999999195523625,
+      "R_y": 21.35845035407307,
+      "I_in_y": 0.046811880431596016,
+      "I_out_y": 0.04682787093777664,
+      "R_x_sharp": 1.0,
+      "R_z_sharp": 0.0625,
+      "R_y_johnson": 20.89202661118854,
+      "R_x_2d_over_T": 1.0009397981588088,
+      "R_y_2d_over_T": 21.35757861258496,
+      "R_x_over_intact": 1.0009298310697754,
+      "R_y_over_intact": 1.334903147129567,
+      "R_z_over_intact": 1.0000000655023884,
+      "a_electrical": 0.7729112256167967,
+      "da_over_eps": 0.4582245123359341,
+      "probe_potentials": [
+        -0.20705327125676032,
+        0.20689942732568106,
+        -0.20698689968419928,
+        0.20690135566949328,
+        -0.20697133704757106,
+        0.2069068005484262,
+        -0.20688971444014398,
+        0.20691285066179277
+      ],
+      "PD_per_current": 2.209961069581971,
+      "PD_spread_over_z": 0.0008016546224607346,
+      "PD_2d": 2.2097507568683454,
+      "PD_johnson": 2.0730580244585353
+    },
+    {
+      "a": 0.75,
+      "model": "threshold_iso",
+      "R_x": 1.020659398909007,
+      "I_in_x": 0.9797613509364702,
+      "I_out_x": 0.9797393812932669,
+      "R_z": 0.06371741497429327,
+      "I_in_z": 15.694054446753476,
+      "I_out_z": 15.6940331224457,
+      "R_y": 22.31825445488377,
+      "I_in_y": 0.044797669783297495,
+      "I_out_y": 0.044815066085929875,
+      "R_x_sharp": 1.0,
+      "R_z_sharp": 0.0625,
+      "R_y_johnson": 20.89202661118854,
+      "R_x_2d_over_T": 1.0206582939269435,
+      "R_y_2d_over_T": 22.31899301037243,
+      "R_x_over_intact": 1.020659398909007,
+      "R_y_over_intact": 1.3948909034302357,
+      "R_z_over_intact": 1.0194786395886923,
+      "a_electrical": 0.8132117759937406,
+      "da_over_eps": 1.2642355198748123,
+      "probe_potentials": [
+        -0.2260836984924383,
+        0.22608228215141285,
+        -0.2260445645122001,
+        0.2260611218683841,
+        -0.22603759254791178,
+        0.22605981924301138,
+        -0.22599202139912916,
+        0.22603654742111318
+      ],
+      "PD_per_current": 2.522517428471536,
+      "PD_spread_over_z": 0.0007666980111027399,
+      "PD_2d": 2.5226916986513874,
+      "PD_johnson": 2.0730580244585353
+    }
+  ],
+  "reference_2d": [
+    {
+      "a": 0.25,
+      "model": "threshold_aniso",
+      "R_x": 0.25020025182078665,
+      "R_y": 4.1195059815883095,
+      "PD_per_current": 0.6034794656969626
+    },
+    {
+      "a": 0.25,
+      "model": "threshold_iso",
+      "R_x": 0.25185917783271344,
+      "R_y": 4.149733719920199,
+      "PD_per_current": 0.7009361431370633
+    },
+    {
+      "a": 0.5,
+      "model": "threshold_aniso",
+      "R_x": 0.2502231220248876,
+      "R_y": 4.487619062241373,
+      "PD_per_current": 1.2166244031405233
+    },
+    {
+      "a": 0.5,
+      "model": "threshold_iso",
+      "R_x": 0.25353889009042296,
+      "R_y": 4.575860261626411,
+      "PD_per_current": 1.3801017716613306
+    },
+    {
+      "a": 0.75,
+      "model": "threshold_aniso",
+      "R_x": 0.2502349495397022,
+      "R_y": 5.33939465314624,
+      "PD_per_current": 2.2097507568683454
+    },
+    {
+      "a": 0.75,
+      "model": "threshold_iso",
+      "R_x": 0.2551645734817359,
+      "R_y": 5.579748252593108,
+      "PD_per_current": 2.5226916986513874
+    }
+  ],
+  "timing": {
+    "reference_2d": 1.1875808238983154,
+    "mesh": 0.28014445304870605,
+    "crack_profile_mean": 0.4387229283650716,
+    "conduction_solve_mean": 0.4035164401644752,
+    "conduction_solve_max": 0.7183575630187988,
+    "conduction_solves": 21,
+    "total": 15.903805017471313
+  },
+  "checks": [
+    {
+      "check": "no crack: areas of the six faces from the facet tags, max rel. error",
+      "value": 9.547918011776346e-15,
+      "reference": 0.0,
+      "error": 9.547918011776346e-15,
+      "tolerance": 1e-12,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "no crack: R_x against exact",
+      "value": 1.0000000000002447,
+      "reference": 1.0,
+      "error": 2.446931546273845e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: current into the bar, direction x, against dV/R",
+      "value": 1.0000000000000144,
+      "reference": 0.9999999999997553,
+      "error": 2.5912605394757495e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: current out of the bar, direction x, against dV/R",
+      "value": 0.9999999999999949,
+      "reference": 0.9999999999997553,
+      "error": 2.395861287141674e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: R_z against exact",
+      "value": 0.06250000000001515,
+      "reference": 0.0625,
+      "error": 2.424727085781342e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: current into the bar, direction z, against dV/R",
+      "value": 16.000000000000085,
+      "reference": 15.99999999999612,
+      "error": 2.47801779096395e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: current out of the bar, direction z, against dV/R",
+      "value": 16.000000000000057,
+      "reference": 15.99999999999612,
+      "error": 2.4602542225699437e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: R_y against exact",
+      "value": 15.99999999999877,
+      "reference": 16.0,
+      "error": 7.682743330406083e-14,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: current into the bar, direction y, against dV/R",
+      "value": 0.062499999999992055,
+      "reference": 0.0625000000000048,
+      "error": 2.0394796962362558e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: current out of the bar, direction y, against dV/R",
+      "value": 0.06250000000002157,
+      "reference": 0.0625000000000048,
+      "error": 2.682298827494172e-13,
+      "tolerance": 1e-09,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "no crack: evaluate_at_points, 445 points, points not found",
+      "value": 0.0,
+      "reference": 0.0,
+      "error": 0.0,
+      "tolerance": 0.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "no crack: evaluate_at_points, max error against exact potential",
+      "value": 3.708144902248023e-14,
+      "reference": 0.0,
+      "error": 3.708144902248023e-14,
+      "tolerance": 1e-10,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "no crack: evaluate_at_points, 6 points half a tolerance outside, found",
+      "value": 6.0,
+      "reference": 6.0,
+      "error": 0.0,
+      "tolerance": 0.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "no crack: evaluate_at_points, the same 6 points, max error",
+      "value": 2.271860539183045e-14,
+      "reference": 0.0,
+      "error": 2.271860539183045e-14,
+      "tolerance": 1e-10,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "no crack: evaluate_at_points, the same 6 points without tolerance, found",
+      "value": 0.0,
+      "reference": 0.0,
+      "error": 0.0,
+      "tolerance": 0.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "no crack: evaluate_at_points, 6 points 0.1 outside the bar give nan (1 = yes)",
+      "value": 1.0,
+      "reference": 1.0,
+      "error": 0.0,
+      "tolerance": 0.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: R_y T against 2D",
+      "value": 4.119555654054265,
+      "reference": 4.1195059815883095,
+      "error": 1.205786960318987e-05,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: R_x T against 2D",
+      "value": 0.2501980739409204,
+      "reference": 0.25020025182078665,
+      "error": 8.704547059319104e-06,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: potential drop against 2D",
+      "value": 0.6036327174077945,
+      "reference": 0.6034794656969626,
+      "error": 0.00025394685244975446,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: potential drop, spread over z, relative",
+      "value": 0.0024587629218778715,
+      "reference": 0.0,
+      "error": 0.0024587629218778715,
+      "tolerance": 0.005,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: current into the bar, direction y, against dV/R",
+      "value": 0.06068415932157404,
+      "reference": 0.06068615671060597,
+      "error": 3.291342111930497e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: current out of the bar, direction y, against dV/R",
+      "value": 0.0606881533472545,
+      "reference": 0.06068615671060597,
+      "error": 3.290102317816945e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: da/eps in (0, 2)",
+      "value": 0.4317309257384039,
+      "reference": 1.0,
+      "error": 0.5682690742615961,
+      "tolerance": 1.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: R_x against sharp crack (no change)",
+      "value": 1.0007922957636817,
+      "reference": 1.0,
+      "error": 0.0007922957636816719,
+      "tolerance": 0.002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_aniso: R_z against sharp crack (no change)",
+      "value": 0.06250000111869354,
+      "reference": 0.0625,
+      "error": 1.789909664928757e-08,
+      "tolerance": 1e-06,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_iso: R_y T against 2D",
+      "value": 4.149694934571376,
+      "reference": 4.149733719920199,
+      "error": 9.346466891864827e-06,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_iso: R_x T against 2D",
+      "value": 0.25185969174224787,
+      "reference": 0.25185917783271344,
+      "error": 2.040463797467325e-06,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_iso: potential drop against 2D",
+      "value": 0.7008870076553824,
+      "reference": 0.7009361431370633,
+      "error": 7.009979748089937e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_iso: potential drop, spread over z, relative",
+      "value": 0.0021261867535396542,
+      "reference": 0.0,
+      "error": 0.0021261867535396542,
+      "tolerance": 0.005,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_iso: current into the bar, direction y, against dV/R",
+      "value": 0.060242908957476735,
+      "reference": 0.06024539247866967,
+      "error": 4.122342125686892e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_iso: current out of the bar, direction y, against dV/R",
+      "value": 0.06024786891643505,
+      "reference": 0.06024539247866967,
+      "error": 4.1105845003127136e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.25, threshold_iso: da/eps in (0, 2)",
+      "value": 1.053858514199496,
+      "reference": 1.0,
+      "error": 0.053858514199496055,
+      "tolerance": 1.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: R_y T against 2D",
+      "value": 4.487711682800996,
+      "reference": 4.487619062241373,
+      "error": 2.063913142763955e-05,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: R_x T against 2D",
+      "value": 0.2502207030012145,
+      "reference": 0.2502231220248876,
+      "error": 9.667466593491573e-06,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: potential drop against 2D",
+      "value": 1.216745421298253,
+      "reference": 1.2166244031405233,
+      "error": 9.947043427469537e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: potential drop, spread over z, relative",
+      "value": 0.0008215893046623702,
+      "reference": 0.0,
+      "error": 0.0008215893046623702,
+      "tolerance": 0.005,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: current into the bar, direction y, against dV/R",
+      "value": 0.055701920816016035,
+      "reference": 0.05570767858330039,
+      "error": 0.00010335679803541827,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: current out of the bar, direction y, against dV/R",
+      "value": 0.05571343483200018,
+      "reference": 0.05570767858330039,
+      "error": 0.00010332953815666776,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: da/eps in (0, 2)",
+      "value": 0.44824074919652457,
+      "reference": 1.0,
+      "error": 0.5517592508034754,
+      "tolerance": 1.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: R_x against sharp crack (no change)",
+      "value": 1.000882812004858,
+      "reference": 1.0,
+      "error": 0.000882812004858069,
+      "tolerance": 0.002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_aniso: R_z against sharp crack (no change)",
+      "value": 0.0625000026038848,
+      "reference": 0.0625,
+      "error": 4.166215683554242e-08,
+      "tolerance": 1e-06,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_iso: R_y T against 2D",
+      "value": 4.57577845541349,
+      "reference": 4.575860261626411,
+      "error": 1.7877777782490813e-05,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_iso: R_x T against 2D",
+      "value": 0.25353925005281375,
+      "reference": 0.25353889009042296,
+      "error": 1.419752175514888e-06,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_iso: potential drop against 2D",
+      "value": 1.3800213030546433,
+      "reference": 1.3801017716613306,
+      "error": 5.830628460859498e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_iso: potential drop, spread over z, relative",
+      "value": 0.0006984208665667364,
+      "reference": 0.0,
+      "error": 0.0006984208665667364,
+      "tolerance": 0.005,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_iso: current into the bar, direction y, against dV/R",
+      "value": 0.05462890825582691,
+      "reference": 0.054635512281900625,
+      "error": 0.0001208742409083389,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_iso: current out of the bar, direction y, against dV/R",
+      "value": 0.05464210581390733,
+      "reference": 0.054635512281900625,
+      "error": 0.00012068216680538081,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.5, threshold_iso: da/eps in (0, 2)",
+      "value": 1.219929587671813,
+      "reference": 1.0,
+      "error": 0.21992958767181303,
+      "tolerance": 1.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: R_y T against 2D",
+      "value": 5.339612588518268,
+      "reference": 5.33939465314624,
+      "error": 4.081649441281662e-05,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: R_x T against 2D",
+      "value": 0.25023245776744385,
+      "reference": 0.2502349495397022,
+      "error": 9.957730776397325e-06,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: potential drop against 2D",
+      "value": 2.209961069581971,
+      "reference": 2.2097507568683454,
+      "error": 9.517485760419384e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: potential drop, spread over z, relative",
+      "value": 0.00036274603815187245,
+      "reference": 0.0,
+      "error": 0.00036274603815187245,
+      "tolerance": 0.005,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: current into the bar, direction y, against dV/R",
+      "value": 0.046811880431596016,
+      "reference": 0.046819876134379726,
+      "error": 0.00017077582095179227,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: current out of the bar, direction y, against dV/R",
+      "value": 0.04682787093777664,
+      "reference": 0.046819876134379726,
+      "error": 0.00017075661144359908,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: da/eps in (0, 2)",
+      "value": 0.4582245123359341,
+      "reference": 1.0,
+      "error": 0.5417754876640659,
+      "tolerance": 1.0,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: R_x against sharp crack (no change)",
+      "value": 1.0009298310697754,
+      "reference": 1.0,
+      "error": 0.0009298310697753998,
+      "tolerance": 0.002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_aniso: R_z against sharp crack (no change)",
+      "value": 0.06250000409389928,
+      "reference": 0.0625,
+      "error": 6.550238840219436e-08,
+      "tolerance": 1e-06,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_iso: R_y T against 2D",
+      "value": 5.579563613720943,
+      "reference": 5.579748252593108,
+      "error": 3.309089654342422e-05,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_iso: R_x T against 2D",
+      "value": 0.25516484972725173,
+      "reference": 0.2551645734817359,
+      "error": 1.0826170423337428e-06,
+      "tolerance": 0.0002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_iso: potential drop against 2D",
+      "value": 2.522517428471536,
+      "reference": 2.5226916986513874,
+      "error": 6.908104543430356e-05,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_iso: potential drop, spread over z, relative",
+      "value": 0.00030394161104658996,
+      "reference": 0.0,
+      "error": 0.00030394161104658996,
+      "tolerance": 0.005,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_iso: current into the bar, direction y, against dV/R",
+      "value": 0.044797669783297495,
+      "reference": 0.04480637148489791,
+      "error": 0.0001942067905085648,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_iso: current out of the bar, direction y, against dV/R",
+      "value": 0.044815066085929875,
+      "reference": 0.04480637148489791,
+      "error": 0.0001940483182150641,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "a = 0.75, threshold_iso: da/eps in (0, 2)",
+      "value": 1.2642355198748123,
+      "reference": 1.0,
+      "error": 0.2642355198748123,
+      "tolerance": 1.0,
+      "kind": "abs",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

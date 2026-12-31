@@ -1,0 +1,105 @@
+{
+  "parameters": {
+    "gc": 1.0,
+    "beta": 0.2,
+    "mu": 1.0,
+    "lam": 0.0,
+    "eta": 1e-05,
+    "eps": 0.1,
+    "mob": 1000.0,
+    "tend": 1.25,
+    "e0": -0.2,
+    "eta_e": 1e-06,
+    "split": "volumetric",
+    "dt_min": 1e-09,
+    "tag": "_split"
+  },
+  "run_1": {
+    "sigma_peak": 1.7226602806267803,
+    "strain_at_peak": 0.9665534000000008,
+    "strain_at_collapse": 1.0703015689453121,
+    "R_initial": 2.0000000000000058,
+    "R_at_peak": 2.0000000000000058,
+    "R_final": 121175.889765973,
+    "strain_R_doubled": 1.0702838687499991,
+    "s_min_at_peak": 0.8191447636087481,
+    "steps": 307
+  },
+  "run_2": {
+    "sigma_peak": 1.7226602806267814,
+    "strain_at_peak": 0.7665534000000006,
+    "strain_at_collapse": 0.8703015689453132,
+    "R_initial": 2.0000000000000058,
+    "R_at_peak": 2.0000000000000058,
+    "R_final": 121110.15139236221,
+    "strain_R_doubled": 0.8702838687500007,
+    "s_min_at_peak": 0.8191447636087481,
+    "steps": 307
+  },
+  "checks": [
+    {
+      "check": "run 1: peak stress against 077 [Eq J_c] (1.7227)",
+      "value": 1.7226602806267803,
+      "reference": 1.7227,
+      "error": 2.3056465559621515e-05,
+      "tolerance": 0.002,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "run 1: strain at the peak against 077 (0.9666)",
+      "value": 0.9665534000000008,
+      "reference": 0.9666,
+      "error": 4.821022139378294e-05,
+      "tolerance": 0.01,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "run 2: peak stress unchanged by the eigenstrain",
+      "value": 1.7226602806267814,
+      "reference": 1.7226602806267803,
+      "error": 6.444816990969386e-16,
+      "tolerance": 0.001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "run 2: peak shifted by e0",
+      "value": -0.20000000000000018,
+      "reference": -0.2,
+      "error": 1.6653345369377348e-16,
+      "tolerance": 0.01,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "run 2: collapse shifted by e0",
+      "value": -0.19999999999999896,
+      "reference": -0.2,
+      "error": 1.0547118733938987e-15,
+      "tolerance": 0.01,
+      "kind": "abs",
+      "passed": true
+    },
+    {
+      "check": "run 1: resistance of the intact bar R_0 = 2",
+      "value": 2.0000000000000058,
+      "reference": 2.0,
+      "error": 2.886579864025407e-15,
+      "tolerance": 1e-08,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "run 1: resistance rises by > 100 when the bar breaks",
+      "value": 1.0,
+      "reference": 1.0,
+      "error": 0.0,
+      "tolerance": 0.0,
+      "kind": "abs",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

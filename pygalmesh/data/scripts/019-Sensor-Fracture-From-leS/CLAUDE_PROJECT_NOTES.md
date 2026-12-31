@@ -4,7 +4,7 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 
 ---
 
-## Session 2026-12-31 (Freigabe des zweiten Prüfjobs, Login am Cluster abgewiesen)
+## Session 2026-12-31 (zweiter Prüfjob 60097500: P1 auf dem Cluster bestanden)
 
 ### Kurzfassung
 
@@ -12,7 +12,12 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
   144 Kernstunden, Konto `p0023647`).
 * Von 09:05 bis 10:30 wies der Cluster den Login ab; seit 10:50 geht er wieder. Grund unbekannt, das
   Nutzerkonto ist nicht abgelaufen (`account_expire`: 15.04.2027).
-* **Eingereicht um 10:51:43: Job 60097500** (`p1-078-verif`, Konto `p0023647`). Er wartet.
+* **Job 60097500** (`p1-078-verif`, Konto `p0023647`): eingereicht 10:51:43, gelaufen 13:25–13:47,
+  COMPLETED, Exit 0, 34,5 Kernstunden.
+* **P1 ist damit auch auf dem Cluster bestanden:** R hängt nicht von der Prozesszahl ab (1, 4, 8 auf
+  dem Mac; 32, 96 auf dem Cluster; zwei Netze), `evaluate_at_points` arbeitet parallel, die Fälle
+  01–07 laufen im Cluster-Container wie am 11.11.2026.
+* Neu für P5: 96 Prozesse sind auf dem großen Netz nicht schneller als 32 (direkter Löser).
 * Aus den Meldungen des HRZ: Der Cluster ist vom 18.01.2027, 15:00, bis voraussichtlich 20.01.2027
   abends abgeschaltet. Das betrifft die Planung von P5.
 
@@ -68,15 +73,78 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 * Überwachung: `monitor_MAC.sh 60097500 600 120` läuft auf dem Mac im Hintergrund
   (`monitor_logs/monitor_60097500.txt`).
 
-### Nach dem Start von 60097500 zu prüfen
+### Job 60097500 fertig (31.12., 13:47): P1 auf dem Cluster bestanden
 
-1. Schritt 0 in `p1-078-verif.out.60097500`: Prüfsummen, Cache des Jobs benutzt (über `srun` und aus
-   der Batch-Shell), gewählte Startart `mpirun`, Startprobe meldet 96 Prozesse; `.err` leer bis auf
-   die Apptainer-Warnung.
-2. Nach dem Ende: `sacct` (Zustand, Laufzeit, Kernstunden), Textausgaben nach
-   `p1_verification/cluster_results_60097500/`, Auswertung: R mit 32 und 96 Prozessen gegen den Mac
-   (1, 4, 8), Fälle 01–07 gegen den 11.11.2026, großes Netz, Zeiten.
-3. Exit ≠ 0: Log sichern, nichts neu einreichen, Alex fragen.
+Alle Zahlen aus `p1_verification/cluster_results_60097500/` (Jobausgabe, JSON-Dateien, die beiden auf
+dem Mac erzeugten Vergleichsdateien) und aus `sacct`.
+
+* `sacct`: COMPLETED, Exit 0:0, Start 13:25:43 (der Scheduler hatte 01.01., 04:03 geschätzt), Ende
+  13:47:16, 00:21:33, 96 Kerne auf `mpsd0224`, Konto `p0023647`, CPUTimeRAW 124 128 s = 34,5
+  Kernstunden. `MaxRSS` des Batch-Schritts 47 705 656 K (alle Prozesse zusammen, so lese ich die
+  Angabe). `.err`: 0 Bytes.
+* **Vorprüfung (Schritt 0).** CPU Xeon Platinum 8470Q, `OPENBLAS_CORETYPE=SkylakeX`.
+  `multiphysics.py` kommt aus dem Studienordner, `solution.py` aus `/home/utils/alex`. Der Container
+  benutzt den Cache des Jobs, über `srun` und aus der Batch-Shell:
+  `/tmp/fenics_jit_60097500_kL6pkA/fenics`, Einträge 0 → 8, erstes Formular 1,59 s, Wiederholung
+  0,001 s. Startprobe mit 4 Prozessen: `mpirun` im Container „1 MPISIZE 4", `srun --mpi=pmi2`
+  „1 MPISIZE 4", `srun` wie im 016-Skript „4 MPISIZE 1" (vier Einzelläufe). Gewählt: `mpirun`.
+* **Fall 08, Netz 177 600 Tetraeder.** 32 Prozesse: 64 von 64 Prüfungen, 34 s. 96 Prozesse: 64 von 64,
+  31 s. R_x, R_y, R_z (ohne Riss und alle Risslängen, 21 Werte): größte relative Abweichung gegen
+  den seriellen Lauf auf dem Mac 1,42e-12 (32) und 1,43e-12 (96), 96 gegen 32: 7,7e-14. Über alle
+  503 Zahlen der Datei: größte relative Abweichung 5,1e-8, und zwar bei einem Fehlerwert einer
+  Prüfung, nicht bei einem Ergebnis.
+* **Fälle 01–07 im Cluster-Container.** Alle acht Skripte bestanden, 259 s, 113 Prüfungen. Gegen die
+  Ergebnisse vom 11.11.2026: 2645 Werte, größte relative Abweichung 3,78e-8 (Fall 01). Am 29.12.
+  waren die Fälle 05–07 am Zeitlimit gescheitert; mit dem leeren Cache laufen sie durch.
+* **Fall 08, Netz 3 686 400 Tetraeder, 640 297 Knoten (`--eps 0.0125`).** 32 Prozesse: 64 von 64,
+  447 s. 96 Prozesse: 64 von 64, 468 s. R (21 Werte): 96 gegen 32: 2,3e-12; gegen den seriellen
+  Lauf auf dem Cluster (aus 60025498): 5,6e-11 (32) und 5,4e-11 (96). R_y ohne Riss:
+  15,999999999993847 (32), 15,999999999998579 (96), 15,999999999803805 (1). Bei a = 0,25:
+  R_y/R_y0 = 1,02647295568859 (32 und 96 unterscheiden sich um 6e-15); R_y 16,42357 gegen Johnson
+  16,40323 und 2D 16,42355.
+* **Zeiten auf dem großen Netz** (je Lauf 21 Leitungslösungen mit MUMPS):
+
+  | Prozesse | gesamt | Leitungslösung im Mittel | größte | Rissprofil im Mittel |
+  |---|---|---|---|---|
+  | 1 (aus 60025498) | 2762 s | 116,4 s | 1164,8 s | 64,7 s |
+  | 32 | 447 s | 18,26 s | 18,59 s | 18,23 s |
+  | 96 | 468 s | 18,71 s | 34,53 s | 17,48 s |
+
+  96 Prozesse bringen gegenüber 32 nichts; 32 gegenüber 1 den Faktor 6,4 bei der Leitungslösung.
+  Die Lösung mit 1165 s aus dem ersten Job ist nicht wieder aufgetreten (dort liefen 96 Einzelläufe
+  gleichzeitig auf dem Knoten; welche Lösung es war, habe ich nicht nachgesehen).
+* Cache am Ende: 605 Dateien, 20 MB. Der alte Cache im HOME wurde nicht angefasst.
+* Textausgaben gesichert (47 Dateien, 0,9 MB); H5/XDMF bleiben auf dem Scratch.
+
+**Folgerung für P2 und P5 (Abschätzung, keine Messung am Schaum):** Das Netz `medium` hat 628 521
+Knoten, etwa so viele wie das große Riegelnetz. Drei Stromrichtungen je Zeitschritt kosten mit dem
+direkten Löser dann grob 3 × 18 s ≈ 1 min je Schritt, unabhängig davon, ob 32 oder 96 Prozesse
+rechnen. Ob das trägt, hängt an der Schrittzahl und der Schrittzeit des Bruchlaufs, die noch
+niemand gemessen hat. In P2 lokal prüfen: iterativer Löser (`cg_hypre`, `cg_gamg`) trotz
+`eta_e = 1e-8`, und ob die Auslesung nur jeden n-ten Schritt nötig ist.
+
+### Nicht geprüft / offen (Stand 31.12.)
+
+* Mehr als ein Knoten: Der Start über `mpirun` im Container ist nur auf einem Knoten gezeigt.
+* Iterative Löser für das Leitungsproblem sind weiterhin nicht gelaufen.
+* Schrittzeit des Bruchlaufs auf `medium`: keine Messung. Speicher: Fall 08 auf dem großen Netz kam
+  mit 47,7 Mio. K `MaxRSS` aus; für den Bruchlauf (drei Verschiebungen und s je Knoten) gibt es
+  keine Zahl.
+* Ob die entarteten Zellen an der Außenfläche der Schale die Löser stören (erst P3 zeigt es).
+* Ob die 017-Netze dieselbe Schale haben wie 016; h ≤ ε/2 für das 068- und die 017-Netze.
+* SHA-256 der `.leS`-Kopie auf der Toshiba-Platte; `docker run`-Zweig von `run_all_local.sh`;
+  ob das Netz bitgleich wieder entsteht.
+* Ob frühere Läufe (015–018) als ein MPI-Lauf liefen und in jedem Schritt neu übersetzt haben.
+* Warum der Login am 31.12. von 09:05 bis 10:30 abgewiesen wurde.
+
+### Entscheidungen bei Alex (Stand 31.12.)
+
+1. Erledigt am 31.12.: Freigabe und Einreichung des korrigierten Prüfjobs (60097500), bestanden.
+2. Offen: Beginn von P2 (Auslesung im Bruchlauf, zuerst lokal auf dem 068-Netz, ohne Cluster).
+3. Offen: Commit von `multiphysics.py` und 078 in `dolfinx_alex` (Branch nennt Alex).
+4. Offen: alter Übersetzungs-Cache im Cluster-HOME (16 GB, 502 719 Dateien): löschen oder lassen.
+5. Offen: dauerhafte Kopie des Netzes `dlfx_mesh.h5` (99,5 MB) vom Scratch auf den Mac.
+6. Offen: Netz `medium` trotz „bad" verwenden und in P3 prüfen (mein Vorschlag) oder neu erzeugen.
 
 ---
 

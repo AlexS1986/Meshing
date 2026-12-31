@@ -1,0 +1,3462 @@
+MPI-STATUS: Process: 0 of 1 processes.
+DOLFINx version: 0.7.3 based on GIT commit: 25db9a743ef95a78f686f05e38607aa18281b0d6 of https://github.com/FEniCS/dolfinx/
+x_min, x_max: 0.0, 4.0
+y_min, y_max: -5.999999999999999, 5.999999999999999
+z_min, z_max: 0.0, 0.0
+cells: 11520, h = 0.05, epsilon/h = 2
+solving fem problem with 17739 dofs ...
+ 
+==================================================
+Computing solution at time = 0.0000e+00
+==================================================
+Current time step dt = 1.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Newton settings: max_it=8 rtol=1e-09 atol=1e-10 criterion=residual relaxation=1  (Defaults)
+KSP options (prefix 'nls_solve_'): defaults applied = {'mat_mumps_icntl_14': 100, 'mat_mumps_icntl_4': 1}, already set by script = ['pc_factor_mat_solver_type']
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  0.0005
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.0000e-04
+==================================================
+Current time step dt = 5.0000e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  0.00025
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.5000e-04
+==================================================
+Current time step dt = 2.5000e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  0.000125
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2500e-04
+==================================================
+Current time step dt = 1.2500e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  6.25e-05
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.2500e-05
+==================================================
+Current time step dt = 6.2500e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  3.125e-05
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.1250e-05
+==================================================
+Current time step dt = 3.1250e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  1.5625e-05
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.5625e-05
+==================================================
+Current time step dt = 1.5625e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  7.8125e-06
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.8125e-06
+==================================================
+Current time step dt = 7.8125e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  3.90625e-06
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.9063e-06
+==================================================
+Current time step dt = 3.9063e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 2.8901  a_el 0.2457  R/R0 1.00198  Jx -1.1040
+-----------------------------
+ No. of iterations:  5
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.8125e-06
+==================================================
+Current time step dt = 3.9063e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.9699  a_el 0.3302  R/R0 1.00358  Jx 0.9344
+-----------------------------
+ No. of iterations:  6
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1719e-05
+==================================================
+Current time step dt = 3.9063e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+-----------------------------
+!!! NO CONVERGENCE => dt:  1.953125e-06
+-----------------------------
+-----------------------------
+ No. of iterations:  0
+ Converged:          False
+ Restarting:         True
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.7656e-06
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.7906  a_el 0.4626  R/R0 1.00704  Jx 2.1496
+-----------------------------
+ No. of iterations:  5
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1719e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.6985  a_el 0.5884  R/R0 1.01143  Jx 2.2612
+-----------------------------
+ No. of iterations:  6
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3672e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.6326  a_el 0.7078  R/R0 1.01661  Jx 2.0710
+-----------------------------
+ No. of iterations:  5
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.5625e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.5787  a_el 0.8033  R/R0 1.02148  Jx 1.9031
+-----------------------------
+ No. of iterations:  5
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.7578e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.5329  a_el 0.8654  R/R0 1.02499  Jx 1.7832
+-----------------------------
+ No. of iterations:  5
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.9531e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.4930  a_el 0.9010  R/R0 1.02714  Jx 1.6995
+-----------------------------
+ No. of iterations:  5
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.1484e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.4577  a_el 0.9235  R/R0 1.02854  Jx 1.6404
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.3438e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.4261  a_el 0.9406  R/R0 1.02964  Jx 1.5977
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.5391e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.3979  a_el 0.9559  R/R0 1.03063  Jx 1.5659
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.7344e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.3726  a_el 0.9708  R/R0 1.03162  Jx 1.5415
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.9297e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.3500  a_el 0.9858  R/R0 1.03263  Jx 1.5222
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.1250e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.3297  a_el 0.9999  R/R0 1.03360  Jx 1.5065
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.3203e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.3114  a_el 1.0118  R/R0 1.03442  Jx 1.4935
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.5156e-05
+==================================================
+Current time step dt = 1.9531e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.2950  a_el 1.0199  R/R0 1.03499  Jx 1.4824
+-----------------------------
+!!! Increasing dt to:  3.90625e-06
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.9063e-05
+==================================================
+Current time step dt = 3.9063e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.2671  a_el 1.0263  R/R0 1.03544  Jx 1.4650
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.2969e-05
+==================================================
+Current time step dt = 3.9063e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.2442  a_el 1.0315  R/R0 1.03582  Jx 1.4509
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.6875e-05
+==================================================
+Current time step dt = 3.9063e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0000  x_tip 1.0000  a_gamma 1.2253  a_el 1.0380  R/R0 1.03628  Jx 1.4391
+-----------------------------
+!!! Increasing dt to:  7.8125e-06
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.4688e-05
+==================================================
+Current time step dt = 7.8125e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0001  x_tip 1.0000  a_gamma 1.1970  a_el 1.0514  R/R0 1.03725  Jx 1.4201
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.2500e-05
+==================================================
+Current time step dt = 7.8125e-06
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0001  x_tip 1.0000  a_gamma 1.1770  a_el 1.0619  R/R0 1.03802  Jx 1.4042
+-----------------------------
+!!! Increasing dt to:  1.5625e-05
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.8125e-05
+==================================================
+Current time step dt = 1.5625e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0001  x_tip 1.0000  a_gamma 1.1538  a_el 1.0727  R/R0 1.03883  Jx 1.3788
+-----------------------------
+!!! Increasing dt to:  3.125e-05
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0938e-04
+==================================================
+Current time step dt = 3.1250e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0001  x_tip 1.0000  a_gamma 1.1390  a_el 1.0843  R/R0 1.03969  Jx 1.3415
+-----------------------------
+!!! Increasing dt to:  6.25e-05
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.7188e-04
+==================================================
+Current time step dt = 6.2500e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0002  x_tip 1.0000  a_gamma 1.1492  a_el 1.1015  R/R0 1.04101  Jx 1.2930
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.3438e-04
+==================================================
+Current time step dt = 6.2500e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0002  x_tip 1.0000  a_gamma 1.1723  a_el 1.1154  R/R0 1.04208  Jx 1.2592
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.9688e-04
+==================================================
+Current time step dt = 6.2500e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0003  x_tip 1.0000  a_gamma 1.1962  a_el 1.1288  R/R0 1.04314  Jx 1.2348
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.5938e-04
+==================================================
+Current time step dt = 6.2500e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0004  x_tip 1.0000  a_gamma 1.2175  a_el 1.1404  R/R0 1.04406  Jx 1.2166
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.2188e-04
+==================================================
+Current time step dt = 6.2500e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0004  x_tip 1.0000  a_gamma 1.2355  a_el 1.1504  R/R0 1.04487  Jx 1.2027
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.8438e-04
+==================================================
+Current time step dt = 6.2500e-05
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0005  x_tip 1.0000  a_gamma 1.2505  a_el 1.1594  R/R0 1.04560  Jx 1.1919
+-----------------------------
+!!! Increasing dt to:  0.000125
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.0938e-04
+==================================================
+Current time step dt = 1.2500e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0006  x_tip 1.0000  a_gamma 1.2713  a_el 1.1730  R/R0 1.04671  Jx 1.1778
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.3438e-04
+==================================================
+Current time step dt = 1.2500e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0007  x_tip 1.0000  a_gamma 1.2860  a_el 1.1833  R/R0 1.04757  Jx 1.1683
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.5938e-04
+==================================================
+Current time step dt = 1.2500e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0009  x_tip 1.0000  a_gamma 1.2966  a_el 1.1912  R/R0 1.04823  Jx 1.1616
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.8438e-04
+==================================================
+Current time step dt = 1.2500e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0010  x_tip 1.0000  a_gamma 1.3042  a_el 1.1973  R/R0 1.04875  Jx 1.1568
+-----------------------------
+!!! Increasing dt to:  0.00025
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2344e-03
+==================================================
+Current time step dt = 2.5000e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0012  x_tip 1.0000  a_gamma 1.3132  a_el 1.2053  R/R0 1.04943  Jx 1.1514
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4844e-03
+==================================================
+Current time step dt = 2.5000e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0015  x_tip 1.0500  a_gamma 1.3187  a_el 1.2105  R/R0 1.04988  Jx 1.1481
+-----------------------------
+!!! Increasing dt to:  0.0005
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.9844e-03
+==================================================
+Current time step dt = 5.0000e-04
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0020  x_tip 1.0500  a_gamma 1.3239  a_el 1.2157  R/R0 1.05032  Jx 1.1453
+-----------------------------
+!!! Increasing dt to:  0.001
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.9844e-03
+==================================================
+Current time step dt = 1.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0030  x_tip 1.0500  a_gamma 1.3276  a_el 1.2196  R/R0 1.05066  Jx 1.1438
+-----------------------------
+!!! Increasing dt to:  0.002
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.9844e-03
+==================================================
+Current time step dt = 2.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0050  x_tip 1.0500  a_gamma 1.3306  a_el 1.2227  R/R0 1.05093  Jx 1.1435
+-----------------------------
+!!! Increasing dt to:  0.004
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.9844e-03
+==================================================
+Current time step dt = 4.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0090  x_tip 1.0500  a_gamma 1.3350  a_el 1.2271  R/R0 1.05131  Jx 1.1441
+-----------------------------
+!!! Increasing dt to:  0.008
+-----------------------------
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.6984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0170  x_tip 1.0500  a_gamma 1.3435  a_el 1.2359  R/R0 1.05208  Jx 1.1452
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.4984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0250  x_tip 1.0500  a_gamma 1.3525  a_el 1.2451  R/R0 1.05290  Jx 1.1461
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.2984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0330  x_tip 1.0500  a_gamma 1.3619  a_el 1.2549  R/R0 1.05377  Jx 1.1467
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.0984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0410  x_tip 1.1000  a_gamma 1.3715  a_el 1.2651  R/R0 1.05468  Jx 1.1471
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.8984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0490  x_tip 1.1000  a_gamma 1.3813  a_el 1.2752  R/R0 1.05560  Jx 1.1475
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.6984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0570  x_tip 1.1000  a_gamma 1.3909  a_el 1.2851  R/R0 1.05651  Jx 1.1479
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.4984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0650  x_tip 1.1000  a_gamma 1.4006  a_el 1.2951  R/R0 1.05743  Jx 1.1483
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.2984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0730  x_tip 1.1000  a_gamma 1.4104  a_el 1.3053  R/R0 1.05839  Jx 1.1486
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.0984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0810  x_tip 1.1500  a_gamma 1.4204  a_el 1.3158  R/R0 1.05937  Jx 1.1488
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.8984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0890  x_tip 1.1500  a_gamma 1.4302  a_el 1.3260  R/R0 1.06035  Jx 1.1491
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.6984e-02
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.0970  x_tip 1.1500  a_gamma 1.4400  a_el 1.3360  R/R0 1.06131  Jx 1.1494
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1050  x_tip 1.1500  a_gamma 1.4497  a_el 1.3461  R/R0 1.06228  Jx 1.1497
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1130  x_tip 1.1500  a_gamma 1.4596  a_el 1.3564  R/R0 1.06329  Jx 1.1500
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1210  x_tip 1.2000  a_gamma 1.4696  a_el 1.3669  R/R0 1.06432  Jx 1.1501
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1290  x_tip 1.2000  a_gamma 1.4795  a_el 1.3771  R/R0 1.06535  Jx 1.1504
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1370  x_tip 1.2000  a_gamma 1.4892  a_el 1.3871  R/R0 1.06635  Jx 1.1507
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1450  x_tip 1.2000  a_gamma 1.4990  a_el 1.3972  R/R0 1.06737  Jx 1.1510
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.5298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1530  x_tip 1.2000  a_gamma 1.5089  a_el 1.4076  R/R0 1.06843  Jx 1.1511
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.6098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1610  x_tip 1.2500  a_gamma 1.5189  a_el 1.4180  R/R0 1.06952  Jx 1.1513
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.6898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1690  x_tip 1.2500  a_gamma 1.5288  a_el 1.4282  R/R0 1.07058  Jx 1.1515
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.7698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1770  x_tip 1.2500  a_gamma 1.5385  a_el 1.4382  R/R0 1.07163  Jx 1.1518
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.8498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1850  x_tip 1.2500  a_gamma 1.5483  a_el 1.4483  R/R0 1.07270  Jx 1.1520
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.9298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.1930  x_tip 1.2500  a_gamma 1.5583  a_el 1.4587  R/R0 1.07381  Jx 1.1522
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.0098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2010  x_tip 1.3000  a_gamma 1.5683  a_el 1.4692  R/R0 1.07494  Jx 1.1523
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.0898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2090  x_tip 1.3000  a_gamma 1.5781  a_el 1.4793  R/R0 1.07605  Jx 1.1525
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.1698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2170  x_tip 1.3000  a_gamma 1.5879  a_el 1.4893  R/R0 1.07714  Jx 1.1527
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.2498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2250  x_tip 1.3000  a_gamma 1.5976  a_el 1.4994  R/R0 1.07826  Jx 1.1530
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.3298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2330  x_tip 1.3000  a_gamma 1.6076  a_el 1.5097  R/R0 1.07942  Jx 1.1531
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.4098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2410  x_tip 1.3500  a_gamma 1.6176  a_el 1.5201  R/R0 1.08059  Jx 1.1532
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.4898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2490  x_tip 1.3500  a_gamma 1.6274  a_el 1.5302  R/R0 1.08174  Jx 1.1534
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.5698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2570  x_tip 1.3500  a_gamma 1.6371  a_el 1.5402  R/R0 1.08288  Jx 1.1536
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.6498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2650  x_tip 1.3500  a_gamma 1.6469  a_el 1.5502  R/R0 1.08404  Jx 1.1538
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.7298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2730  x_tip 1.3500  a_gamma 1.6568  a_el 1.5606  R/R0 1.08525  Jx 1.1540
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.8098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2810  x_tip 1.4000  a_gamma 1.6667  a_el 1.5709  R/R0 1.08647  Jx 1.1541
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.8898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2890  x_tip 1.4000  a_gamma 1.6765  a_el 1.5810  R/R0 1.08766  Jx 1.1542
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 2.9698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.2970  x_tip 1.4000  a_gamma 1.6862  a_el 1.5909  R/R0 1.08884  Jx 1.1545
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.0498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3050  x_tip 1.4000  a_gamma 1.6959  a_el 1.6009  R/R0 1.09006  Jx 1.1547
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.1298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3130  x_tip 1.4000  a_gamma 1.7058  a_el 1.6112  R/R0 1.09131  Jx 1.1548
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.2098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3210  x_tip 1.4500  a_gamma 1.7157  a_el 1.6215  R/R0 1.09258  Jx 1.1549
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.2898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3290  x_tip 1.4500  a_gamma 1.7254  a_el 1.6315  R/R0 1.09381  Jx 1.1550
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.3698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3370  x_tip 1.4500  a_gamma 1.7351  a_el 1.6413  R/R0 1.09504  Jx 1.1553
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.4498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3450  x_tip 1.4500  a_gamma 1.7448  a_el 1.6513  R/R0 1.09629  Jx 1.1555
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.5298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3530  x_tip 1.4500  a_gamma 1.7546  a_el 1.6615  R/R0 1.09759  Jx 1.1556
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.6098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3610  x_tip 1.5000  a_gamma 1.7645  a_el 1.6718  R/R0 1.09891  Jx 1.1556
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.6898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3690  x_tip 1.5000  a_gamma 1.7742  a_el 1.6818  R/R0 1.10019  Jx 1.1558
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.7698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3770  x_tip 1.5000  a_gamma 1.7838  a_el 1.6915  R/R0 1.10146  Jx 1.1560
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.8498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3850  x_tip 1.5000  a_gamma 1.7934  a_el 1.7014  R/R0 1.10276  Jx 1.1562
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 3.9298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.3930  x_tip 1.5000  a_gamma 1.8032  a_el 1.7116  R/R0 1.10410  Jx 1.1563
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.0098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4010  x_tip 1.5500  a_gamma 1.8130  a_el 1.7218  R/R0 1.10546  Jx 1.1564
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.0898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4090  x_tip 1.5500  a_gamma 1.8227  a_el 1.7317  R/R0 1.10679  Jx 1.1566
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.1698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4170  x_tip 1.5500  a_gamma 1.8322  a_el 1.7414  R/R0 1.10810  Jx 1.1568
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.2498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4250  x_tip 1.5500  a_gamma 1.8418  a_el 1.7513  R/R0 1.10945  Jx 1.1570
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.3298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4330  x_tip 1.5500  a_gamma 1.8515  a_el 1.7614  R/R0 1.11084  Jx 1.1571
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.4098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4410  x_tip 1.6000  a_gamma 1.8613  a_el 1.7716  R/R0 1.11224  Jx 1.1572
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.4898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4490  x_tip 1.6000  a_gamma 1.8709  a_el 1.7814  R/R0 1.11362  Jx 1.1573
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.5698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4570  x_tip 1.6000  a_gamma 1.8804  a_el 1.7910  R/R0 1.11498  Jx 1.1576
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.6498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4650  x_tip 1.6000  a_gamma 1.8899  a_el 1.8008  R/R0 1.11636  Jx 1.1577
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.7298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4730  x_tip 1.6000  a_gamma 1.8996  a_el 1.8108  R/R0 1.11780  Jx 1.1579
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.8098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4810  x_tip 1.6500  a_gamma 1.9093  a_el 1.8209  R/R0 1.11925  Jx 1.1579
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.8898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4890  x_tip 1.6500  a_gamma 1.9189  a_el 1.8308  R/R0 1.12068  Jx 1.1581
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 4.9698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.4970  x_tip 1.6500  a_gamma 1.9283  a_el 1.8403  R/R0 1.12208  Jx 1.1583
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.0498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5050  x_tip 1.6500  a_gamma 1.9377  a_el 1.8500  R/R0 1.12351  Jx 1.1585
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.1298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5130  x_tip 1.6500  a_gamma 1.9473  a_el 1.8599  R/R0 1.12498  Jx 1.1586
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.2098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5210  x_tip 1.7000  a_gamma 1.9570  a_el 1.8700  R/R0 1.12649  Jx 1.1587
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.2898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5290  x_tip 1.7000  a_gamma 1.9665  a_el 1.8798  R/R0 1.12797  Jx 1.1588
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.3698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5370  x_tip 1.7000  a_gamma 1.9759  a_el 1.8893  R/R0 1.12942  Jx 1.1590
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.4498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5450  x_tip 1.7000  a_gamma 1.9852  a_el 1.8989  R/R0 1.13088  Jx 1.1593
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.5298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5530  x_tip 1.7000  a_gamma 1.9947  a_el 1.9087  R/R0 1.13240  Jx 1.1594
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.6098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5610  x_tip 1.7500  a_gamma 2.0043  a_el 1.9186  R/R0 1.13396  Jx 1.1595
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.6898e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5690  x_tip 1.7500  a_gamma 2.0138  a_el 1.9284  R/R0 1.13549  Jx 1.1596
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.7698e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5770  x_tip 1.7500  a_gamma 2.0231  a_el 1.9379  R/R0 1.13699  Jx 1.1598
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.8498e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5850  x_tip 1.7500  a_gamma 2.0324  a_el 1.9473  R/R0 1.13849  Jx 1.1600
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 5.9298e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.5930  x_tip 1.7500  a_gamma 2.0418  a_el 1.9570  R/R0 1.14005  Jx 1.1602
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.0098e-01
+==================================================
+Current time step dt = 8.0000e-03
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6010  x_tip 1.7500  a_gamma 2.0514  a_el 1.9669  R/R0 1.14165  Jx 1.1602
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.1098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6110  x_tip 1.8000  a_gamma 2.0631  a_el 1.9791  R/R0 1.14363  Jx 1.1604
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.2098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6210  x_tip 1.8000  a_gamma 2.0747  a_el 1.9908  R/R0 1.14556  Jx 1.1607
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.3098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6310  x_tip 1.8000  a_gamma 2.0862  a_el 2.0026  R/R0 1.14753  Jx 1.1609
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.4098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6410  x_tip 1.8000  a_gamma 2.0980  a_el 2.0148  R/R0 1.14958  Jx 1.1610
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.5098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6510  x_tip 1.8500  a_gamma 2.1098  a_el 2.0270  R/R0 1.15163  Jx 1.1612
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.6098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6610  x_tip 1.8500  a_gamma 2.1212  a_el 2.0386  R/R0 1.15363  Jx 1.1614
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.7098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6710  x_tip 1.8500  a_gamma 2.1327  a_el 2.0503  R/R0 1.15564  Jx 1.1617
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.8098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6810  x_tip 1.8500  a_gamma 2.1443  a_el 2.0623  R/R0 1.15774  Jx 1.1618
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 6.9098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.6910  x_tip 1.9000  a_gamma 2.1560  a_el 2.0744  R/R0 1.15987  Jx 1.1620
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.0098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7010  x_tip 1.9000  a_gamma 2.1674  a_el 2.0861  R/R0 1.16193  Jx 1.1622
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.1098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7110  x_tip 1.9000  a_gamma 2.1787  a_el 2.0976  R/R0 1.16400  Jx 1.1625
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.2098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7210  x_tip 1.9000  a_gamma 2.1902  a_el 2.1094  R/R0 1.16613  Jx 1.1627
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.3098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7310  x_tip 1.9500  a_gamma 2.2018  a_el 2.1215  R/R0 1.16833  Jx 1.1628
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.4098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7410  x_tip 1.9500  a_gamma 2.2132  a_el 2.1331  R/R0 1.17048  Jx 1.1630
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.5098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7510  x_tip 1.9500  a_gamma 2.2244  a_el 2.1445  R/R0 1.17260  Jx 1.1633
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.6098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7610  x_tip 1.9500  a_gamma 2.2357  a_el 2.1561  R/R0 1.17477  Jx 1.1635
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.7098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7710  x_tip 1.9500  a_gamma 2.2472  a_el 2.1680  R/R0 1.17703  Jx 1.1636
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.8098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7810  x_tip 2.0000  a_gamma 2.2586  a_el 2.1798  R/R0 1.17927  Jx 1.1638
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 7.9098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.7910  x_tip 2.0000  a_gamma 2.2698  a_el 2.1911  R/R0 1.18145  Jx 1.1640
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.0098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8010  x_tip 2.0000  a_gamma 2.2809  a_el 2.2024  R/R0 1.18367  Jx 1.1643
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.1098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8110  x_tip 2.0000  a_gamma 2.2923  a_el 2.2142  R/R0 1.18597  Jx 1.1645
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.2098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8210  x_tip 2.0500  a_gamma 2.3036  a_el 2.2259  R/R0 1.18830  Jx 1.1646
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.3098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8310  x_tip 2.0500  a_gamma 2.3147  a_el 2.2372  R/R0 1.19056  Jx 1.1648
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.4098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8410  x_tip 2.0500  a_gamma 2.3257  a_el 2.2484  R/R0 1.19281  Jx 1.1651
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.5098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8510  x_tip 2.0500  a_gamma 2.3369  a_el 2.2599  R/R0 1.19515  Jx 1.1653
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.6098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8610  x_tip 2.1000  a_gamma 2.3481  a_el 2.2715  R/R0 1.19756  Jx 1.1654
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.7098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8710  x_tip 2.1000  a_gamma 2.3592  a_el 2.2829  R/R0 1.19992  Jx 1.1656
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.8098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8810  x_tip 2.1000  a_gamma 2.3701  a_el 2.2939  R/R0 1.20223  Jx 1.1659
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 8.9098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.8910  x_tip 2.1000  a_gamma 2.3811  a_el 2.3051  R/R0 1.20460  Jx 1.1662
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.0098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9010  x_tip 2.1000  a_gamma 2.3922  a_el 2.3167  R/R0 1.20706  Jx 1.1663
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.1098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9110  x_tip 2.1500  a_gamma 2.4033  a_el 2.3281  R/R0 1.20952  Jx 1.1665
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.2098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9210  x_tip 2.1500  a_gamma 2.4141  a_el 2.3391  R/R0 1.21191  Jx 1.1667
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.3098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9310  x_tip 2.1500  a_gamma 2.4249  a_el 2.3501  R/R0 1.21431  Jx 1.1670
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.4098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9410  x_tip 2.1500  a_gamma 2.4358  a_el 2.3614  R/R0 1.21680  Jx 1.1672
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.5098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9510  x_tip 2.2000  a_gamma 2.4469  a_el 2.3728  R/R0 1.21936  Jx 1.1674
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.6098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9610  x_tip 2.2000  a_gamma 2.4577  a_el 2.3839  R/R0 1.22185  Jx 1.1676
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.7098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9710  x_tip 2.2000  a_gamma 2.4684  a_el 2.3947  R/R0 1.22431  Jx 1.1679
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.8098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9810  x_tip 2.2000  a_gamma 2.4791  a_el 2.4056  R/R0 1.22682  Jx 1.1681
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 9.9098e-01
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 1.9910  x_tip 2.2000  a_gamma 2.4900  a_el 2.4169  R/R0 1.22943  Jx 1.1683
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0010e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0010  x_tip 2.2500  a_gamma 2.5008  a_el 2.4281  R/R0 1.23205  Jx 1.1684
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0110e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0110  x_tip 2.2500  a_gamma 2.5114  a_el 2.4389  R/R0 1.23459  Jx 1.1687
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0210e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0210  x_tip 2.2500  a_gamma 2.5219  a_el 2.4495  R/R0 1.23713  Jx 1.1690
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0310e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0310  x_tip 2.2500  a_gamma 2.5326  a_el 2.4605  R/R0 1.23977  Jx 1.1692
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0410e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0410  x_tip 2.3000  a_gamma 2.5434  a_el 2.4717  R/R0 1.24248  Jx 1.1693
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0510e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0510  x_tip 2.3000  a_gamma 2.5540  a_el 2.4826  R/R0 1.24514  Jx 1.1695
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0610e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0610  x_tip 2.3000  a_gamma 2.5644  a_el 2.4931  R/R0 1.24775  Jx 1.1698
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0710e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0710  x_tip 2.3000  a_gamma 2.5748  a_el 2.5038  R/R0 1.25040  Jx 1.1701
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0810e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0810  x_tip 2.3000  a_gamma 2.5855  a_el 2.5148  R/R0 1.25316  Jx 1.1702
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.0910e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.0910  x_tip 2.3500  a_gamma 2.5961  a_el 2.5257  R/R0 1.25595  Jx 1.1704
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1010e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1010  x_tip 2.3500  a_gamma 2.6065  a_el 2.5363  R/R0 1.25866  Jx 1.1706
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1110e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1110  x_tip 2.3500  a_gamma 2.6167  a_el 2.5467  R/R0 1.26135  Jx 1.1709
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1210e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1210  x_tip 2.3500  a_gamma 2.6271  a_el 2.5574  R/R0 1.26412  Jx 1.1711
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1310e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1310  x_tip 2.3500  a_gamma 2.6376  a_el 2.5682  R/R0 1.26698  Jx 1.1713
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1410e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1410  x_tip 2.4000  a_gamma 2.6480  a_el 2.5790  R/R0 1.26984  Jx 1.1715
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1510e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1510  x_tip 2.4000  a_gamma 2.6582  a_el 2.5894  R/R0 1.27262  Jx 1.1717
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1610e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1610  x_tip 2.4000  a_gamma 2.6684  a_el 2.5997  R/R0 1.27541  Jx 1.1720
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1710e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1710  x_tip 2.4000  a_gamma 2.6786  a_el 2.6102  R/R0 1.27829  Jx 1.1722
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1810e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1810  x_tip 2.4500  a_gamma 2.6890  a_el 2.6210  R/R0 1.28126  Jx 1.1724
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.1910e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.1910  x_tip 2.4500  a_gamma 2.6992  a_el 2.6315  R/R0 1.28419  Jx 1.1726
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2010e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2010  x_tip 2.4500  a_gamma 2.7093  a_el 2.6417  R/R0 1.28704  Jx 1.1728
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2110e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2110  x_tip 2.4500  a_gamma 2.7193  a_el 2.6519  R/R0 1.28993  Jx 1.1731
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2210e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2210  x_tip 2.4500  a_gamma 2.7294  a_el 2.6623  R/R0 1.29293  Jx 1.1733
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2310e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2310  x_tip 2.5000  a_gamma 2.7397  a_el 2.6729  R/R0 1.29599  Jx 1.1734
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2410e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2410  x_tip 2.5000  a_gamma 2.7497  a_el 2.6832  R/R0 1.29900  Jx 1.1736
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2510e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2510  x_tip 2.5000  a_gamma 2.7596  a_el 2.6932  R/R0 1.30194  Jx 1.1739
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2610e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2610  x_tip 2.5000  a_gamma 2.7695  a_el 2.7033  R/R0 1.30494  Jx 1.1742
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2710e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2710  x_tip 2.5000  a_gamma 2.7795  a_el 2.7137  R/R0 1.30805  Jx 1.1743
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2810e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2810  x_tip 2.5500  a_gamma 2.7896  a_el 2.7241  R/R0 1.31121  Jx 1.1745
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.2910e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.2910  x_tip 2.5500  a_gamma 2.7995  a_el 2.7342  R/R0 1.31430  Jx 1.1747
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3010e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3010  x_tip 2.5500  a_gamma 2.8092  a_el 2.7441  R/R0 1.31734  Jx 1.1749
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3110e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3110  x_tip 2.5500  a_gamma 2.8189  a_el 2.7541  R/R0 1.32045  Jx 1.1752
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3210e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3210  x_tip 2.5500  a_gamma 2.8288  a_el 2.7643  R/R0 1.32366  Jx 1.1753
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3310e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3310  x_tip 2.6000  a_gamma 2.8387  a_el 2.7745  R/R0 1.32692  Jx 1.1754
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3410e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3410  x_tip 2.6000  a_gamma 2.8485  a_el 2.7845  R/R0 1.33012  Jx 1.1756
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3510e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3510  x_tip 2.6000  a_gamma 2.8580  a_el 2.7942  R/R0 1.33326  Jx 1.1759
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3610e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3610  x_tip 2.6000  a_gamma 2.8676  a_el 2.8040  R/R0 1.33647  Jx 1.1761
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3710e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3710  x_tip 2.6000  a_gamma 2.8774  a_el 2.8141  R/R0 1.33979  Jx 1.1763
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3810e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3810  x_tip 2.6500  a_gamma 2.8871  a_el 2.8242  R/R0 1.34316  Jx 1.1764
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.3910e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.3910  x_tip 2.6500  a_gamma 2.8967  a_el 2.8340  R/R0 1.34646  Jx 1.1766
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4010e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4010  x_tip 2.6500  a_gamma 2.9061  a_el 2.8436  R/R0 1.34971  Jx 1.1768
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4110e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4110  x_tip 2.6500  a_gamma 2.9156  a_el 2.8532  R/R0 1.35302  Jx 1.1770
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4210e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4210  x_tip 2.6500  a_gamma 2.9251  a_el 2.8631  R/R0 1.35644  Jx 1.1771
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4310e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4310  x_tip 2.7000  a_gamma 2.9347  a_el 2.8730  R/R0 1.35992  Jx 1.1772
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4410e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4410  x_tip 2.7000  a_gamma 2.9442  a_el 2.8828  R/R0 1.36335  Jx 1.1774
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4510e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4510  x_tip 2.7000  a_gamma 2.9535  a_el 2.8922  R/R0 1.36672  Jx 1.1776
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4610e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4610  x_tip 2.7000  a_gamma 2.9627  a_el 2.9016  R/R0 1.37012  Jx 1.1778
+-----------------------------
+ No. of iterations:  3
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4710e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4710  x_tip 2.7000  a_gamma 2.9721  a_el 2.9113  R/R0 1.37364  Jx 1.1779
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4810e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4810  x_tip 2.7500  a_gamma 2.9815  a_el 2.9211  R/R0 1.37724  Jx 1.1780
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+ 
+==================================================
+Computing solution at time = 1.4910e+00
+==================================================
+Current time step dt = 1.0000e-02
+==================================================
+ 
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+K tip 2.4910  x_tip 2.7500  a_gamma 2.9908  a_el 2.9307  R/R0 1.38081  Jx 1.1781
+-----------------------------
+ No. of iterations:  4
+ Converged:          True
+ Restarting:         False
+-----------------------------
+
+-----------------------------
+elapsed time: [107.99233783400001, 102.2, 4.5200000000000005]
+-----------------------------
+
+{'cells': 11520, 'steps': 202, 'Gc_num': 1.125, 'crack_growth': 1.7500000000000004, 'steps_in_steady_growth': 140, 'R_over_R0_start_end': [1.001978962340697, 1.3808107886093925], 'a_el_minus_x_tip_over_eps': {'mean': 1.926954614827447, 'min': 1.6864874188462475, 'max': 2.1823951807698583, 'rms_about_mean': 0.14339453038890118}, 'a_el_minus_a_gamma_over_eps': {'mean': -0.7892651233535016, 'min': -0.9911776600106292, 'max': -0.601558503366264}, 'x_tip_minus_x_K_over_eps': 1.9187276785714273, 'slope_a_el_vs_x_tip': 1.0015819595039606, 'slope_a_el_vs_a_gamma': 1.0267043035804662, 'J_over_Gc_num': {'mean': 1.0353379624520207, 'min': 1.0242558091910272, 'max': 1.0471813584453757}, 'PD_over_Johnson_at_x_tip_minus_1': {'mean': 0.134011182123825}}
+
+check                                                              value     reference      error       tol  result
+crack has grown by more than 10 epsilon                     1.000000e+00  1.000000e+00   0.00e+00   0.0e+00  PASS
+slope d(a_el)/d(x_tip) during steady growth                 1.001582e+00  1.000000e+00   1.58e-03   5.0e-02  PASS
+offset (a_el - x_tip)/epsilon, mean in (0, 3)               1.926955e+00  1.500000e+00   4.27e-01   1.5e+00  PASS
+scatter of (a_el - x_tip)/epsilon about its mean (rms) < 0  1.433945e-01  0.000000e+00   1.43e-01   2.5e-01  PASS
+J-integral / (J_c (1 + h/(4 eps))) during steady growth     1.035338e+00  1.000000e+00   3.53e-02   1.0e-01  PASS
+ALL PASSED

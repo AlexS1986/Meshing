@@ -1,0 +1,65 @@
+{
+  "reference_processes": 32,
+  "mesh": {
+    "cells": 177600,
+    "nodes": 33825,
+    "h": 0.025,
+    "nx": 40,
+    "ny": 74,
+    "nz": 10,
+    "cells_per_process_min": 5414,
+    "cells_per_process_max": 5687,
+    "minimum_threshold": 0.22119921692859512
+  },
+  "parameters": {
+    "W": 1.0,
+    "L": 2.0,
+    "T": 0.25,
+    "a": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "eps": 0.05,
+    "h_ratio": 2.0,
+    "h_max": 0.1,
+    "s_lo": 0.3,
+    "s_hi": 0.5,
+    "y0": 0.1,
+    "eta_e": 1e-08,
+    "solver": "mumps",
+    "quadrature_degree": null
+  },
+  "tolerance": 1e-08,
+  "comparison": [
+    {
+      "processes": 32,
+      "comparable": true,
+      "host": "mpsd0224",
+      "machine": "x86_64",
+      "max_rel_deviation_R": 0.0,
+      "max_abs_deviation_potential": 0.0,
+      "largest_deviation_in": "uncracked R_x",
+      "own_checks_passed": true,
+      "t_total": 28.911237716674805,
+      "t_conduction_solve_mean": 0.6007775465647379,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "processes": 96,
+      "comparable": true,
+      "host": "mpsd0224",
+      "machine": "x86_64",
+      "max_rel_deviation_R": 7.74935671188424e-14,
+      "max_abs_deviation_potential": 3.2279734440976426e-14,
+      "largest_deviation_in": "uncracked R_z",
+      "own_checks_passed": true,
+      "t_total": 23.971426963806152,
+      "t_conduction_solve_mean": 0.8153113637651715,
+      "tolerance": 1e-08,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,15 @@
+MPI-STATUS: Process: 0 of 1 processes.
+Newton settings: max_it=30 rtol=1e-09 atol=1e-10 criterion=residual relaxation=1  (Defaults)
+KSP options (prefix 'nls_solve_'): defaults applied = {'mat_mumps_icntl_14': 100, 'mat_mumps_icntl_4': 1}, already set by script = ['pc_factor_mat_solver_type']
+Default KSP Type: preonly
+Default PC Type: lu
+Default KSP Type: preonly
+Default PC Type: lu
+
+check                                                              value     reference      error       tol  result
+(a) clamped bar, sigma_xx = -E alpha dT/(1 - nu)  [MPa]     1.364786e+03  1.364786e+03   1.72e-14   1.0e-08  PASS
+(a) clamped bar, sigma_yy = 0  [MPa]                        1.782929e-12  0.000000e+00   1.78e-12   1.4e-03  PASS
+(b) laminate, sigma_xx in 316L (outer layers)  [MPa]        2.298087e+02  2.297973e+02   4.98e-05   1.0e-03  PASS
+(b) laminate, sigma_xx in 17-4 PH (inner layer)  [MPa]     -2.298087e+02 -2.297973e+02   4.98e-05   1.0e-03  PASS
+(b) laminate, axial force balance  [MPa mm]                -1.228670e-09  0.000000e+00   1.23e-09   9.2e-01  PASS
+ALL PASSED

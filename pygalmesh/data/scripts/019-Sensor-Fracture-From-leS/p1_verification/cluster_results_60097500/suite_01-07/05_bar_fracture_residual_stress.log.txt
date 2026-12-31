@@ -1,0 +1,2001 @@
+MPI-STATUS: Process: 0 of 1 processes.
+DOLFINx version: 0.7.3 based on GIT commit: 25db9a743ef95a78f686f05e38607aa18281b0d6 of https://github.com/FEniCS/dolfinx/
+NO SOLVER PROVIDED. Default solver created each time step
+Newton settings: max_it=8 rtol=1e-09 atol=1e-10 criterion=residual relaxation=1  (Defaults)
+KSP options (prefix 'nls_solve_'): defaults applied = {'mat_mumps_icntl_14': 100, 'mat_mumps_icntl_4': 1}, already set by script = ['pc_factor_mat_solver_type']
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+
+-----------------------------
+elapsed time: [10.242476496, 9.020000000000001, 0.62]
+-----------------------------
+
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+Newton solver did not converge because maximum number of iterations reached
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+NO SOLVER PROVIDED. Default solver created each time step
+Default KSP Type: preonly
+Default PC Type: lu
+
+-----------------------------
+elapsed time: [8.013866569000001, 7.58, 0.32]
+-----------------------------
+
+
+run 1 (no eigenstrain): {'sigma_peak': 1.7226602806267812, 'strain_at_peak': 0.9665534000000008, 'strain_at_collapse': 1.0703014926513665, 'R_initial': 2.0000000000000058, 'R_at_peak': 2.0000000000000058, 'R_final': 121175.8895292194, 'strain_R_doubled': 1.0702838687499991, 's_min_at_peak': 0.8191447636087478, 'steps': 305}
+run 2 (e0 = -0.2):    {'sigma_peak': 1.7226602806267786, 'strain_at_peak': 0.7665534000000006, 'strain_at_collapse': 0.870301492651368, 'R_initial': 2.0000000000000058, 'R_at_peak': 2.0000000000000058, 'R_final': 121110.15157964292, 'strain_R_doubled': 0.8702838687500007, 's_min_at_peak': 0.8191447636087482, 'steps': 305}
+
+check                                                              value     reference      error       tol  result
+run 1: peak stress against 077 [Eq J_c] (1.7227)            1.722660e+00  1.722700e+00   2.31e-05   2.0e-03  PASS
+run 1: strain at the peak against 077 (0.9666)              9.665534e-01  9.666000e-01   4.82e-05   1.0e-02  PASS
+run 2: peak stress unchanged by the eigenstrain             1.722660e+00  1.722660e+00   1.55e-15   1.0e-03  PASS
+run 2: peak shifted by e0                                  -2.000000e-01 -2.000000e-01   1.67e-16   1.0e-02  PASS
+run 2: collapse shifted by e0                              -2.000000e-01 -2.000000e-01   1.50e-15   1.0e-02  PASS
+run 1: resistance of the intact bar R_0 = 2                 2.000000e+00  2.000000e+00   2.89e-15   1.0e-08  PASS
+run 1: resistance rises by > 100 when the bar breaks        1.000000e+00  1.000000e+00   0.00e+00   0.0e+00  PASS
+ALL PASSED

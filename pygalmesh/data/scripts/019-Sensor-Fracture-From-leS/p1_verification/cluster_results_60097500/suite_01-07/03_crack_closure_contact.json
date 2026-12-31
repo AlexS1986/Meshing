@@ -1,0 +1,273 @@
+{
+  "parameters": {
+    "W": 1.0,
+    "L": 2.0,
+    "a": 0.5,
+    "eps": 0.01,
+    "h_ratio": 2.0,
+    "strain": 0.001,
+    "E": 1.0,
+    "nu": 0.3,
+    "eta": 1e-05,
+    "kappa": [
+      0.0,
+      0.5,
+      1.0
+    ]
+  },
+  "R_uncracked": 4.0,
+  "R_johnson": 4.441271200305303,
+  "rows": [
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": true,
+      "kappa": null,
+      "R": 4.451905809608378,
+      "R_over_R0": 1.1129764524020944,
+      "crack_signal": 1.0240999396645791
+    },
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": true,
+      "kappa": 0.0,
+      "R": 4.451905809608378,
+      "R_over_R0": 1.1129764524020944,
+      "crack_signal": 1.0240999396645791
+    },
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": true,
+      "kappa": 0.5,
+      "R": 4.451874948676685,
+      "R_over_R0": 1.1129687371691712,
+      "crack_signal": 1.024030003236207
+    },
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": true,
+      "kappa": 1.0,
+      "R": 4.451855584985354,
+      "R_over_R0": 1.1129638962463384,
+      "crack_signal": 1.023986121624813
+    },
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": false,
+      "kappa": null,
+      "R": 4.475840725790643,
+      "R_over_R0": 1.1189601814476609,
+      "crack_signal": 1.0783407697158172
+    },
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": false,
+      "kappa": 0.0,
+      "R": 4.475840725790643,
+      "R_over_R0": 1.1189601814476609,
+      "crack_signal": 1.0783407697158172
+    },
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": false,
+      "kappa": 0.5,
+      "R": 4.475840725790643,
+      "R_over_R0": 1.1189601814476609,
+      "crack_signal": 1.0783407697158172
+    },
+    {
+      "load": "tension",
+      "strain": 0.001,
+      "newton_iterations": 4,
+      "cmod": 0.0006019482949047534,
+      "anisotropic": false,
+      "kappa": 1.0,
+      "R": 4.475840725790643,
+      "R_over_R0": 1.1189601814476609,
+      "crack_signal": 1.0783407697158172
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": true,
+      "kappa": null,
+      "R": 4.451905809608378,
+      "R_over_R0": 1.1129764524020944,
+      "crack_signal": 1.0240999396645791
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": true,
+      "kappa": 0.0,
+      "R": 4.451905809608378,
+      "R_over_R0": 1.1129764524020944,
+      "crack_signal": 1.0240999396645791
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": true,
+      "kappa": 0.5,
+      "R": 4.009300238165892,
+      "R_over_R0": 1.002325059541473,
+      "crack_signal": 0.021076014386294424
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": true,
+      "kappa": 1.0,
+      "R": 4.000026019854486,
+      "R_over_R0": 1.0000065049636215,
+      "crack_signal": 5.8965675684554825e-05
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": false,
+      "kappa": null,
+      "R": 4.475840725790643,
+      "R_over_R0": 1.1189601814476609,
+      "crack_signal": 1.0783407697158172
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": false,
+      "kappa": 0.0,
+      "R": 4.475840725790643,
+      "R_over_R0": 1.1189601814476609,
+      "crack_signal": 1.0783407697158172
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": false,
+      "kappa": 0.5,
+      "R": 4.009471682840313,
+      "R_over_R0": 1.0023679207100782,
+      "crack_signal": 0.021464538890731025
+    },
+    {
+      "load": "compression",
+      "strain": -0.001,
+      "newton_iterations": 4,
+      "cmod": -4.574177548991593e-05,
+      "anisotropic": false,
+      "kappa": 1.0,
+      "R": 4.0001106180965085,
+      "R_over_R0": 1.0000276545241271,
+      "crack_signal": 0.00025068052578990205
+    }
+  ],
+  "checks": [
+    {
+      "check": "aniso: open crack, kappa = 1 changes R by < 1e-4",
+      "value": 4.451855584985354,
+      "reference": 4.451905809608378,
+      "error": 1.1281600548615944e-05,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "aniso: closed crack, kappa = 1 -> uncracked strip",
+      "value": 4.000026019854486,
+      "reference": 4.0,
+      "error": 6.504963621534188e-06,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "aniso: closed crack, kappa = 0 -> as open",
+      "value": 4.451905809608378,
+      "reference": 4.451905809608378,
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "iso: open crack, kappa = 1 changes R by < 1e-4",
+      "value": 4.475840725790643,
+      "reference": 4.475840725790643,
+      "error": 0.0,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "iso: closed crack, kappa = 1 -> uncracked strip",
+      "value": 4.0001106180965085,
+      "reference": 4.0,
+      "error": 2.7654524127118663e-05,
+      "tolerance": 0.0001,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "iso: closed crack, kappa = 0 -> as open",
+      "value": 4.475840725790643,
+      "reference": 4.475840725790643,
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "aniso: open crack against Johnson",
+      "value": 4.451905809608378,
+      "reference": 4.441271200305303,
+      "error": 0.002394496715792362,
+      "tolerance": 0.01,
+      "kind": "rel",
+      "passed": true
+    },
+    {
+      "check": "crack opens in tension (CMOD > 0)",
+      "value": 1.0,
+      "reference": 1.0,
+      "error": 0.0,
+      "tolerance": 0.0,
+      "kind": "abs",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

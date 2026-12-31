@@ -1,0 +1,30 @@
+Fall 08, Vergleich der Ergebnisdateien (ohne Zeiten, Umgebung, Parameter, Zellen je Prozess)
+R: R_x, R_y, R_z ohne Riss und fuer alle Risslaengen; alle: jede Zahl der Datei
+
+Netz 177 600 Tetraeder
+32 Prozesse (Cluster) gegen 1 Prozess (Mac)                R:  21 Werte, max rel 1.42e-12 | alle:  503 Werte, max rel 5.06e-08 bei /checks[58]/error, max abs 1.4e-12, nur einseitig 0
+96 Prozesse (Cluster) gegen 1 Prozess (Mac)                R:  21 Werte, max rel 1.43e-12 | alle:  503 Werte, max rel 5.06e-08 bei /checks[58]/error, max abs 1.4e-12, nur einseitig 0
+32 Prozesse (Cluster) gegen 1 Prozess (Cluster, 60025498)  R:  21 Werte, max rel 1.42e-12 | alle:  503 Werte, max rel 4.86e-08 bei /checks[58]/error, max abs 1.4e-12, nur einseitig 0
+96 Prozesse (Cluster) gegen 1 Prozess (Cluster, 60025498)  R:  21 Werte, max rel 1.43e-12 | alle:  503 Werte, max rel 4.86e-08 bei /checks[58]/error, max abs 1.4e-12, nur einseitig 0
+96 gegen 32 Prozesse (Cluster)                             R:  21 Werte, max rel 7.75e-14 | alle:  503 Werte, max rel 8.38e-09 bei /checks[21]/error, max abs 2.9e-13, nur einseitig 0
+
+Netz 3 686 400 Tetraeder (--eps 0.0125)
+32 Prozesse (Cluster) gegen 1 Prozess (Cluster, 60025498)  R:  21 Werte, max rel 5.60e-11 | alle:  503 Werte, max rel 1.75e-06 bei /checks[49]/error, max abs 5.6e-11, nur einseitig 0
+96 Prozesse (Cluster) gegen 1 Prozess (Cluster, 60025498)  R:  21 Werte, max rel 5.37e-11 | alle:  503 Werte, max rel 1.76e-06 bei /checks[49]/error, max abs 5.4e-11, nur einseitig 0
+96 gegen 32 Prozesse (Cluster)                             R:  21 Werte, max rel 2.27e-12 | alle:  503 Werte, max rel 5.20e-07 bei /checks[21]/error, max abs 2.3e-12, nur einseitig 0
+
+Pruefungen und Zeiten
+klein, 32              mpi_size  32, Knoten mpsd0224, Pruefungen 64 von 64, gesamt 29 s, Leitungsloesung im Mittel 0.60 s (max 1.18 s, 21), Rissprofil im Mittel 0.75 s, Netz 0.6 s
+klein, 96              mpi_size  96, Knoten mpsd0224, Pruefungen 64 von 64, gesamt 24 s, Leitungsloesung im Mittel 0.82 s (max 1.81 s, 21), Rissprofil im Mittel 0.71 s, Netz 1.2 s
+gross, 1 (60025498)    mpi_size   1, Knoten mpsd0004, Pruefungen 64 von 64, gesamt 2762 s, Leitungsloesung im Mittel 116.43 s (max 1164.83 s, 21), Rissprofil im Mittel 64.69 s, Netz 12.0 s
+gross, 32              mpi_size  32, Knoten mpsd0224, Pruefungen 64 von 64, gesamt 447 s, Leitungsloesung im Mittel 18.26 s (max 18.59 s, 21), Rissprofil im Mittel 18.23 s, Netz 2.6 s
+gross, 96              mpi_size  96, Knoten mpsd0224, Pruefungen 64 von 64, gesamt 468 s, Leitungsloesung im Mittel 18.71 s (max 34.53 s, 21), Rissprofil im Mittel 17.48 s, Netz 14.8 s
+
+Grosses Netz, Werte aus den Dateien
+1 Prozess    ohne Riss R_x 0.9999999999924059 R_y 15.999999999803805 R_z 0.062499999999525366
+             a = 0.25: R_y 16.42356729102204, R_y/R_y0 1.0264729556888774, Johnson 16.4032277924751, 2D 16.423545551378435
+32 Prozesse  ohne Riss R_x 1.0000000000002118 R_y 15.999999999993847 R_z 0.06250000000001138
+             a = 0.25: R_y 16.42356729101742, R_y/R_y0 1.0264729556885888, Johnson 16.4032277924751, 2D 16.423545551378435
+96 Prozesse  ohne Riss R_x 1.0000000000002767 R_y 15.999999999998579 R_z 0.06250000000001381
+             a = 0.25: R_y 16.423567291017513, R_y/R_y0 1.0264729556885945, Johnson 16.4032277924751, 2D 16.423545551378435
+Schwellenwert minimum_threshold des grossen Netzes: 0.2212 (s_lo 0.3)

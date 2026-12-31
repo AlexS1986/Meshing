@@ -1,0 +1,4 @@
+2026-12-31 10:52:03  Ueberwachung von Job 60097500 gestartet (wartend alle 600 s, laufend alle 120 s)
+2026-12-31 10:52:04  Zustand PENDING (Laufzeit 0:00, Konto p0023647, Start 2027-01-01T04:03:30, (Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions))
+2026-12-31 13:32:22  Zustand RUNNING (Laufzeit 6:39, Konto p0023647, Start 2026-12-31T13:25:43, mpsd0224)
+2026-12-31 13:48:32  Job 60097500 hat die Queue verlassen: 60097500|p1-078-verif|p0023647|COMPLETED|00:21:33|0:0|mpsd0224
