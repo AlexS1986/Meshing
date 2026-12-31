@@ -21,7 +21,7 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 | Paket | Inhalt | Stand 29.12.2026 |
 |---|---|---|
 | P0 | Bestandsaufnahme | fertig, siehe Protokoll |
-| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job vorbereitet, nicht freigegeben. Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
+| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job von Alex am 31.12. freigegeben, aber nicht eingereicht (Login am Cluster abgewiesen, siehe Protokoll). Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
 | P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | offen |
 | P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
 | P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |
@@ -56,7 +56,9 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 * Ungeschädigte effektive elektrische Eigenschaften gehören A01 (Vereinbarung vom 02.10.2026). R0 und
   die Leitfähigkeit des intakten Schaums werden hier nur als Bezugswert gerechnet.
 * Felddateien bleiben auf dem Cluster. Vor einer Kopie auf den Mac Größe nennen und fragen.
-* Nie einen Hostnamen raten. Cluster: `lcluster13.hrz.tu-darmstadt.de` (Ausweich `lcluster20…`).
+* Nie einen Hostnamen raten. Cluster: `lcluster13.hrz.tu-darmstadt.de`, Ausweich
+  `lcluster14.hrz.tu-darmstadt.de` (steht in `~/.ssh/config`). `lcluster20` aus dem Auftrag steht
+  nicht mehr in der Liste des HRZ (Stand Dezember 2026) und antwortet nicht.
 * Beide GitHub-Repos (`Meshing`, `dolfinx_alex`) sind ohne Anmeldung lesbar (geprüft 29.12.2026).
   Ein Push veröffentlicht den Code.
 
@@ -88,6 +90,9 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
   Jobskript dieser Studie setzt deshalb `APPTAINERENV_XDG_CACHE_HOME` auf einen leeren Ordner je Job
   (unter `/tmp` des Knotens, sonst auf dem Scratch) und prüft am Anfang, dass der Container ihn
   benutzt. In P2 messen, ob der Bruchlauf in jedem Zeitschritt neu übersetzt.
+* **Abschaltung im Januar.** Der Cluster ist vom 18.01.2027, 15:00, bis etwa 20.01.2027 abends aus
+  (Meldung des HRZ vom 14.12.2026). Jobs starten nur, wenn sie vorher sicher fertig sind: ein Lauf
+  mit 7 Tagen Zeitlimit also spätestens am 11.01., 15 Uhr, sonst erst nach dem 20.01.
 * **Kein Neustart im 016-Skript.** Vor dem Produktionslauf Vorschlag an Alex: Checkpoint oder so
   auslegen, dass ein Job reicht. Zur Schrittzeit auf `medium` gibt es noch keine Messung.
 * Grenzen nennen: Spiegelebene bei x ≈ 23,7 mm ist künstlich; ε ≈ 1,03 mm ist größer als die Stegdicke.
