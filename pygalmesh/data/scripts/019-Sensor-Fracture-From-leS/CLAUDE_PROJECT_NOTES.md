@@ -4,6 +4,53 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 
 ---
 
+## Session 2026-12-31 (Freigabe des zweiten Prüfjobs, Login am Cluster abgewiesen)
+
+### Kurzfassung
+
+* Alex hat am 31.12. die Einreichung von `p1-078-verif` freigegeben (96 Kerne, 90 min, höchstens
+  144 Kernstunden, Konto `p0023647`).
+* **Eingereicht ist nichts:** Der Cluster lässt mich seit dem Morgen des 31.12. nicht hinein.
+* Aus den Meldungen des HRZ: Der Cluster ist vom 18.01.2027, 15:00, bis voraussichtlich 20.01.2027
+  abends abgeschaltet. Das betrifft die Planung von P5.
+
+### Login abgewiesen (31.12., ab 09:05)
+
+* `ssh lcluster13.hrz.tu-darmstadt.de`: Verbindung steht, der Server nimmt den Schlüssel an (`Server
+  accepts key`), danach `Connection closed by 130.83.138.220 port 22`. Dasselbe auf
+  `lcluster14.hrz.tu-darmstadt.de` (steht in `~/.ssh/config` als `lichtenberg`). Es liegt also nicht an
+  einem einzelnen Login-Rechner. Am 29.12. bis 22:40 ging derselbe Aufruf noch.
+* `lcluster20.hrz.tu-darmstadt.de` (Ausweichrechner im Auftrag): Zeitüberschreitung beim Verbinden. In
+  der Liste des HRZ „Login Nodes Currently Available (as of December 2026)" steht er nicht mehr; dort
+  stehen `lcluster13`–`19` (i01), `lcluster1`–`7` (i02) und `lcluster21`–`27` (i03).
+* Nachrichtenseite des HRZ (gelesen 31.12., 09:10): keine Wartung und kein Ausfall für heute gemeldet,
+  jüngster Eintrag vom 16.12.2026.
+* FAQ des HRZ „I cannot log in!": wenn der Login-Rechner antwortet, aber abweist, im dienstlichen
+  Postfach nach einer Mail mit dem Betreff „Your account on the Lichtenberg High Performance Computer"
+  sehen (Ablauf des Nutzerkontos). Das Ablaufdatum zeigt `account_expire`, aber nur nach dem Login.
+  Ob das Konto abgelaufen ist, kann ich von hier nicht feststellen; die Mails liest Alex.
+* Ich versuche den Login nicht in kurzer Folge weiter. Eine Schleife auf dem Mac prüft alle 20 Minuten
+  (höchstens 8 Stunden), Protokoll `monitor_logs/login_wait_20261231.txt`.
+
+### Abschaltung des Clusters im Januar (Meldung des HRZ vom 14.12.2026)
+
+* „HPC and Housing in L5|08: Power Outage of All Mains", 18.01.2027 15:00 bis 20.01.2027 20:00. Der
+  Cluster samt Dateisystemen wird am Montag, 18.01., um 15 Uhr heruntergefahren; kein Zugang zu
+  Login-Rechnern und Daten. Wiederanlauf frühestens Mittwochmittag.
+* Der Scheduler startet wartende Jobs nur, wenn sie sicher vor der Abschaltung fertig sind, und hält
+  alle anderen bis danach. Das HRZ kündigt lange Wartezeiten davor an, besonders in `long`.
+* Folge für P5: Ein Lauf mit 7 Tagen Zeitlimit startet nur, wenn er spätestens am 11.01.2027 um 15 Uhr
+  beginnt, sonst erst nach dem 20.01. Kürzere Zeitlimits verschieben diese Grenze entsprechend.
+
+### Nächste Schritte, sobald der Login geht
+
+1. Pull auf `0079e50` oder neuer, Sync, `cmp`, `SHA256SUMS`, `DRY_RUN=1`.
+2. `p1_verification/submit_p1_CLUSTER.sh` (Freigabe vom 31.12. liegt vor), Konto in `squeue` prüfen,
+   `monitor_MAC.sh <JobID> 120 120`.
+3. Nach Schritt 0 des Jobs: Cache des Jobs benutzt? Startart `mpirun`? `.err` leer?
+
+---
+
 ## Session 2026-12-29 (P0 Bestandsaufnahme, P1 lokal, Vorbereitung Cluster)
 
 ### Kurzfassung

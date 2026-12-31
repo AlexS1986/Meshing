@@ -15,11 +15,11 @@ Status abfragen: `status_CLUSTER.sh <JobID ...>` (auf dem Cluster, liest nur).
 
 ## Vorbereitet, noch nicht freigegeben
 
-Stand 29.12.2026, 21:50:
+Stand 31.12.2026, 09:15:
 
 | Name | Was | Konto | Ressourcen | abhängig von | Stand |
 |---|---|---|---|---|---|
-| `p1-078-verif` (zweiter Versuch) | wie 60025498, mit drei Korrekturen: Start über `mpirun` im Container nach einer Startprobe, Prüfung der Prozesszahl (`--expect_processes`), eigener leerer Übersetzungs-Cache je Job. Reihenfolge: Fall 08 kleines Netz (32, 96), Fälle 01–07, Fall 08 großes Netz (32, 96). `p1_verification/submit_p1_CLUSTER.sh`, keine Config | `p0023647` | 96 Kerne × 4000 MB, `-C i02 -N 1`, 90 min; höchstens 144 Kernstunden | keine | lokal vollständig getestet. Probelauf 29.12. 21:41 sauber: Cluster auf `9ef498b`, `cmp` HOME gegen Scratch ohne Abweichung (019: 69, 016: 70 Dateien), `SHA256SUMS` stimmt, `sbatch --test-only`: 96 Kerne auf einem Knoten, Start sofort. **Nicht freigegeben** |
+| `p1-078-verif` (zweiter Versuch) | wie 60025498, mit drei Korrekturen: Start über `mpirun` im Container nach einer Startprobe, Prüfung der Prozesszahl (`--expect_processes`), eigener leerer Übersetzungs-Cache je Job. Reihenfolge: Fall 08 kleines Netz (32, 96), Fälle 01–07, Fall 08 großes Netz (32, 96). `p1_verification/submit_p1_CLUSTER.sh`, keine Config | `p0023647` | 96 Kerne × 4000 MB, `-C i02 -N 1`, 90 min; höchstens 144 Kernstunden | keine | lokal vollständig getestet. Probelauf 29.12. 21:41 sauber: Cluster auf `9ef498b`, `cmp` HOME gegen Scratch ohne Abweichung (019: 69, 016: 70 Dateien), `SHA256SUMS` stimmt, `sbatch --test-only`: 96 Kerne auf einem Knoten, Start sofort. **Freigegeben von Alex am 31.12.2026, noch nicht eingereicht:** der Login am Cluster wird seit dem 31.12. morgens abgewiesen (siehe Protokoll) |
 
 ## Jobs von 016 vor dieser Studie (aus `sacct`, 29.12.2026)
 
