@@ -18,10 +18,10 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 
 ## 2. Arbeitspakete (jedes erst, wenn das vorige geprüft ist)
 
-| Paket | Inhalt | Stand 29.12.2026 |
+| Paket | Inhalt | Stand 31.12.2026 |
 |---|---|---|
 | P0 | Bestandsaufnahme | fertig, siehe Protokoll |
-| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job von Alex am 31.12. freigegeben, aber nicht eingereicht (Login am Cluster abgewiesen, siehe Protokoll). Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
+| P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job 60097500 am 31.12. 10:51 eingereicht (Freigabe von Alex am 31.12.), wartet. Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
 | P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | offen |
 | P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
 | P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |

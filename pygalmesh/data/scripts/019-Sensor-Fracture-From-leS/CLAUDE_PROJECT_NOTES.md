@@ -10,7 +10,9 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 
 * Alex hat am 31.12. die Einreichung von `p1-078-verif` freigegeben (96 Kerne, 90 min, höchstens
   144 Kernstunden, Konto `p0023647`).
-* **Eingereicht ist nichts:** Der Cluster lässt mich seit dem Morgen des 31.12. nicht hinein.
+* Von 09:05 bis 10:30 wies der Cluster den Login ab; seit 10:50 geht er wieder. Grund unbekannt, das
+  Nutzerkonto ist nicht abgelaufen (`account_expire`: 15.04.2027).
+* **Eingereicht um 10:51:43: Job 60097500** (`p1-078-verif`, Konto `p0023647`). Er wartet.
 * Aus den Meldungen des HRZ: Der Cluster ist vom 18.01.2027, 15:00, bis voraussichtlich 20.01.2027
   abends abgeschaltet. Das betrifft die Planung von P5.
 
@@ -31,6 +33,7 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
   Ob das Konto abgelaufen ist, kann ich von hier nicht feststellen; die Mails liest Alex.
 * Ich versuche den Login nicht in kurzer Folge weiter. Eine Schleife auf dem Mac prüft alle 20 Minuten
   (höchstens 8 Stunden), Protokoll `monitor_logs/login_wait_20261231.txt`.
+* Nachtrag 10:50: Login geht wieder, siehe unten. Das Konto war nicht abgelaufen.
 
 ### Abschaltung des Clusters im Januar (Meldung des HRZ vom 14.12.2026)
 
@@ -42,12 +45,38 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 * Folge für P5: Ein Lauf mit 7 Tagen Zeitlimit startet nur, wenn er spätestens am 11.01.2027 um 15 Uhr
   beginnt, sonst erst nach dem 20.01. Kürzere Zeitlimits verschieben diese Grenze entsprechend.
 
-### Nächste Schritte, sobald der Login geht
+### Login geht wieder, Job 60097500 eingereicht (31.12., 10:50–10:52)
 
-1. Pull auf `0079e50` oder neuer, Sync, `cmp`, `SHA256SUMS`, `DRY_RUN=1`.
-2. `p1_verification/submit_p1_CLUSTER.sh` (Freigabe vom 31.12. liegt vor), Konto in `squeue` prüfen,
-   `monitor_MAC.sh <JobID> 120 120`.
-3. Nach Schritt 0 des Jobs: Cache des Jobs benutzt? Startart `mpirun`? `.err` leer?
+* Die Warteschleife meldete um 10:50:34 den ersten erfolgreichen Login auf `lcluster13` (fünf
+  abgewiesene Versuche von 09:10 bis 10:30, `monitor_logs/login_wait_20261231.txt`). Einen Grund nennt
+  der Server nicht. `account_expire`: „Account as12vapa expires 2027-04-15", das Konto war also nicht
+  abgelaufen. Die Vermutung aus der FAQ traf nicht zu.
+* Vor der Einreichung, alles auf `logc0001`: `git merge --ff-only origin/main` von `b52413d` auf
+  `3c6259d` (nur Protokolle und gesicherte Ausgaben, 19 Dateien, keine Änderung an Jobskripten);
+  Sync nach Scratch (`~/sync_019_20261231a.log`, Code 23 wie immer wegen Studie 009); `cmp` HOME gegen
+  Scratch über alle getrackten Dateien: 019 86 Dateien, 016 69 Dateien, keine Abweichung;
+  `sha256sum -c SHA256SUMS`: 18 von 18; Container `alex-dolfinx.sif` 1 694 900 224 Bytes;
+  `$HOME/dolfinx_alex` auf `main` `b6b103a`; Queue leer; Netz `medium` und `.leS` liegen noch auf
+  dem Scratch (99 520 000 und 2 500 206 615 Bytes).
+* Probelauf `DRY_RUN=1 p1_verification/submit_p1_CLUSTER.sh`: `sbatch --parsable -A p0023647 -t 90
+  -n 96 -N 1 --mem-per-cpu=4000 -C i02 …/job_p1_verification_CLUSTER.sh`; `--test-only`: 96 Kerne
+  auf `mpsd0108`, geschätzter Start 01.01.2027 04:03:30 (am 29.12. hieß es noch „sofort").
+* Eingereicht 10:51:43: **Job 60097500**. `scontrol show job`: `Account=p0023647`,
+  `JobName=p1-078-verif`, `NumCPUs=96`, `NumNodes=1-1`, `TimeLimit=01:30:00`, `MinMemoryCPU=4000M`,
+  `Features=i02`, `Partition=deflt`, `JobState=PENDING`, Grund „Nodes required for job are DOWN,
+  DRAINED or reserved for jobs in higher priority partitions". Höchstens 96 × 1,5 h = 144 Kernstunden.
+* Überwachung: `monitor_MAC.sh 60097500 600 120` läuft auf dem Mac im Hintergrund
+  (`monitor_logs/monitor_60097500.txt`).
+
+### Nach dem Start von 60097500 zu prüfen
+
+1. Schritt 0 in `p1-078-verif.out.60097500`: Prüfsummen, Cache des Jobs benutzt (über `srun` und aus
+   der Batch-Shell), gewählte Startart `mpirun`, Startprobe meldet 96 Prozesse; `.err` leer bis auf
+   die Apptainer-Warnung.
+2. Nach dem Ende: `sacct` (Zustand, Laufzeit, Kernstunden), Textausgaben nach
+   `p1_verification/cluster_results_60097500/`, Auswertung: R mit 32 und 96 Prozessen gegen den Mac
+   (1, 4, 8), Fälle 01–07 gegen den 11.11.2026, großes Netz, Zeiten.
+3. Exit ≠ 0: Log sichern, nichts neu einreichen, Alex fragen.
 
 ---
 
