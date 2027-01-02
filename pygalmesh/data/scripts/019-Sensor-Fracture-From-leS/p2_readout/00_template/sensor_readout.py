@@ -6,7 +6,8 @@ threshold_transport_degradation); hier stehen nur die Teile, die zum Schaumriege
   Elektroden   die zwei ebenen Endflaechen der jeweiligen Stromrichtung, Spannung 1, alle anderen
                Oberflaechen isoliert.
   Schale       Der Schaum steckt in einer Schale aus vollem Aluminium (0,4008 mm an y und z) und in
-               Endbloecken (4,008 mm an x). Sie ist im Netz nicht markiert und wird ueber den
+               Endbloecken (4,008 mm an x); die Netze von 017 haben andere Dicken (Option
+               thicknesses). Sie ist im Netz nicht markiert und wird ueber den
                Abstand des Zellmittelpunkts zur Quaderflaeche erkannt. Je Stromrichtung leitet nur
                das Elektrodenpaar, die anderen Schalenteile bekommen die Leitfaehigkeit eta_e.
                Sonst laeuft der Strom durch die Schale am Schaum und am Riss vorbei.
@@ -45,6 +46,9 @@ SOLVERS = {
 }
 DEFAULTS = {
     "shell_thickness": 0.4008, "end_block_thickness": 4.008, "shell_margin": 0.0,
+    "thicknesses": None,      # (x, y, z): Dicke je Achse, ersetzt die beiden Werte darueber
+    "electrode_tol": None,    # Abstand zur Quaderflaeche in mm, bis zu dem eine Randflaeche Elektrode ist
+    "electrode_gamma": 1.0,   # Leitfaehigkeit der Schale am Elektrodenpaar; gross: R des Schaums allein
     "s_lo": 0.3, "s_hi": 0.5, "anisotropic": None, "eta_e": 1.0e-8,
     "directions": "xyz", "solver": "mumps", "quadrature_degree": None,
     "allow_small_threshold": False,
@@ -85,7 +89,8 @@ class ResistanceReadout:
 
         # --- leitende Zellen je Stromrichtung ---
         mid = dlfx.mesh.compute_midpoints(domain, tdim, cells)
-        thickness = np.array([o["end_block_thickness"], o["shell_thickness"], o["shell_thickness"]]) + o["shell_margin"]
+        thickness = np.array(o["thicknesses"] if o["thicknesses"] is not None else
+                             [o["end_block_thickness"], o["shell_thickness"], o["shell_thickness"]]) + o["shell_margin"]
         in_shell = np.minimum(mid - self.lo, self.hi - mid) < thickness  # Spalte k: Schale oder Block an Achse k
         D0 = dlfx.fem.functionspace(domain, ("DG", 0))
         dof0 = D0.dofmap.list.reshape(-1)[:ncells]
@@ -107,12 +112,12 @@ class ResistanceReadout:
             others = [j for j in range(3) if j != k]
             off = in_shell[:, others].any(axis=1) & ~in_shell[:, k]
             gamma = dlfx.fem.Function(D0, name=f"gamma_{d}")
-            gamma.x.array[dof0] = np.where(off, o["eta_e"], 1.0)
+            gamma.x.array[dof0] = np.where(off, o["eta_e"], np.where(in_shell[:, k], o["electrode_gamma"], 1.0))
             self.info["insulated_cells"][d] = comm.allreduce(int((off & owned).sum()), MPI.SUM)
             self.K[d] = mf.conductivity_tensor(gamma, 3, s=self.s, degradation=degradation,
                                                eta_e=o["eta_e"], anisotropic=o["anisotropic"])
             p = mf.ConductionProblem(domain, comm, dx=dx, name=f"phi_{d}", petsc_options=self._petsc_options(o["solver"]))
-            tol = 1.0e-6 * size[k]
+            tol = 1.0e-6 * size[k] if o["electrode_tol"] is None else float(o["electrode_tol"])
             where = [lambda X, k=k: np.abs(X[k] - self.lo[k]) < tol, lambda X, k=k: np.abs(X[k] - self.hi[k]) < tol]
             self.bcs[d] = [p.dirichlet(1.0, where[0]), p.dirichlet(0.0, where[1])]
             n_owned = p.V.dofmap.index_map.size_local

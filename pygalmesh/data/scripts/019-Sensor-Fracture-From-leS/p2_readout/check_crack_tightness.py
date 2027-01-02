@@ -31,8 +31,13 @@ parser.add_argument("--mesh", default=None)
 parser.add_argument("--lc", type=float, default=0.04, help="block: Zielkantenlaenge von gmsh")
 parser.add_argument("--h_over_eps", type=float, nargs="+", default=[0.9, 0.5, 0.33], help="Median h / epsilon")
 parser.add_argument("--a", type=float, nargs="+", default=[0.5, 1.0], help="Risslaenge / Breite")
+parser.add_argument("--eps", type=float, nargs="+", default=None, help="epsilon direkt statt --h_over_eps")
+parser.add_argument("--solver", default="mumps", help="Loeser der Auslesung: mumps oder cg_hypre")
+parser.add_argument("--expect_processes", type=int, default=None)
 parser.add_argument("--out", required=True)
 args = parser.parse_args()
+if args.expect_processes is not None and comm.size != args.expect_processes:
+    sys.exit(f"MPI meldet {comm.size} Prozesse, verlangt sind {args.expect_processes}")
 W, L, T = 1.0, 1.5, 0.25
 
 if args.case == "block":
@@ -65,25 +70,31 @@ hi = np.array([comm.allreduce(float(x[:, k].max()), MPI.MAX) for k in range(3)])
 y_mid, width = 0.5 * (lo[1] + hi[1]), hi[0] - lo[0]
 band = 0.45 * h_med   # Knotenschicht, die das Netz trennt, ohne breiter als noetig zu sein
 
-result = {"case": args.case, "cells": int(h.size), "h_median": h_med, "h_max": h_max, "band": band, "rows": []}
-for ratio in args.h_over_eps:
+result = {"case": args.case, "cells": int(h.size), "h_median": h_med, "h_max": h_max, "band": band,
+          "processes": comm.size, "solver": args.solver, "rows": []}
+for ratio in ([h_med / e for e in args.eps] if args.eps else args.h_over_eps):
     eps = h_med / ratio
     for a in args.a:
         tip = lo[0] + a * width + (1e-9 if a >= 1.0 else 0.0)
         s = mf.solve_crack_profile(domain, eps, lambda X: (np.abs(X[1] - y_mid) < band) & (X[0] <= tip), comm)
-        row = {"h_med_over_eps": ratio, "minimum_threshold_h_max": mf.minimum_threshold(h_max, eps), "a_over_W": a, "R_over_R0": {}}
+        row = {"h_med_over_eps": ratio, "minimum_threshold_h_max": mf.minimum_threshold(h_max, eps), "a_over_W": a, "R_over_R0": {},
+               "solve_s": {}, "balance": {}, "fallback": {}}
         for name, s_lo, s_hi, aniso in (("aniso_0.3_0.5", .3, .5, True), ("aniso_0.5_0.7", .5, .7, True),
                                         ("iso_0.3_0.5", .3, .5, False), ("iso_0.5_0.7", .5, .7, False)):
             r = ResistanceReadout(domain, comm, eps, directions="y", s_lo=s_lo, s_hi=s_hi, anisotropic=aniso,
-                                  allow_small_threshold=True, **shell)
+                                  allow_small_threshold=True, solver=args.solver, **shell)
             R0 = r.evaluate(None)[0]["y"]
-            row["R_over_R0"][name] = r.evaluate(s)[0]["y"] / R0
+            R, check = r.evaluate(s)
+            row["R_over_R0"][name] = R["y"] / R0
+            for key in ("solve_s", "balance", "fallback"):
+                row[key][name] = check["y"][key]
         if args.case == "block" and a < 1.0:
             row["johnson"] = mf.johnson_resistance(a, W, L) / mf.johnson_resistance(0.0, W, L)
         result["rows"].append(row)
         if comm.rank == 0:
             print(f"{args.case} h/eps={ratio:<5g} min_thr={row['minimum_threshold_h_max']:.3f} a/W={a:<4g}",
-                  {k: f"{v:.5g}" for k, v in row["R_over_R0"].items()}, "Johnson", row.get("johnson"), flush=True)
+                  {k: f"{v:.5g}" for k, v in row["R_over_R0"].items()}, "Johnson", row.get("johnson"),
+                  "Loesung s", [round(v, 1) for v in row["solve_s"].values()], "Ersatzloeser", sum(row["fallback"].values()), flush=True)
 if comm.rank == 0:
     with open(args.out, "w") as f:
         json.dump(result, f, indent=1)
