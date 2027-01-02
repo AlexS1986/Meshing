@@ -1,0 +1,1 @@
+1 Prozesse: Felder unveraendert: True; Werte endlich: True; Knotenreihenfolge Netz = Freiheitsgrade: True

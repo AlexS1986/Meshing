@@ -1,0 +1,18 @@
+45 Schritte verglichen, 45 Zeilen in allen gedruckten Stellen gleich
+  t      groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Jx     groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Jy     groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Jz     groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Jx/tz  groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Jy/tz  groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Jz/tz  groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  x_tip  groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  xtip   groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Rx     groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Ry     groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  Rz     groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  dW     groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  W      groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+  A      groesste Abweichung / groesster Betrag 0.0e+00 (Schritt 0)
+Newton-Protokoll: 45 Schritte, 45 mit gleicher Zeit, Schrittweite und Iterationszahl
+Auslesung im Lauf gegen gespeicherte Felder (aniso): 9 Zustaende, groesste relative Abweichung {'x': '2.0e-11', 'y': '3.9e-11', 'z': '1.8e-11'}

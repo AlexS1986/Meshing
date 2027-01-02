@@ -1,0 +1,7 @@
+Endfassung Exit 0
+Schwelle zu klein: Exit 1
+Form fehlt: Exit 1
+falsche Prozesszahl: Exit 1
+abbruch_schwelle: ValueError: Auslesung: s_lo = 0.3 liegt unter minimum_threshold(h_max = 0.8895, epsilon = 0.7097) = 0.4656. Zellen an der Risslinie wuerden leiten. s_lo anheben oder das Netz verfeinern.
+abbruch_form: ValueError: ResistanceReadout: anisotropic muss angegeben werden (0 isotrop, 1 anisotrop). Die anisotrope Form laesst auf unregelmaessigen Netzen Strom durch den Riss.
+abbruch_mpi: MPI meldet 1 Prozesse, erwartet 2: Prozesse nicht verbunden?

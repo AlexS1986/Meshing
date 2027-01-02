@@ -18,11 +18,11 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 
 ## 2. Arbeitspakete (jedes erst, wenn das vorige geprüft ist)
 
-| Paket | Inhalt | Stand 31.12.2026 |
+| Paket | Inhalt | Stand 02.01.2027 |
 |---|---|---|
 | P0 | Bestandsaufnahme | fertig, siehe Protokoll |
 | P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job 60097500 am 31.12. bestanden (Exit 0, 34,5 Kernstunden; R mit 32 und 96 Prozessen wie seriell, Fälle 01–07 wie am 11.11.; `p1_verification/cluster_results_60097500/`). **P1 fertig.** Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
-| P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | offen |
+| P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | lokal fertig am 02.01.2027 (068-Netz, 45 Schritte, wie Juli-Lauf; `p2_readout/`). Offen: Form der Leitfähigkeit im Riss (Entscheidung Alex). h ≤ ε/2 auf 068 nicht eingehalten, 016 `medium` geprüft, 017 offen |
 | P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
 | P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |
 | P5 | Rissfortschritt mit Auslesung: lokal auf dem 068-Netz, dann Produktionslauf JM-25-77 `medium` | offen, Einreichung bis Anfang Februar geplant |
@@ -70,7 +70,14 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 * **Stromrichtung.** Der Riss liegt in der Ebene y = y_mid und wächst nach +x. Strom in x (Endblöcke
   als Elektroden) läuft parallel zum Riss. Deshalb werden nach jedem Schritt alle drei Richtungen
   gerechnet (Abweichung vom Vortragsplan, in `decisions_log.md` festgehalten).
-* **Leitfähigkeit im Riss.** Schwellenfunktion, anisotrope Form, nie s². Schwelle mit
+* **Form der Leitfähigkeit: anisotrop sperrt auf unregelmäßigen Netzen nicht ab** (Befund P2,
+  02.01.2027). Ganz durchgerissener Schaum muss R_y/R_y0 → ∞ geben; die anisotrope Form gibt auf dem
+  068-Netz nur 4,8 (Schwelle 0,3/0,5) bis 170 (0,7/0,85), bei h = 0,33 ε noch 47. Die isotrope Form
+  sperrt (Faktor 1e7), macht den Riss aber elektrisch um etwa 1 ε länger und erhöht R_x und R_z
+  stärker. Die Fälle 02 und 08 von 078 liefen auf regelmäßigen Netzen entlang der Rissebene, dort
+  fällt das Leck nicht auf. Welche Form der Vortrag benutzt, entscheidet Alex. Bis dahin muss jede
+  Variante `anisotropic` angeben (`p2_readout/00_template/sensor_readout.py`).
+* **Leitfähigkeit im Riss.** Schwellenfunktion, nie s². Schwelle mit
   `mf.minimum_threshold(h, epsilon)` prüfen (Voreinstellung 0,3/0,5 braucht h ≤ ε/2). Für jedes
   Netz `check_mesh_h.py` laufen lassen. Netz `medium` vom 29.12.2026: h bis 0,692 mm bei
   ε = 1,032 mm, Schwellenwert 0,285 < 0,3, also zulässig mit wenig Abstand; ε nicht verkleinern
@@ -93,6 +100,11 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 * **Abschaltung im Januar.** Der Cluster ist vom 18.01.2027, 15:00, bis etwa 20.01.2027 abends aus
   (Meldung des HRZ vom 14.12.2026). Jobs starten nur, wenn sie vorher sicher fertig sind: ein Lauf
   mit 7 Tagen Zeitlimit also spätestens am 11.01., 15 Uhr, sonst erst nach dem 20.01.
+* **Löser der Leitung.** `cg_hypre` (CG mit BoomerAMG) gibt auf dem 068-Netz dieselben Widerstände wie
+  MUMPS (rel. 5e-12) in weniger als der halben Zeit; `cg_gamg` versagt ohne Meldung. `ConductionProblem`
+  meldet einen abgebrochenen Löser nicht, deshalb prüft die Auslesung die Strombilanz der Elektroden.
+* **Netz 068 verletzt h ≤ ε/2** (Median h 0,638 mm, ε/2 = 0,355 mm, `minimum_threshold` 0,466). Dort
+  Schwelle 0,5/0,7 statt 0,3/0,5. Nur zum Testen der Kette, nicht für Aussagen im Vortrag.
 * **Mehr Prozesse helfen dem direkten Löser nicht.** Fall 08 auf 640 297 Knoten: Leitungslösung mit
   MUMPS 18,3 s bei 32 und 18,7 s bei 96 Prozessen (Job 60097500). Für `medium` (628 521 Knoten)
   heißt das grob 1 min je Zeitschritt für drei Stromrichtungen; iterative Löser sind ungeprüft.
@@ -110,9 +122,9 @@ check_mesh_h.py     Netzprüfung: längste Kante gegen ε/2, Schwelle minimum_th
 mesh_job_<JobID>/   Textausgaben und Berichte eines Netzjobs, Prüfsumme des Netzes
 p1_verification/    P1 auf dem Cluster: Kopie der 078-Skripte, Zusatzordner für alex, Jobskript
 p1_verification/cluster_results_<JobID>/   Textausgaben eines Jobs (vom Scratch gesichert)
+p2_readout/         P2: Bruchlauf mit Auslesung (Kopie der 016-Vorlage), Prüfskripte, `LIESMICH.md`
 monitor_logs/       Protokolle von monitor_MAC.sh
 ```
 
-Die Kopie der 016-Vorlage mit der Auslesung (P2) kommt hinzu, sobald P1 geprüft ist.
 Das Netz erzeugt der unveränderte Netzjob von 016; das Archiv unter
 `$HPC_SCRATCH/pygalmesh/data/resources/generated_meshes/` gehört zu keiner Studie.

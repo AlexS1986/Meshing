@@ -1,0 +1,10 @@
+foam h/eps=0.9   min_thr=0.466 a/W=0.5  {'aniso_0.3_0.5': '1.5983', 'aniso_0.5_0.7': '1.8576', 'iso_0.3_0.5': '1.9294', 'iso_0.5_0.7': '1.9604'} Johnson None
+foam h/eps=0.9   min_thr=0.466 a/W=1    {'aniso_0.3_0.5': '4.4292', 'aniso_0.5_0.7': '21.497', 'iso_0.3_0.5': '7.2719e+06', 'iso_0.5_0.7': '1.4508e+07'} Johnson None
+foam h/eps=0.5   min_thr=0.294 a/W=0.5  {'aniso_0.3_0.5': '1.8233', 'aniso_0.5_0.7': '1.9423', 'iso_0.3_0.5': '1.9509', 'iso_0.5_0.7': '1.9983'} Johnson None
+foam h/eps=0.5   min_thr=0.294 a/W=1    {'aniso_0.3_0.5': '15.633', 'aniso_0.5_0.7': '91.62', 'iso_0.3_0.5': '1.3025e+07', 'iso_0.5_0.7': '2.5797e+07'} Johnson None
+foam h/eps=0.33  min_thr=0.205 a/W=0.5  {'aniso_0.3_0.5': '1.902', 'aniso_0.5_0.7': '1.9814', 'iso_0.3_0.5': '1.972', 'iso_0.5_0.7': '2.0313'} Johnson None
+foam h/eps=0.33  min_thr=0.205 a/W=1    {'aniso_0.3_0.5': '46.624', 'aniso_0.5_0.7': '324.49', 'iso_0.3_0.5': '2.046e+07', 'iso_0.5_0.7': '4.0136e+07'} Johnson None
+
+real	1m13.337s
+user	0m0.019s
+sys	0m0.019s

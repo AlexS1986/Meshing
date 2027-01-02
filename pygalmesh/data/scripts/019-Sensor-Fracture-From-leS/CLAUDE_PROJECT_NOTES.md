@@ -4,6 +4,142 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 
 ---
 
+## Session 2027-01-02 (P2: Auslesung im Bruchlauf, lokal auf dem 068-Netz)
+
+### Kurzfassung
+
+* Auftrag von Alex: P2 lokal auf dem 068-Netz, ohne Cluster, danach anhalten. Auf dem Cluster wurde
+  nichts gerechnet und nichts geändert.
+* **Die Auslesung läuft im Bruchlauf.** R_x, R_y und R_z stehen nach jedem Schritt im Graphs-File. Der
+  lokale Lauf (45 Schritte, 8 Prozesse, Riss wächst um 3,9 mm) gleicht dem Juli-Lauf ohne Auslesung in
+  allen gedruckten Stellen; die Auslesung wirkt also nicht zurück.
+* **Befund, der eine Entscheidung braucht:** Die anisotrope Form der Leitfähigkeit (Vorgabe im Auftrag,
+  Voreinstellung aus Fall 02) sperrt auf unregelmäßigen Tetraedernetzen den Strom durch den Riss nicht
+  ab, auch nicht bei h ≤ ε/2. Die isotrope Form sperrt.
+* Netzprüfung 068: h ≤ ε/2 ist **nicht** eingehalten. Das Netz taugt zum Testen der Kette, nicht für
+  Aussagen im Vortrag.
+
+### Was gebaut wurde (`p2_readout/`, Übersicht in `p2_readout/LIESMICH.md`)
+
+* Kopie von `pfmfrac_function.py` und `script.py` aus `016/00_template`. Die Physik ist unverändert; neu
+  sind der Aufruf der Auslesung nach jedem erfolgreichen Schritt und die Schalter `--readout`,
+  `--readout_every`, `--eta`, `--max_steps`, `--expect_processes`. 016 und 068 unterscheiden sich nur in
+  `eta` (0,005 gegen 0,001), deshalb genügt eine Kopie für beide Netze.
+* Ein Fehler der Vorlage ist in der Kopie behoben: die Meldung bei zu kleinem `dt` griff auf `dt.value`
+  zu, obwohl `dt` dort schon eine Zahl ist, und wäre mit einem Traceback abgebrochen.
+* `sensor_readout.py`: Elektroden sind die ebenen Endflächen (Flächenanteil am Quader 0,87 bis 0,95).
+  Schale und Endblöcke werden über den Zellmittelpunkt erkannt, je Stromrichtung leitet nur das
+  Elektrodenpaar. Dicke 0,4008 mm und 4,008 mm aus der 016-Config; auf dem 068-Netz durch Abtasten
+  bestätigt (voll bis 0,40 mm an y und z und bis 4,0 mm an x).
+
+### Netzprüfung 068 (`local_results_20270102/netzpruefung_068.txt`)
+
+* 100 188 Knoten, 381 039 Tetraeder, ε = 0,7097 mm, ε/2 = 0,355 mm. h: Median 0,638 mm, Maximum
+  0,889 mm. 379 891 Zellen liegen über ε/2. `minimum_threshold(h_max)` = 0,466 ≥ 0,3: die
+  Voreinstellung 0,3/0,5 ist hier nicht zulässig. Der Testlauf benutzt 0,5/0,7.
+
+### Dichtheit des Risses
+
+Auslesung aus den gespeicherten Phasenfeldern des 068-Laufs vom 14.07.2026 (`fields_july_variants.json`),
+R_y/R_y0, Strom quer zum Riss:
+
+| x_tip in mm | aniso 0,3/0,5 | aniso 0,5/0,7 | aniso 0,7/0,85 | iso 0,3/0,5 | iso 0,5/0,7 | iso 0,7/0,85 |
+|---|---|---|---|---|---|---|
+| −20,11 | 1,31 | 1,44 | 1,52 | 1,45 | 1,50 | 1,58 |
+| −8,74 | 1,62 | 1,93 | 2,04 | 1,99 | 2,04 | 2,09 |
+| 8,74 | 2,53 | 4,09 | 5,07 | 4,51 | 5,09 | 5,75 |
+| 26,51 (durch) | 4,77 | 27,0 | 170 | 1,3e7 | 2,0e7 | 3,1e7 |
+
+Vorgegebener Riss, R/R0 (`check_crack_tightness.py`, `tight_block.json`, `tight_foam.json`), Schwelle 0,3/0,5:
+
+| Netz | h(Median)/ε | aniso, halber Riss | iso, halber Riss | aniso, durch | iso, durch |
+|---|---|---|---|---|---|
+| Vollblock (Johnson 1,147) | 0,9 | 1,151 | 1,223 | 2,7 | 3,7e6 |
+| | 0,5 | 1,190 | 1,275 | 8,1 | 7,3e6 |
+| | 0,33 | 1,226 | 1,351 | 20 | 1,1e7 |
+| Schaum 068 | 0,9 | 1,598 | 1,929 | 4,4 | 7,3e6 |
+| | 0,5 | 1,823 | 1,951 | 16 | 1,3e7 |
+| | 0,33 | 1,902 | 1,972 | 47 | 2,0e7 |
+
+* h/ε = 0,33 entspricht dem Median auf `medium` (0,336 mm bei ε = 1,032 mm). Das Leck ist dort also
+  auch zu erwarten; gerechnet ist es auf `medium` noch nicht.
+* Im Vollblock wurde ε bei festem Netz vergrößert. Die Abweichung von Johnson bei halbem Riss kommt
+  deshalb vor allem von ε/W = 0,09 bis 0,25. Umgerechnet ist der Riss mit der isotropen Form (0,3/0,5)
+  elektrisch um 0,9 bis 1,1 ε länger, mit 0,5/0,7 um 1,7 bis 1,9 ε.
+* Meine Erklärung, nicht gesondert geprüft: Die anisotrope Form sperrt nur entlang ∇s der einzelnen
+  Zelle. Auf einem unregelmäßigen Netz zeigt ∇s je Zelle in eine andere Richtung, und das Potential
+  findet einen Weg. Die Fälle 02 und 08 liefen auf regelmäßigen Netzen entlang der Rissebene.
+* Preis der isotropen Form: R_x und R_z (Strom entlang der Rissebene) steigen stärker, bei ganzem Riss
+  auf 1,15 und 1,18 statt 1,06 und 1,06 (0,3/0,5). Ein ebener scharfer Riss änderte sie nicht; was
+  davon im Schaum echt ist, zeigen diese Rechnungen nicht.
+
+### Löser, Schale, Takt, Übersetzung
+
+* **Prozesszahl:** R mit 3 gegen 8 Prozesse, Zustand 40: relativ 4e-14.
+* **Löser** (100 188 Knoten, 3 Prozesse): MUMPS 1,3 s, `cg_hypre` 0,5 s je Lösung. Widerstände über 14
+  gemeinsame Zustände relativ höchstens 5,1e-12 verschieden. Bei durchgerissenem Schaum lag die
+  Strombilanz von `cg_hypre` achtmal über 1e-5, dann rechnete MUMPS nach (so eingebaut). `cg_gamg` lief
+  nicht: Strombilanz 0,18 bis 0,75 und falsche Widerstände, ohne Fehlermeldung des Lösers.
+* **Quadratur:** Grad 2 oder 4 statt der UFL-Schätzung ändert R um höchstens 1,1e-5.
+* **Schale:** Erkennungsdicke +0,067 mm (+0,15 mm) ändert R0 um 2 bis 5 % (4 bis 9 %), R_y/R_y0 bei halbem
+  Riss aber nur um 0,01 % (0,3 %). Ganz ohne isolierte Schale halbiert sich R_y0 etwa (0,053 statt
+  0,100), R_y/R_y0 ist im selben Zustand 2,000 statt 1,993: die Schale reißt mit. Nur ein Zustand geprüft.
+* **Takt:** Aus den Juli-Feldern (jeder 5. Schritt gespeichert): Auslesung nur jeden 10. Schritt gibt bis
+  3,7 % Interpolationsfehler in R_y/R_y0 (bis Faktor 50), jeden 20. bis 10 %. Empfehlung: jeder Schritt.
+* **Übersetzung:** Der Bruchlauf übersetzt nicht in jedem Schritt neu. 92 Dateien im Cache nach dem
+  ersten Schritt, danach 104 ab Schritt 5 (erste Feldausgabe), unverändert bis Schritt 44.
+* **Keine Rückwirkung:** `check_no_feedback.py` mit 1, 2, 4, 8 Prozessen: w, wm1 und wrestart nach der
+  Auslesung Byte für Byte gleich. Dabei auch geprüft: Knoten- und Freiheitsgrad-Reihenfolge stimmen auf
+  diesem Netz überein, x_tip ist also richtig zugeordnet.
+
+### Bruchlauf mit Auslesung (`local_results_20270102/bruchlauf_45_schritte/`)
+
+* 068-Netz, 8 Prozesse, 45 Schritte bis t = 0,0227, Werkstoff wie im Juli-Lauf vom 14.07.2026
+  (E = 73000, ν = 0,36, G_c = 1, ε-Faktor 20, η = 0,001), Auslesung isotrop und anisotrop mit 0,5/0,7.
+  Exit 0, Fehlerausgabe leer.
+* **Gegen den Juli-Lauf** (4 Prozesse, ohne Auslesung): 45 von 45 Zeilen in allen 15 Spalten gleich,
+  ebenso Zeit, Schrittweite und Iterationszahl jedes Schritts.
+* **Gegen die eigenen gespeicherten Felder** (`readout_from_fields.py`, 6 Prozesse): 9 Zustände, größte
+  relative Abweichung von R 3,9e-11. Strombilanz im Lauf höchstens 3,3e-13.
+* **Verlauf:**
+
+  | Schritt | t | x_tip in mm | R_x/R_x0 iso | R_y/R_y0 iso | R_z/R_z0 iso | R_y/R_y0 aniso |
+  |---|---|---|---|---|---|---|
+  | 0 | 0 | −29,30 | 1,015 | 1,138 | 1,015 | 1,050 |
+  | 10 | 0,0049 | −29,30 | 1,041 | 1,164 | 1,032 | 1,144 |
+  | 27 | 0,0185 | −29,30 | 1,051 | 1,206 | 1,040 | 1,177 |
+  | 32 | 0,0205 | −27,44 | 1,057 | 1,271 | 1,048 | 1,233 |
+  | 44 | 0,0227 | −25,41 | 1,062 | 1,365 | 1,057 | 1,309 |
+
+* **R0 ist der rissfreie Zustand (s = 1)**, nicht der erste Zeitschritt: In den ersten etwa 10 Schritten
+  baut sich das Rissprofil des Anfangsrisses erst auf (Viskosität), R_y steigt dabei ohne
+  Rissfortschritt von 1,138 auf 1,164 (iso) und von 1,050 auf 1,144 (aniso).
+* **Kosten:** Median 52,0 s je Schritt, davon 6,5 s für zwei Varianten, also sechs Lösungen mit MUMPS.
+  Einzelne Schritte zu Beginn dauerten länger, weil andere Prüfungen nebenher liefen.
+* **Endfassung:** Nach dem Start des Laufs kam nur die Pflichtangabe `anisotropic` hinzu. Danach
+  geprüft: 2 Schritte mit `cg_hypre` und `--readout_every 2` (Werte wie zuvor, dazwischen `nan`), und
+  Abbruch bei zu kleiner Schwelle, fehlender Form und falscher Prozesszahl.
+
+
+### Nicht geprüft / offen (Stand 02.01.2027)
+
+* Leck der anisotropen Form und Zeiten von `cg_hypre` auf `medium`; beides lässt sich in P3/P4 messen.
+* Schrittzeit und Speicher des Bruchlaufs auf `medium`.
+* Der vollständige 068-Lauf mit Auslesung im Lauf (gehört zu P5). Für den ganzen Rissweg gibt es bisher
+  nur die Auslesung aus den Juli-Feldern.
+* Bezug für einen scharfen Riss im Schaum: es gibt keinen; die Formen sind nur untereinander verglichen.
+* Die offenen Punkte vom 31.12. bestehen weiter, soweit oben nicht beantwortet.
+
+### Entscheidungen bei Alex (Stand 02.01.2027)
+
+1. Neu: Form der Leitfähigkeit im Riss. Vorschlag: isotrop mit 0,3/0,5 als Hauptgröße auf `medium`,
+   anisotrop als zweite Spalte mitschreiben.
+2. Beginn von P3 (Leitung ohne Riss auf den 016- und 017-Netzen). Die Netze liegen auf dem Cluster.
+3. Unverändert offen vom 31.12.: Commit in `dolfinx_alex`, alter Übersetzungs-Cache, Netzkopie auf dem
+   Mac, Netz `medium` trotz „bad".
+
+---
+
 ## Session 2026-12-31 (zweiter Prüfjob 60097500: P1 auf dem Cluster bestanden)
 
 ### Kurzfassung
