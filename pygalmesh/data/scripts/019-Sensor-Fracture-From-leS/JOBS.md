@@ -18,7 +18,11 @@ Kernstunden dieser Studie auf `p0023647` bis 31.12.2026 (aus `sacct`): 7,3 + 144
 
 ## Vorbereitet, noch nicht freigegeben
 
-Stand 31.12.2026, 14:00: keiner.
+Stand 02.01.2027:
+
+| Name | Was / Config | Konto | Ressourcen | abhängig von | Stand |
+|---|---|---|---|---|---|
+| `p3-intact-medium` | P3: Netz `medium` bereinigen; R0 in x, y, z mit zwei Lösern, 32 und 16 Prozesse; Vollblock; Dichtheit des diffusen Risses bei ε = 1,03206 mm (offener Punkt aus P2). `p3_intact/submit_p3_CLUSTER.sh` → `job_p3_medium_CLUSTER.sh`, keine Config | `p0023647` | 32 Kerne × 4000 MB, `-C i02 -N 1`, 40 min; höchstens 21,3 Kernstunden | keine; braucht `dlfx_mesh.h5` aus Job 60023993 auf dem Scratch (Prüfsumme wird geprüft) | `DRY_RUN=1` sauber, wartet auf Freigabe |
 
 ## Jobs von 016 vor dieser Studie (aus `sacct`, 29.12.2026)
 

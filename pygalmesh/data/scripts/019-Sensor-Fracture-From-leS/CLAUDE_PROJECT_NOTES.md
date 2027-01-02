@@ -4,6 +4,62 @@ Neueste Session oben. Zahlen stehen mit ihrer Datei oder ihrem Befehl. Regeln: `
 
 ---
 
+## Session 2027-01-02, zweiter Teil (P2 gepusht, P3 vorbereitet)
+
+### Kurzfassung
+
+* Freigabe von Alex: P2 committen und pushen (`fb63c11`), danach P3 vorbereiten, nichts einreichen.
+* **Vier 017-Netze und Vollblöcke lokal gerechnet**, alle Prüfungen bestanden. Die Netze liegen nur auf dem
+  Mac (646 MB); eine Kopie auf den Cluster ist damit nicht nötig.
+* **Clusterjob für `medium` fertig, nicht eingereicht** (32 Kerne, 40 min, höchstens 21,3 Kernstunden).
+* **Befund: `medium` hat lose Teile.** Ohne Bereinigen wäre die Steifigkeit im Bruchlauf singulär.
+
+### Lose Teile in `medium` (gelesen auf dem Login-Knoten, nichts verändert)
+
+* Zusammenhang über Knoten: 3 Teile. Zwei schweben frei (9 Zellen bei x = −19 mm, 1 Zelle bei x = 10,8 mm).
+* Zusammenhang über Dreiecksflächen: 514 Teile. Von den 513 Nebenteilen teilen 14 mit dem Hauptteil keinen
+  Knoten, 11 einen, 61 zwei, 427 drei oder mehr. Das größte hat 70 Zellen.
+* Ursache: `make_mesh_dlfx_compatible_cluster.py` von 016 hat den Filter von 017 (08.09.2026) nicht.
+* `clean_mesh.py` wendet die Regel von 017 an: 1440 von 2 638 437 Zellen und 0,0207 % des Volumens fallen weg,
+  der Quader bleibt gleich, danach ein Teil (über Knoten und über Flächen). Die Probe lag in einem
+  Ordner unter `/tmp` und ist gelöscht; SHA-256 des Ergebnisses `3906d05e…`, der Job prüft sie.
+* Test lokal: 017 JM-25-77 bleibt unverändert; 068 verliert 126 Zellen, R0 steigt um 0,11 bis 0,14 %.
+
+### Auslesung: zwei Ergänzungen, Voreinstellung unverändert
+
+* `thicknesses` (Schale je Achse), `electrode_tol` (wellige Außenflächen), `electrode_gamma` (gut leitende
+  Elektrodenschale, gibt den Widerstand des Schaums allein). Mit der Voreinstellung kommt R0 des
+  Bruchlaufs auf 068 wieder heraus (rel. 2e-11).
+* Außenflächen von 017: nur etwa 1 % liegt genau auf dem Quader, 98,7 % innerhalb von 0,05 mm. Die Auslesung
+  brach deshalb zuerst ab, wie vorgesehen. `medium` ist an allen sechs Flächen eben.
+
+### Ergebnisse lokal (Werte nur in `p3_intact/local_results_20270102/`, nicht im Repo)
+
+* Vollblock: R_core = L/A auf 1e-4; R0 zwischen den Schranken; 24 gegen 48 Zellen je Achse 0,02 %.
+* 017, vier Netze: Strombilanz ≤ 4,2e-7; alle Leitfähigkeiten unter der Voigt-Schranke und unter der schärferen
+  Schranke aus dem Dichteprofil; Reihenfolge der Proben und Richtungen wie bei der Steifigkeit in
+  `elastic_stiffness_017.json` (z ist überall die schlechteste Richtung, am stärksten bei JM-25-77).
+* Elektrodentoleranz 0,001 und 0,1 statt 0,05 mm: R0 ändert sich um höchstens 0,01 % (JM-25-77).
+* `cg_hypre` gegen MUMPS nur auf 068 verglichen (1e-8), auf den 017-Netzen nur über die Strombilanz geprüft.
+* Alle Schritte des Jobs liefen lokal auf 068 durch. Die Dichtheitsprüfung gibt dort die Werte aus P2 wieder.
+
+### Nicht geprüft / offen
+
+* `medium`: R0, Löser, Dichtheit des Risses (Inhalt des Jobs). Das Jobskript selbst lief noch nie;
+  seine Bausteine für Container, Cache und MPI stammen aus dem bestandenen Job 60097500.
+* Ob sich im bereinigten Netz Teile drehen können, die nur über wenige Flächen hängen.
+* Der Bruchlauf von 016 auf `medium` hat nie stattgefunden; die Wirkung der losen Teile dort ist daher
+  eine Schlussfolgerung aus 017, keine Messung.
+
+### Entscheidungen bei Alex
+
+1. Job `p3-intact-medium` einreichen.
+2. Bereinigtes Netz für P4 und P5 (Empfehlung: ja).
+3. Form der Leitfähigkeit im Riss (aus P2); der Job liefert dazu die Werte auf `medium`.
+4. Ob die Tabelle der 017-Leitfähigkeiten ins öffentliche Repo darf.
+
+---
+
 ## Session 2027-01-02 (P2: Auslesung im Bruchlauf, lokal auf dem 068-Netz)
 
 ### Kurzfassung

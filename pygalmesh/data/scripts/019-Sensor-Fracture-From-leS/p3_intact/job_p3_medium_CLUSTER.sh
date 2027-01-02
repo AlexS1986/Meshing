@@ -17,9 +17,14 @@
 # 017-Netze sind lokal gerechnet (local_results_20270102), sie liegen nicht auf dem Cluster.
 #
 #   0. Vorpruefung wie in P1: Pruefsummen (Skripte, Netz), Uebersetzungs-Cache, Startprobe von MPI.
-#   1. Netz: ein zusammenhaengender Teil, Schale wie angenommen, relative Dichte.
-#   2. R0 in x, y, z mit cg_hypre und MUMPS, mit 32 und 16 Prozessen. Loeser und Prozesszahl
-#      muessen auf 1e-8 dasselbe geben. Dazu der Vollblock gleicher Masse.
+#   1. Netz bereinigen und pruefen. Das Netz aus Job 60023993 hat 2 frei schwebende Teile und 511
+#      Nebenteile, die nur ueber Knoten oder Kanten haengen (Befund 02.01.2027). ../clean_mesh.py
+#      entfernt sie nach der Regel von 017 (1440 Zellen, 0,02 % des Volumens) und schreibt ein neues
+#      Netz nach mesh_medium_clean_<JobID>. Danach: ein zusammenhaengender Teil, Schale wie
+#      angenommen, relative Dichte.
+#   2. R0 in x, y, z auf dem bereinigten Netz mit cg_hypre und MUMPS, mit 32 und 16 Prozessen. Loeser
+#      und Prozesszahl muessen auf 1e-8 dasselbe geben. Dazu der Vollblock gleicher Masse und, nur
+#      zur Information, das urspruengliche Netz (singulaer, deshalb nur mit cg_hypre).
 #   3. Offener Punkt aus P2: sperrt der diffuse Riss auf diesem Netz bei epsilon = 1,03206 mm den
 #      Strom? Riss ueber die halbe und die ganze Breite, Strom in y, isotrope und anisotrope Form,
 #      mit beiden Loesern. Geprueft wird die isotrope Form (R/R0 > 1e4 bei ganzem Riss) und dass die
@@ -27,7 +32,7 @@
 #
 # Die Bausteine fuer Container, Cache und MPI-Start sind aus dem bestandenen Job 60097500
 # uebernommen (p1_verification/job_p1_verification_CLUSTER.sh, Begruendungen dort im Kopf).
-# Alle Ergebnisse liegen in cluster_results_<JobID>. Das Netz wird nur gelesen.
+# Alle Textergebnisse liegen in cluster_results_<JobID>. Das urspruengliche Netz wird nur gelesen.
 #
 # Exit 0: alle Pruefungen bestanden. 1: eine nicht bestanden. 2: Ordner oder Netz fehlt.
 # 3: keine Startart von MPI verbindet die Prozesse. 4: der Container benutzt den Cache des Jobs
@@ -46,6 +51,7 @@ export SINGULARITYENV_OPENBLAS_CORETYPE="${SINGULARITYENV_OPENBLAS_CORETYPE:-$OP
 
 MESH_DIR="$HPC_SCRATCH/pygalmesh/data/resources/generated_meshes/JM-25-77/leS-reduce-4/JM-25-77_les_fracture_medium_segmented/subvolume_x0_y0"
 MESH_SHA=69bf94f91c43b3addb0560b6d1543c778e8cbabea4f47219b8031205e5d38e99   # dlfx_mesh.h5, Job 60023993
+CLEAN_SHA=3906d05e80b10308f993f2584349f613a1a61ea233c25a694dd56763d19de000  # bereinigt, Probe vom 02.01.2027
 EPSILON=1.03206
 SHELL_XYZ="4.008 0.4008 0.4008"
 [[ -f "$MESH_DIR/dlfx_mesh.h5" && -f "$MESH_DIR/dlfx_mesh.xdmf" ]] || { echo "FEHLER: Netz fehlt: $MESH_DIR"; exit 2; }
@@ -58,6 +64,7 @@ PY_MF="$study_directory/p1_verification/alex_overlay_multiphysics"
 job_id="${SLURM_JOB_ID:-manual}"
 ntasks_job="${SLURM_NTASKS:-32}"
 RES="$working_directory/cluster_results_${job_id}"
+CLEAN="$working_directory/mesh_medium_clean_${job_id}"
 mkdir -p "$RES" || exit 2
 status=0
 TMO=0                 # Zeitgrenze je Aufruf in Sekunden (0 = keine); je Schritt gesetzt
@@ -218,16 +225,19 @@ fi
 echo "Gewaehlte Startart: $MPI_LAUNCH"
 serial python3 -c 'import alex.multiphysics as mf; print("multiphysics:", mf.__file__); assert "alex_overlay_multiphysics" in mf.__file__' || status=1
 
-step "1. Netz medium: Zusammenhang, Schale, relative Dichte"
+step "1. Netz medium bereinigen; Zusammenhang, Schale, relative Dichte"
 TMO=300
+serial python3 ../clean_mesh.py "$MESH_DIR/dlfx_mesh.h5" "$CLEAN" || { echo "FEHLER: Bereinigen des Netzes"; exit 1; }
+cp "$CLEAN/clean_report.json" "$RES/"
+echo "$CLEAN_SHA  $CLEAN/dlfx_mesh.h5" | sha256sum -c --quiet || { echo "FEHLER: das bereinigte Netz weicht von der Probe ab"; status=1; }
 # shellcheck disable=SC2086
-serial python3 check_foam_mesh.py "$MESH_DIR/dlfx_mesh.h5" --thickness $SHELL_XYZ --out "$RES/mesh_medium.json" || status=1
+serial python3 check_foam_mesh.py "$CLEAN/dlfx_mesh.h5" --thickness $SHELL_XYZ --out "$RES/mesh_medium.json" || status=1
 
 step "2. R0 ohne Riss, zwei Loeser, 32 und 16 Prozesse, dazu der Vollblock"
 TMO=600
 for np in 32 16; do
   # shellcheck disable=SC2086
-  run_logged "$np" "016_medium_np$np.log.txt" python3 intact_resistance.py --mesh "$MESH_DIR/dlfx_mesh.xdmf" --thickness $SHELL_XYZ \
+  run_logged "$np" "016_medium_np$np.log.txt" python3 intact_resistance.py --mesh "$CLEAN/dlfx_mesh.xdmf" --thickness $SHELL_XYZ \
     --epsilon "$EPSILON" --solver cg_hypre mumps --expect_processes "$np" --name 016_JM-25-77_medium --out "$RES/016_medium_np$np.json"
 done
 serial python3 summarize_p3.py --compare "$RES/016_medium_np32.json" "$RES/016_medium_np16.json" 1e-8 || status=1
@@ -237,10 +247,17 @@ run_logged 32 block_medium.log.txt python3 intact_resistance.py --block $box --t
   --epsilon "$EPSILON" --expect_processes 32 --name Vollblock_medium --out "$RES/block_medium.json"
 serial python3 summarize_p3.py "$RES/tabelle_medium.md" "$RES/016_medium_np32.json:$RES/block_medium.json" || status=1
 
+echo "Zur Information, zaehlt nicht fuer den Exit-Code: urspruengliches Netz mit losen Teilen"
+before=$status
+# shellcheck disable=SC2086
+run_logged 32 info_medium_ohne_filter.log.txt python3 intact_resistance.py --mesh "$MESH_DIR/dlfx_mesh.xdmf" --thickness $SHELL_XYZ \
+  --epsilon "$EPSILON" --expect_processes 32 --name 016_medium_ohne_Filter --out "$RES/info_medium_ohne_filter.json"
+status=$before
+
 step "3. Sperrt der diffuse Riss auf medium? epsilon = $EPSILON mm, Strom in y"
 TMO=900
 for solver in mumps cg_hypre; do
-  run_logged 32 "tight_medium_$solver.log.txt" python3 ../p2_readout/check_crack_tightness.py --case foam --mesh "$MESH_DIR/dlfx_mesh.xdmf" \
+  run_logged 32 "tight_medium_$solver.log.txt" python3 ../p2_readout/check_crack_tightness.py --case foam --mesh "$CLEAN/dlfx_mesh.xdmf" \
     --eps "$EPSILON" --a 0.5 1.0 --solver "$solver" --expect_processes 32 --out "$RES/tight_medium_$solver.json"
 done
 serial python3 summarize_p3.py --tight "$RES/tight_medium_mumps.json" "$RES/tight_medium_cg_hypre.json" || status=1

@@ -23,7 +23,7 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 | P0 | Bestandsaufnahme | fertig, siehe Protokoll |
 | P1 | Fall 08 von 078: 3D und MPI. Lokal 1, 4, 8 Prozesse; Cluster 32 und 96; 078-Suite im Cluster-Container | lokal fertig. Cluster: erster Versuch 60025498 ohne Ergebnis (Prozesse nicht verbunden, TIMEOUT); korrigierter Job 60097500 am 31.12. bestanden (Exit 0, 34,5 Kernstunden; R mit 32 und 96 Prozessen wie seriell, Fälle 01–07 wie am 11.11.; `p1_verification/cluster_results_60097500/`). **P1 fertig.** Netz `medium` am 29.12. neu erzeugt (Job 60023993, 2 638 437 Tetraeder, `mesh_job_60023993/`) |
 | P2 | Auslesung im CT-Bruchlauf (`after_timestep_success`), R nach jedem Schritt ins Graphs-File, Netzprüfung h ≤ ε/2 | lokal fertig am 02.01.2027 (068-Netz, 45 Schritte, wie Juli-Lauf; `p2_readout/`). Offen: Form der Leitfähigkeit im Riss (Entscheidung Alex). h ≤ ε/2 auf 068 nicht eingehalten, 016 `medium` geprüft, 017 offen |
-| P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | offen |
+| P3 | Leitung ohne Riss: R0 in x, y, z auf dem 016-Netz und den vier 017-Netzen, dazu der Vollblock | vorbereitet am 02.01.2027 (`p3_intact/`): 017 und Vollblöcke lokal gerechnet, alle Prüfungen bestanden. `medium`: Job `p3-intact-medium` fertig, Probelauf sauber, **nicht eingereicht** |
 | P4 | Vorgegebener Riss im Schaum (`solve_crack_profile`), 5–8 Risslängen, R(a) | offen |
 | P5 | Rissfortschritt mit Auslesung: lokal auf dem 068-Netz, dann Produktionslauf JM-25-77 `medium` | offen, Einreichung bis Anfang Februar geplant |
 | P6 | Auswertung, Abbildungen nach `Publications/10_…/figures/` | offen |
@@ -84,6 +84,16 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
   und s_lo nicht senken, ohne neu zu prüfen.
 * **Schale.** Die Aluminiumschale der 016-Netze ist nicht markiert, sie wird über Koordinaten erkannt.
   Je Stromrichtung leitet nur das Elektrodenpaar, alle anderen Schalenteile bekommen Leitfähigkeit null.
+* **Lose Teile in `medium`** (Befund 02.01.2027). Das Netz aus Job 60023993 hat 2 frei schwebende Teile
+  (10 Zellen) und 511 Nebenteile, die nur über Knoten oder Kanten am Hauptteil hängen, 72 davon über
+  höchstens zwei Knoten. Im Bruchlauf können sie sich frei bewegen, die Steifigkeit ist singulär. 017 filtert
+  solche Teile, 016 nicht. P3 bis P5 rechnen deshalb auf dem mit `clean_mesh.py` bereinigten Netz
+  (1440 Zellen und 0,02 % des Volumens weniger, SHA-256 `3906d05e…`). Das Original bleibt unverändert.
+* **Schalen der 017-Netze.** 0,4008 mm in x und z, 0,6012 mm in y, keine Endblöcke. Ihre Außenflächen sind
+  wellig (98,7 % der Fläche innerhalb von 0,05 mm), dort `electrode_tol = 0.05`. `medium` ist exakt eben.
+* **Werte des intakten Schaums nicht veröffentlichen, bevor Alex entscheidet.** Die Tabelle mit den
+  effektiven Leitfähigkeiten der vier Proben liegt nur lokal (`p3_intact/local_results_20270102/`), weil
+  das Repo öffentlich ist und diese Größen A01 gehören. Nicht mit `git add` auf den Ordner aufnehmen.
 * **Punktauswertung.** `mf.evaluate_at_points(..., tolerance=...)` für Punkte auf einer Oberfläche
   (Befund aus Fall 08: ohne Toleranz gehen Punkte durch Rundung der Netzkoordinaten verloren).
 * **Start von MPI.** `srun -n N … apptainer exec … python3` (so startet das Skript von 016) verbindet
@@ -118,11 +128,13 @@ Bibliothek `dolfinx_alex/shared/utils/alex/multiphysics.py`.
 CLAUDE.md, CLAUDE_PROJECT_NOTES.md, JOBS.md
 status_CLUSTER.sh   Status auf dem Cluster (Queue, sacct, Logs), liest nur
 monitor_MAC.sh      Überwachung eines Jobs vom Mac aus, schreibt monitor_logs/monitor_<JobID>.txt
+clean_mesh.py       entfernt lose Teile und Scharniere, schreibt ein neues Netz (Regel von 017)
 check_mesh_h.py     Netzprüfung: längste Kante gegen ε/2, Schwelle minimum_threshold, entartete Zellen
 mesh_job_<JobID>/   Textausgaben und Berichte eines Netzjobs, Prüfsumme des Netzes
 p1_verification/    P1 auf dem Cluster: Kopie der 078-Skripte, Zusatzordner für alex, Jobskript
 p1_verification/cluster_results_<JobID>/   Textausgaben eines Jobs (vom Scratch gesichert)
 p2_readout/         P2: Bruchlauf mit Auslesung (Kopie der 016-Vorlage), Prüfskripte, `LIESMICH.md`
+p3_intact/          P3: Widerstand ohne Riss, lokal (017) und Clusterjob (`medium`), `LIESMICH.md`
 monitor_logs/       Protokolle von monitor_MAC.sh
 ```
 
